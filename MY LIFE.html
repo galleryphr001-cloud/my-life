@@ -7101,6 +7101,17 @@ const innerWorldTabs = [
   ["personality", "♡ 나의 성격 노트"]
 ];
 
+function innerWorldGo(tab) {
+  const validTabs = innerWorldTabs.map(item => item[0]);
+
+  if (!validTabs.includes(tab)) {
+    return;
+  }
+
+  innerWorldCurrentTab = tab;
+  renderInnerWorld();
+}
+
 function renderInnerWorld() {
   const root = document.getElementById("innerWorldApp");
 
