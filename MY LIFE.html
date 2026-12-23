@@ -1728,6 +1728,359 @@ th{background:#f3f1e9;font-weight:500}
   }
 }
 
+/* ========================================
+   MY INNER WORLD — MOOD DIARY
+======================================== */
+
+.iw-mood-wrap {
+  display:grid;
+  gap:16px;
+  width:100%;
+}
+
+.iw-mood-hero,
+.iw-mood-card,
+.iw-mood-form,
+.iw-mood-calendar-box,
+.iw-mood-history {
+  min-width:0;
+  padding:19px;
+  border:1px solid var(--border,#e5e7e3);
+  border-radius:14px;
+  background:var(--card,#fff);
+}
+
+.iw-mood-hero h2 {
+  margin:0 0 8px;
+  font-size:22px;
+}
+
+.iw-mood-hero p {
+  margin:0;
+  color:var(--muted,#858b83);
+  font-size:12px;
+  line-height:1.8;
+}
+
+.iw-mood-stats {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+}
+
+.iw-mood-stat {
+  min-width:0;
+  padding:14px;
+  border:1px solid var(--border,#e5e7e3);
+  border-radius:11px;
+  background:var(--card,#fff);
+}
+
+.iw-mood-stat span {
+  display:block;
+  color:var(--muted,#858b83);
+  font-size:10px;
+  margin-bottom:7px;
+}
+
+.iw-mood-stat strong {
+  display:block;
+  font-size:20px;
+  overflow-wrap:anywhere;
+}
+
+.iw-mood-section-title {
+  margin:0 0 12px;
+  font-size:14px;
+}
+
+.iw-mood-section-desc {
+  margin:-5px 0 13px;
+  color:var(--muted,#858b83);
+  font-size:11px;
+  line-height:1.7;
+}
+
+.iw-mood-field {
+  display:grid;
+  gap:8px;
+  margin-bottom:18px;
+}
+
+.iw-mood-field:last-child {
+  margin-bottom:0;
+}
+
+.iw-mood-field > label {
+  font-size:12px;
+  font-weight:700;
+}
+
+.iw-mood-field input[type="date"],
+.iw-mood-field input[type="text"],
+.iw-mood-field textarea {
+  width:100%;
+  min-width:0;
+  box-sizing:border-box;
+  padding:11px;
+  border:1px solid var(--border,#e5e7e3);
+  border-radius:9px;
+  background:var(--card,#fff);
+  color:inherit;
+  font:inherit;
+  font-size:12px;
+}
+
+.iw-mood-field textarea {
+  min-height:100px;
+  resize:vertical;
+  line-height:1.8;
+}
+
+.iw-mood-field textarea:focus,
+.iw-mood-field input:focus {
+  outline:2px solid var(--accent,#687c69);
+  outline-offset:1px;
+}
+
+.iw-mood-options {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.iw-mood-option {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:9px 12px;
+  border:1px solid var(--border,#e5e7e3);
+  border-radius:20px;
+  background:var(--card,#fff);
+  color:inherit;
+  font:inherit;
+  font-size:11px;
+  cursor:pointer;
+}
+
+.iw-mood-option.selected {
+  border-color:var(--accent,#687c69);
+  background:var(--bg,#f1f3ed);
+  color:var(--accent,#687c69);
+  font-weight:700;
+}
+
+.iw-mood-option input {
+  accent-color:var(--accent,#687c69);
+}
+
+.iw-mood-primary,
+.iw-mood-button {
+  border:1px solid var(--border,#e5e7e3);
+  border-radius:9px;
+  padding:10px 13px;
+  background:var(--card,#fff);
+  color:inherit;
+  font:inherit;
+  font-size:11px;
+  cursor:pointer;
+}
+
+.iw-mood-primary {
+  background:var(--accent,#687c69);
+  border-color:var(--accent,#687c69);
+  color:white;
+}
+
+.iw-mood-danger {
+  color:#b45d5d;
+}
+
+.iw-mood-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:13px;
+}
+
+.iw-mood-calendar-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:14px;
+}
+
+.iw-mood-calendar-head h3 {
+  margin:0;
+  font-size:15px;
+}
+
+.iw-mood-calendar-nav {
+  display:flex;
+  gap:6px;
+}
+
+.iw-mood-weekdays,
+.iw-mood-calendar {
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:6px;
+}
+
+.iw-mood-weekdays {
+  margin-bottom:7px;
+  text-align:center;
+  color:var(--muted,#858b83);
+  font-size:10px;
+}
+
+.iw-mood-calendar-day {
+  min-width:0;
+  min-height:66px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  border:1px solid var(--border,#e5e7e3);
+  border-radius:9px;
+  background:var(--card,#fff);
+  color:inherit;
+  font:inherit;
+  cursor:pointer;
+}
+
+.iw-mood-calendar-day strong {
+  font-size:11px;
+}
+
+.iw-mood-calendar-day span {
+  font-size:19px;
+}
+
+.iw-mood-calendar-day small {
+  font-size:8px;
+  color:var(--muted,#858b83);
+}
+
+.iw-mood-calendar-day.selected {
+  border:2px solid var(--accent,#687c69);
+  background:var(--bg,#f1f3ed);
+}
+
+.iw-mood-calendar-day.empty {
+  border-color:transparent;
+  background:transparent;
+  cursor:default;
+}
+
+.iw-mood-calendar-day.today {
+  box-shadow:inset 0 0 0 1px var(--accent,#687c69);
+}
+
+.iw-mood-history-list {
+  display:grid;
+  gap:10px;
+}
+
+.iw-mood-record {
+  padding:14px;
+  border:1px solid var(--border,#e5e7e3);
+  border-radius:11px;
+  background:var(--card,#fff);
+}
+
+.iw-mood-record-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:9px;
+}
+
+.iw-mood-record-top strong {
+  font-size:13px;
+}
+
+.iw-mood-record p {
+  margin:7px 0;
+  font-size:12px;
+  line-height:1.8;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+}
+
+.iw-mood-record-meta {
+  color:var(--muted,#858b83);
+  font-size:10px;
+  line-height:1.7;
+}
+
+.iw-mood-empty {
+  padding:22px;
+  border:1px dashed var(--border,#e5e7e3);
+  border-radius:11px;
+  text-align:center;
+  color:var(--muted,#858b83);
+  font-size:12px;
+  line-height:1.8;
+}
+
+.iw-mood-chart {
+  display:grid;
+  gap:11px;
+}
+
+.iw-mood-chart-row {
+  display:grid;
+  grid-template-columns:85px minmax(0,1fr) 30px;
+  align-items:center;
+  gap:9px;
+  font-size:11px;
+}
+
+.iw-mood-chart-track {
+  height:9px;
+  overflow:hidden;
+  border-radius:20px;
+  background:var(--bg,#eceee9);
+}
+
+.iw-mood-chart-fill {
+  height:100%;
+  border-radius:20px;
+  background:var(--accent,#687c69);
+}
+
+.iw-mood-note {
+  color:var(--muted,#858b83);
+  font-size:10px;
+  line-height:1.8;
+}
+
+@media(max-width:760px) {
+  .iw-mood-stats {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .iw-mood-hero,
+  .iw-mood-card,
+  .iw-mood-form,
+  .iw-mood-calendar-box,
+  .iw-mood-history {
+    padding:13px;
+  }
+
+  .iw-mood-calendar-day {
+    min-height:55px;
+  }
+
+  .iw-mood-chart-row {
+    grid-template-columns:72px minmax(0,1fr) 25px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -6515,10 +6868,7 @@ function renderInnerWorld() {
   `;
 }
 
-function innerWorldGo(tab) {
-  innerWorldCurrentTab = tab;
-  renderInnerWorld();
-}
+
 
 function innerWorldRenderTab() {
   if (innerWorldCurrentTab === "dashboard") {
@@ -6535,6 +6885,10 @@ function innerWorldRenderTab() {
 
   if (innerWorldCurrentTab === "habits") {
     return innerWorldHabitStudio();
+  }
+
+  if (innerWorldCurrentTab === "moods") {
+    return innerWorldMoodDiary();
   }
 
   const selected = innerWorldTabs.find(x => x[0] === innerWorldCurrentTab);
@@ -8121,6 +8475,606 @@ function innerWorldHabitToggleCheck(habitId, dateString) {
     checks.push(dateString);
     checks.sort();
   }
+
+  saveData();
+  renderInnerWorld();
+}
+
+/* ========================================
+   MY INNER WORLD — MOOD & EMOTION DIARY
+======================================== */
+
+let innerWorldMoodSelectedDate = today();
+let innerWorldMoodCalendarYear = Number(today().slice(0,4));
+let innerWorldMoodCalendarMonth = Number(today().slice(5,7)) - 1;
+
+const innerWorldMoodOptions = [
+  {id:"happy",label:"행복",emoji:"😊"},
+  {id:"peaceful",label:"평온",emoji:"😌"},
+  {id:"excited",label:"설렘",emoji:"✨"},
+  {id:"grateful",label:"감사",emoji:"💛"},
+  {id:"proud",label:"뿌듯함",emoji:"🌷"},
+  {id:"curious",label:"호기심",emoji:"🔎"},
+  {id:"tired",label:"피곤함",emoji:"😴"},
+  {id:"worried",label:"걱정",emoji:"🌧️"},
+  {id:"sad",label:"속상함",emoji:"🥺"},
+  {id:"angry",label:"답답함",emoji:"🔥"},
+  {id:"lonely",label:"외로움",emoji:"🌙"},
+  {id:"confused",label:"복잡함",emoji:"🌀"},
+  {id:"calm",label:"차분함",emoji:"🍃"},
+  {id:"hopeful",label:"기대",emoji:"🌱"},
+  {id:"neutral",label:"그냥 평범함",emoji:"☁️"}
+];
+
+const innerWorldMoodInfluences = [
+  "학교 / 공부",
+  "친구",
+  "가족",
+  "취미 / 창작",
+  "휴식",
+  "수면",
+  "건강 / 컨디션",
+  "날씨",
+  "새로운 경험",
+  "나 자신에 대한 생각",
+  "특별한 이유 없음",
+  "기타"
+];
+
+const innerWorldMoodNeeds = [
+  "충분한 휴식",
+  "혼자만의 시간",
+  "누군가와 대화하기",
+  "응원과 격려",
+  "맛있는 음식",
+  "산책이나 가벼운 움직임",
+  "좋아하는 취미",
+  "생각 정리하기",
+  "아무것도 하지 않는 시간",
+  "새로운 자극과 경험"
+];
+
+function innerWorldMoodEscape(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[char]));
+}
+
+function innerWorldMoodFind(date) {
+  return data.innerWorld.moods.find(item => item.date === date);
+}
+
+function innerWorldMoodInfo(id) {
+  return innerWorldMoodOptions.find(item => item.id === id) || {
+    id:id,
+    label:id || "기록",
+    emoji:"☁️"
+  };
+}
+
+function innerWorldMoodDateOffset(dateString, offset) {
+  const parts = dateString.split("-").map(Number);
+  const date = new Date(parts[0],parts[1]-1,parts[2]);
+  date.setDate(date.getDate() + offset);
+
+  return [
+    date.getFullYear(),
+    String(date.getMonth()+1).padStart(2,"0"),
+    String(date.getDate()).padStart(2,"0")
+  ].join("-");
+}
+
+function innerWorldMoodMonthKey() {
+  return `${innerWorldMoodCalendarYear}-${String(innerWorldMoodCalendarMonth+1).padStart(2,"0")}`;
+}
+
+function innerWorldMoodCalendarMove(offset) {
+  const date = new Date(
+    innerWorldMoodCalendarYear,
+    innerWorldMoodCalendarMonth + offset,
+    1
+  );
+
+  innerWorldMoodCalendarYear = date.getFullYear();
+  innerWorldMoodCalendarMonth = date.getMonth();
+
+  renderInnerWorld();
+}
+
+function innerWorldMoodSelectDate(date) {
+  innerWorldMoodSelectedDate = date;
+  renderInnerWorld();
+}
+
+function innerWorldMoodCalendar() {
+  const first = new Date(
+    innerWorldMoodCalendarYear,
+    innerWorldMoodCalendarMonth,
+    1
+  );
+
+  const last = new Date(
+    innerWorldMoodCalendarYear,
+    innerWorldMoodCalendarMonth + 1,
+    0
+  );
+
+  const startDay = first.getDay();
+  const totalDays = last.getDate();
+
+  let cells = "";
+
+  for (let i=0; i<startDay; i++) {
+    cells += `<div class="iw-mood-calendar-day empty"></div>`;
+  }
+
+  for (let day=1; day<=totalDays; day++) {
+    const date = `${innerWorldMoodCalendarYear}-${String(innerWorldMoodCalendarMonth+1).padStart(2,"0")}-${String(day).padStart(2,"0")}`;
+    const record = innerWorldMoodFind(date);
+    const info = record ? innerWorldMoodInfo(record.mood) : null;
+    const selected = date === innerWorldMoodSelectedDate;
+    const isToday = date === today();
+
+    cells += `
+      <button
+        class="iw-mood-calendar-day ${selected ? "selected" : ""} ${isToday ? "today" : ""}"
+        onclick="innerWorldMoodSelectDate('${date}')"
+        title="${date}"
+      >
+        <strong>${day}</strong>
+        <span>${info ? info.emoji : "·"}</span>
+        <small>${record ? innerWorldMoodEscape(info.label) : ""}</small>
+      </button>
+    `;
+  }
+
+  return `
+    <div class="iw-mood-calendar-box">
+      <div class="iw-mood-calendar-head">
+        <h3>${innerWorldMoodCalendarYear}년 ${innerWorldMoodCalendarMonth+1}월</h3>
+        <div class="iw-mood-calendar-nav">
+          <button class="iw-mood-button" onclick="innerWorldMoodCalendarMove(-1)">←</button>
+          <button class="iw-mood-button" onclick="innerWorldMoodCalendarMove(1)">→</button>
+        </div>
+      </div>
+
+      <div class="iw-mood-weekdays">
+        <span>일</span>
+        <span>월</span>
+        <span>화</span>
+        <span>수</span>
+        <span>목</span>
+        <span>금</span>
+        <span>토</span>
+      </div>
+
+      <div class="iw-mood-calendar">
+        ${cells}
+      </div>
+
+      <p class="iw-mood-note" style="margin-top:12px">
+        날짜를 누르면 해당 날짜의 감정 기록을 확인하거나 새로 작성할 수 있어요.
+      </p>
+    </div>
+  `;
+}
+
+function innerWorldMoodOptionsHTML(options,selected,groupName) {
+  return options.map(item => {
+    const id = typeof item === "string" ? item : item.id;
+    const label = typeof item === "string" ? item : `${item.emoji} ${item.label}`;
+    const active = selected.includes(id);
+
+    return `
+      <button
+        type="button"
+        class="iw-mood-option ${active ? "selected" : ""}"
+        data-mood-group="${groupName}"
+        data-mood-value="${innerWorldMoodEscape(id)}"
+        aria-pressed="${active}"
+        onclick="innerWorldMoodToggleOption(this)"
+      >
+        ${innerWorldMoodEscape(label)}
+      </button>
+    `;
+  }).join("");
+}
+
+function innerWorldMoodToggleOption(button) {
+  const group = button.dataset.moodGroup;
+  const value = button.dataset.moodValue;
+
+  if (group === "main") {
+    document.querySelectorAll('[data-mood-group="main"]').forEach(item => {
+      item.classList.remove("selected");
+      item.setAttribute("aria-pressed","false");
+    });
+
+    button.classList.add("selected");
+    button.setAttribute("aria-pressed","true");
+    return;
+  }
+
+  button.classList.toggle("selected");
+  button.setAttribute(
+    "aria-pressed",
+    button.classList.contains("selected") ? "true" : "false"
+  );
+}
+
+function innerWorldMoodSelectedValues(group) {
+  return Array.from(
+    document.querySelectorAll(`[data-mood-group="${group}"].selected`)
+  ).map(button => button.dataset.moodValue);
+}
+
+function innerWorldMoodStats() {
+  const month = innerWorldMoodMonthKey();
+
+  const records = data.innerWorld.moods.filter(
+    item => item.date && item.date.startsWith(month)
+  );
+
+  const counts = {};
+
+  records.forEach(record => {
+    const id = record.mood || "neutral";
+    counts[id] = (counts[id] || 0) + 1;
+  });
+
+  const sorted = Object.entries(counts)
+    .sort((a,b) => b[1]-a[1]);
+
+  const most = sorted.length
+    ? innerWorldMoodInfo(sorted[0][0])
+    : null;
+
+  return {
+    records,
+    counts,
+    most,
+    sorted
+  };
+}
+
+function innerWorldMoodHistory() {
+  const records = data.innerWorld.moods
+    .slice()
+    .sort((a,b) => b.date.localeCompare(a.date));
+
+  if (!records.length) {
+    return `
+      <div class="iw-mood-empty">
+        아직 감정 기록이 없어요.<br>
+        오늘의 감정을 첫 번째로 남겨 보세요. ☁️
+      </div>
+    `;
+  }
+
+  return `
+    <div class="iw-mood-history-list">
+      ${records.map(record => {
+        const info = innerWorldMoodInfo(record.mood);
+
+        return `
+          <div class="iw-mood-record">
+            <div class="iw-mood-record-top">
+              <strong>
+                ${innerWorldMoodEscape(record.date)}
+                · ${info.emoji} ${innerWorldMoodEscape(info.label)}
+              </strong>
+              <span class="iw-mood-record-meta">
+                ${Array.isArray(record.emotions) ? record.emotions.length : 0}개 감정
+              </span>
+            </div>
+
+            ${record.goodMoment ? `
+              <p><strong>좋았던 순간</strong><br>${innerWorldMoodEscape(record.goodMoment)}</p>
+            ` : ""}
+
+            ${record.note ? `
+              <p>${innerWorldMoodEscape(record.note)}</p>
+            ` : ""}
+
+            ${record.tomorrow ? `
+              <p><strong>내일의 나에게</strong><br>${innerWorldMoodEscape(record.tomorrow)}</p>
+            ` : ""}
+
+            <div class="iw-mood-record-meta">
+              감정: ${(record.emotions || []).map(id => {
+                const item = innerWorldMoodInfo(id);
+                return `${item.emoji} ${item.label}`;
+              }).map(innerWorldMoodEscape).join(" · ") || "기록 없음"}
+            </div>
+
+            <div class="iw-mood-actions">
+              <button
+                class="iw-mood-button"
+                onclick="innerWorldMoodSelectDate('${record.date}')"
+              >열어 보기 / 수정</button>
+
+              <button
+                class="iw-mood-button iw-mood-danger"
+                onclick="innerWorldMoodDelete('${record.date}')"
+              >삭제</button>
+            </div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+
+function innerWorldMoodDiary() {
+  const date = innerWorldMoodSelectedDate;
+  const record = innerWorldMoodFind(date);
+  const stats = innerWorldMoodStats();
+
+  const selectedMood = record ? record.mood : "";
+  const selectedEmotions = record && Array.isArray(record.emotions)
+    ? record.emotions
+    : [];
+
+  const selectedInfluences = record && Array.isArray(record.influences)
+    ? record.influences
+    : [];
+
+  const selectedNeeds = record && Array.isArray(record.needs)
+    ? record.needs
+    : [];
+
+  const info = selectedMood ? innerWorldMoodInfo(selectedMood) : null;
+
+  return `
+    <div class="iw-mood-wrap">
+
+      <div class="iw-mood-hero">
+        <h2>MOOD & EMOTION DIARY ☁️</h2>
+        <p>
+          오늘의 마음을 있는 그대로 기록하는 공간이에요.
+          기분이 좋은 날도, 복잡한 날도, 아무 느낌이 없는 날도 괜찮아요.
+          감정에 점수를 매기지 말고 나를 살펴보세요.
+        </p>
+      </div>
+
+      <div class="iw-mood-stats">
+        <div class="iw-mood-stat">
+          <span>THIS MONTH</span>
+          <strong>${stats.records.length}</strong>
+          <span>이번 달 기록</span>
+        </div>
+
+        <div class="iw-mood-stat">
+          <span>MAIN MOOD</span>
+          <strong>${stats.most ? stats.most.emoji : "☁️"}</strong>
+          <span>${stats.most ? innerWorldMoodEscape(stats.most.label) : "아직 기록 없음"}</span>
+        </div>
+
+        <div class="iw-mood-stat">
+          <span>ALL RECORDS</span>
+          <strong>${data.innerWorld.moods.length}</strong>
+          <span>전체 감정 기록</span>
+        </div>
+
+        <div class="iw-mood-stat">
+          <span>SELECTED DATE</span>
+          <strong style="font-size:13px">${innerWorldMoodEscape(date)}</strong>
+          <span>${record ? "기록 있음" : "새 기록"}</span>
+        </div>
+      </div>
+
+      <div class="iw-mood-form">
+
+        <div class="iw-mood-field">
+          <label for="iwMoodDate">기록 날짜</label>
+          <input
+            id="iwMoodDate"
+            type="date"
+            value="${innerWorldMoodEscape(date)}"
+            max="${today()}"
+            onchange="innerWorldMoodSelectDate(this.value)"
+          >
+        </div>
+
+        <div class="iw-mood-field">
+          <label>오늘의 대표 기분</label>
+          <p class="iw-mood-section-desc">
+            오늘을 가장 잘 표현하는 감정 하나를 골라 주세요.
+          </p>
+
+          <div class="iw-mood-options">
+            ${innerWorldMoodOptionsHTML(innerWorldMoodOptions,selectedMood ? [selectedMood] : [],"main")}
+          </div>
+        </div>
+
+        <div class="iw-mood-field">
+          <label>오늘 느낀 감정들</label>
+          <p class="iw-mood-section-desc">
+            여러 개를 선택해도 괜찮아요. 감정은 한 가지로만 정해지지 않으니까요.
+          </p>
+
+          <div class="iw-mood-options">
+            ${innerWorldMoodOptionsHTML(innerWorldMoodOptions,selectedEmotions,"emotion")}
+          </div>
+        </div>
+
+        <div class="iw-mood-field">
+          <label>오늘 감정에 영향을 준 것</label>
+          <div class="iw-mood-options">
+            ${innerWorldMoodOptionsHTML(innerWorldMoodInfluences,selectedInfluences,"influence")}
+          </div>
+        </div>
+
+        <div class="iw-mood-field">
+          <label>지금 나에게 필요한 것</label>
+          <div class="iw-mood-options">
+            ${innerWorldMoodOptionsHTML(innerWorldMoodNeeds,selectedNeeds,"need")}
+          </div>
+        </div>
+
+        <div class="iw-mood-field">
+          <label for="iwMoodGoodMoment">오늘 좋았던 순간</label>
+          <textarea
+            id="iwMoodGoodMoment"
+            maxlength="1500"
+            placeholder="아주 작은 일이어도 좋아요. 오늘 기억하고 싶은 순간을 적어 보세요."
+          >${record ? innerWorldMoodEscape(record.goodMoment || "") : ""}</textarea>
+        </div>
+
+        <div class="iw-mood-field">
+          <label for="iwMoodNote">오늘의 감정 일기</label>
+          <textarea
+            id="iwMoodNote"
+            maxlength="5000"
+            placeholder="오늘 어떤 일이 있었는지, 어떤 생각이 들었는지, 지금 마음이 어떤지 자유롭게 적어 보세요."
+          >${record ? innerWorldMoodEscape(record.note || "") : ""}</textarea>
+        </div>
+
+        <div class="iw-mood-field">
+          <label for="iwMoodTomorrow">내일의 나에게</label>
+          <textarea
+            id="iwMoodTomorrow"
+            maxlength="1500"
+            placeholder="내일의 나에게 해 주고 싶은 말이나 작은 응원을 남겨 보세요."
+          >${record ? innerWorldMoodEscape(record.tomorrow || "") : ""}</textarea>
+        </div>
+
+        <div class="iw-mood-actions">
+          <button
+            class="iw-mood-primary"
+            onclick="innerWorldMoodSave()"
+          >${record ? "수정 내용 저장하기" : "오늘의 감정 저장하기"}</button>
+
+          ${record ? `
+            <button
+              class="iw-mood-button iw-mood-danger"
+              onclick="innerWorldMoodDelete('${date}')"
+            >이 기록 삭제</button>
+          ` : ""}
+        </div>
+
+        <p class="iw-mood-note">
+          같은 날짜에 다시 저장하면 기존 기록이 수정돼요.
+          기록은 이 기기의 MY LIFE 저장 공간에 보관됩니다.
+        </p>
+
+      </div>
+
+      ${innerWorldMoodCalendar()}
+
+      <div class="iw-mood-card">
+        <h3 class="iw-mood-section-title">THIS MONTH'S EMOTIONS · 이번 달 감정</h3>
+
+        ${stats.sorted.length ? `
+          <div class="iw-mood-chart">
+            ${stats.sorted.map(([id,count]) => {
+              const item = innerWorldMoodInfo(id);
+              const max = stats.sorted[0][1];
+              const width = Math.round(count / max * 100);
+
+              return `
+                <div class="iw-mood-chart-row">
+                  <span>${item.emoji} ${innerWorldMoodEscape(item.label)}</span>
+                  <div class="iw-mood-chart-track">
+                    <div class="iw-mood-chart-fill" style="width:${width}%"></div>
+                  </div>
+                  <strong>${count}</strong>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        ` : `
+          <div class="iw-mood-empty">
+            이번 달 기록을 남기면 감정 통계가 여기에 나타나요.
+          </div>
+        `}
+      </div>
+
+      <div class="iw-mood-history">
+        <h3 class="iw-mood-section-title">MY EMOTION ARCHIVE · 지난 기록</h3>
+        ${innerWorldMoodHistory()}
+      </div>
+
+    </div>
+  `;
+}
+
+function innerWorldMoodSave() {
+  const date = document.getElementById("iwMoodDate").value;
+  const mood = innerWorldMoodSelectedValues("main")[0] || "";
+  const emotions = innerWorldMoodSelectedValues("emotion");
+  const influences = innerWorldMoodSelectedValues("influence");
+  const needs = innerWorldMoodSelectedValues("need");
+
+  const goodMoment = document.getElementById("iwMoodGoodMoment").value.trim();
+  const note = document.getElementById("iwMoodNote").value.trim();
+  const tomorrow = document.getElementById("iwMoodTomorrow").value.trim();
+
+  if (!date) {
+    alert("기록 날짜를 선택해 주세요.");
+    return;
+  }
+
+  if (date > today()) {
+    alert("아직 오지 않은 날짜에는 기록할 수 없어요.");
+    return;
+  }
+
+  if (!mood && !emotions.length && !goodMoment && !note && !tomorrow) {
+    alert("감정이나 일기 내용을 하나 이상 작성해 주세요.");
+    return;
+  }
+
+  const existing = innerWorldMoodFind(date);
+
+  const record = {
+    id:existing ? existing.id : uid(),
+    date,
+    mood:mood || (emotions[0] || "neutral"),
+    emotions,
+    influences,
+    needs,
+    goodMoment,
+    note,
+    tomorrow,
+    updatedAt:today(),
+    createdAt:existing ? existing.createdAt : today()
+  };
+
+  if (existing) {
+    Object.assign(existing,record);
+  } else {
+    data.innerWorld.moods.push(record);
+  }
+
+  data.innerWorld.moods.sort((a,b) => a.date.localeCompare(b.date));
+
+  innerWorldMoodSelectedDate = date;
+  innerWorldMoodCalendarYear = Number(date.slice(0,4));
+  innerWorldMoodCalendarMonth = Number(date.slice(5,7)) - 1;
+
+  saveData();
+  renderInnerWorld();
+
+  alert("오늘의 감정 기록을 저장했어요. ☁️");
+}
+
+function innerWorldMoodDelete(date) {
+  const record = innerWorldMoodFind(date);
+
+  if (!record) return;
+
+  if (!confirm(`${date} 감정 기록을 삭제할까요?`)) {
+    return;
+  }
+
+  data.innerWorld.moods = data.innerWorld.moods.filter(
+    item => item.date !== date
+  );
 
   saveData();
   renderInnerWorld();
