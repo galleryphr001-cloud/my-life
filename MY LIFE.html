@@ -6541,6 +6541,541 @@ function innerWorldDiaryOpenPrint(title, records) {
   setTimeout(cleanPrint, 1500);
 }
 
+/* ========================================
+   MY INNER WORLD — QUESTION DIARY
+======================================== */
+
+let innerWorldQuestionCurrentId = "q001";
+let innerWorldQuestionCurrentCategory = "ALL";
+let innerWorldQuestionFavoritesOnly = false;
+let innerWorldQuestionSearchText = "";
+
+const innerWorldQuestionCategories = [
+  { id:"WHO AM I", name:"WHO AM I", emoji:"🪞", description:"나라는 사람을 알아가는 질문" },
+  { id:"MY VALUES", name:"MY VALUES", emoji:"🧭", description:"내가 중요하게 생각하는 것" },
+  { id:"MY INTERESTS", name:"MY INTERESTS", emoji:"🎨", description:"내 취향과 좋아하는 것" },
+  { id:"MY DREAMS", name:"MY DREAMS", emoji:"🌱", description:"꿈과 바라는 미래" },
+  { id:"MY PAST", name:"MY PAST", emoji:"📖", description:"지나온 시간과 기억" },
+  { id:"MY FUTURE", name:"MY FUTURE", emoji:"🌷", description:"앞으로의 나와 미래" },
+  { id:"MY RELATIONSHIPS", name:"MY RELATIONSHIPS", emoji:"💌", description:"사람과 관계에 관한 생각" },
+  { id:"MY CREATIVITY", name:"MY CREATIVITY", emoji:"🪄", description:"상상력과 창작에 관한 질문" },
+  { id:"DEEP THINKING", name:"DEEP THINKING", emoji:"🌌", description:"생각을 넓혀 보는 질문" },
+  { id:"MY DAILY LIFE", name:"MY DAILY LIFE", emoji:"☁️", description:"평범한 하루를 돌아보는 질문" }
+];
+
+const innerWorldQuestionData = [
+  // WHO AM I
+  {id:"q001",category:"WHO AM I",question:"나는 어떤 사람이라고 생각하는가?"},
+  {id:"q002",category:"WHO AM I",question:"다른 사람에게 보여 주는 나와 혼자 있을 때의 나는 어떻게 다른가?"},
+  {id:"q003",category:"WHO AM I",question:"내가 가진 장점 중 스스로 가장 마음에 드는 것은?"},
+  {id:"q004",category:"WHO AM I",question:"나는 어떤 순간에 가장 나답다고 느끼는가?"},
+  {id:"q005",category:"WHO AM I",question:"내 성격을 세 단어로 표현한다면?"},
+  {id:"q006",category:"WHO AM I",question:"내가 생각하는 나만의 특별한 점은?"},
+  {id:"q007",category:"WHO AM I",question:"나는 어떤 상황에서 자신감이 생기는가?"},
+  {id:"q008",category:"WHO AM I",question:"요즘 새롭게 발견한 나의 모습은?"},
+  {id:"q009",category:"WHO AM I",question:"내가 다른 사람에게 꼭 이해받고 싶은 부분은?"},
+  {id:"q010",category:"WHO AM I",question:"앞으로 더 알아가고 싶은 나의 모습은?"},
+
+  // MY VALUES
+  {id:"q011",category:"MY VALUES",question:"내가 살아가면서 가장 중요하게 생각하는 가치는?"},
+  {id:"q012",category:"MY VALUES",question:"절대 잃고 싶지 않은 나만의 원칙은?"},
+  {id:"q013",category:"MY VALUES",question:"내가 생각하는 진정한 행복이란?"},
+  {id:"q014",category:"MY VALUES",question:"나는 어떤 사람을 멋있다고 생각하는가?"},
+  {id:"q015",category:"MY VALUES",question:"내가 중요하게 여기는 약속이나 태도는?"},
+  {id:"q016",category:"MY VALUES",question:"성공보다 더 중요하다고 생각하는 것은?"},
+  {id:"q017",category:"MY VALUES",question:"내가 누군가에게 꼭 지켜 주고 싶은 것은?"},
+  {id:"q018",category:"MY VALUES",question:"어떤 선택을 할 때 가장 중요하게 생각하는 기준은?"},
+  {id:"q019",category:"MY VALUES",question:"내가 싫어하는 행동과 그 이유는?"},
+  {id:"q020",category:"MY VALUES",question:"시간이 지나도 변하지 않았으면 하는 나의 가치관은?"},
+
+  // MY INTERESTS
+  {id:"q021",category:"MY INTERESTS",question:"요즘 가장 관심이 가는 주제는?"},
+  {id:"q022",category:"MY INTERESTS",question:"시간 가는 줄 모르고 빠져드는 활동은?"},
+  {id:"q023",category:"MY INTERESTS",question:"내 취향을 가장 잘 보여 주는 영화나 책은?"},
+  {id:"q024",category:"MY INTERESTS",question:"최근 새롭게 좋아하게 된 것은?"},
+  {id:"q025",category:"MY INTERESTS",question:"언젠가 깊게 공부해 보고 싶은 분야는?"},
+  {id:"q026",category:"MY INTERESTS",question:"내가 좋아하는 공간의 공통점은?"},
+  {id:"q027",category:"MY INTERESTS",question:"좋아하는 음악을 들을 때 어떤 기분이 드는가?"},
+  {id:"q028",category:"MY INTERESTS",question:"돈이나 시간이 충분하다면 배워 보고 싶은 것은?"},
+  {id:"q029",category:"MY INTERESTS",question:"나만 알고 있기 아까운 취향이나 추천거리는?"},
+  {id:"q030",category:"MY INTERESTS",question:"앞으로 새롭게 도전해 보고 싶은 취미는?"},
+
+  // MY DREAMS
+  {id:"q031",category:"MY DREAMS",question:"내가 오래전부터 마음에 품고 있는 꿈은?"},
+  {id:"q032",category:"MY DREAMS",question:"내가 꿈꾸는 이상적인 하루는 어떤 모습인가?"},
+  {id:"q033",category:"MY DREAMS",question:"꼭 한 번 경험해 보고 싶은 일은?"},
+  {id:"q034",category:"MY DREAMS",question:"내가 닮고 싶은 사람과 그 이유는?"},
+  {id:"q035",category:"MY DREAMS",question:"내가 만들고 싶은 미래의 공간은 어떤 모습인가?"},
+  {id:"q036",category:"MY DREAMS",question:"지금의 나에게 가장 설레는 목표는?"},
+  {id:"q037",category:"MY DREAMS",question:"언젠가 꼭 가 보고 싶은 장소는?"},
+  {id:"q038",category:"MY DREAMS",question:"내가 세상에 남기고 싶은 것은?"},
+  {id:"q039",category:"MY DREAMS",question:"어떤 일을 할 때 보람을 느끼는 사람이 되고 싶은가?"},
+  {id:"q040",category:"MY DREAMS",question:"아직 말하지 못한 나의 작은 꿈은?"},
+
+  // MY PAST
+  {id:"q041",category:"MY PAST",question:"어릴 적 가장 선명하게 기억나는 장면은?"},
+  {id:"q042",category:"MY PAST",question:"지금도 떠올리면 기분이 좋아지는 추억은?"},
+  {id:"q043",category:"MY PAST",question:"예전의 내가 지금의 나에게 해 줄 것 같은 말은?"},
+  {id:"q044",category:"MY PAST",question:"지나고 나서 의미를 새롭게 알게 된 경험은?"},
+  {id:"q045",category:"MY PAST",question:"내가 한때 푹 빠져 있었던 것은?"},
+  {id:"q046",category:"MY PAST",question:"과거의 나에게 고맙다고 말하고 싶은 일은?"},
+  {id:"q047",category:"MY PAST",question:"오래 기억하고 싶은 사람과 그 사람과의 추억은?"},
+  {id:"q048",category:"MY PAST",question:"예전과 비교해 가장 많이 달라진 점은?"},
+  {id:"q049",category:"MY PAST",question:"다시 경험할 수 있다면 돌아가 보고 싶은 하루는?"},
+  {id:"q050",category:"MY PAST",question:"지금의 나를 만드는 데 영향을 준 경험은?"},
+
+  // MY FUTURE
+  {id:"q051",category:"MY FUTURE",question:"1년 뒤의 나는 어떤 하루를 보내고 있을까?"},
+  {id:"q052",category:"MY FUTURE",question:"미래의 내가 지금의 나에게 고마워할 일은?"},
+  {id:"q053",category:"MY FUTURE",question:"앞으로 고쳐 보고 싶은 생활 습관은?"},
+  {id:"q054",category:"MY FUTURE",question:"미래에도 계속 간직하고 싶은 취미는?"},
+  {id:"q055",category:"MY FUTURE",question:"앞으로 더 자주 해 보고 싶은 경험은?"},
+  {id:"q056",category:"MY FUTURE",question:"미래의 나에게 꼭 물어보고 싶은 질문은?"},
+  {id:"q057",category:"MY FUTURE",question:"몇 년 뒤에는 어떤 능력을 갖추고 싶을까?"},
+  {id:"q058",category:"MY FUTURE",question:"미래의 나에게 남기고 싶은 응원 한마디는?"},
+  {id:"q059",category:"MY FUTURE",question:"앞으로의 시간을 어떤 마음으로 보내고 싶은가?"},
+  {id:"q060",category:"MY FUTURE",question:"미래의 내가 지금과 똑같이 좋아했으면 하는 것은?"},
+
+  // MY RELATIONSHIPS
+  {id:"q061",category:"MY RELATIONSHIPS",question:"나에게 좋은 친구란 어떤 사람인가?"},
+  {id:"q062",category:"MY RELATIONSHIPS",question:"사람들과 함께 있을 때 내가 편안함을 느끼는 순간은?"},
+  {id:"q063",category:"MY RELATIONSHIPS",question:"고마움을 전하고 싶은 사람은 누구인가?"},
+  {id:"q064",category:"MY RELATIONSHIPS",question:"내가 다른 사람에게 자주 해 주는 배려는?"},
+  {id:"q065",category:"MY RELATIONSHIPS",question:"좋은 대화를 만드는 데 가장 중요하다고 생각하는 것은?"},
+  {id:"q066",category:"MY RELATIONSHIPS",question:"내가 관계에서 중요하게 생각하는 경계와 약속은?"},
+  {id:"q067",category:"MY RELATIONSHIPS",question:"누군가에게 들었던 말 중 오래 기억에 남는 말은?"},
+  {id:"q068",category:"MY RELATIONSHIPS",question:"나는 어떤 방식으로 마음을 표현하는 편인가?"},
+  {id:"q069",category:"MY RELATIONSHIPS",question:"함께 있으면 나도 좋은 사람이 되는 것 같은 사람은?"},
+  {id:"q070",category:"MY RELATIONSHIPS",question:"앞으로 더 잘하고 싶은 관계의 모습은?"},
+
+  // MY CREATIVITY
+  {id:"q071",category:"MY CREATIVITY",question:"내가 이야기를 만든다면 어떤 이야기를 쓰고 싶은가?"},
+  {id:"q072",category:"MY CREATIVITY",question:"나만의 브랜드를 만든다면 어떤 분위기일까?"},
+  {id:"q073",category:"MY CREATIVITY",question:"요즘 머릿속에 떠오르는 창작 아이디어는?"},
+  {id:"q074",category:"MY CREATIVITY",question:"내 일상을 한 편의 영화로 만든다면 제목은?"},
+  {id:"q075",category:"MY CREATIVITY",question:"내가 만들고 싶은 웹사이트나 앱은?"},
+  {id:"q076",category:"MY CREATIVITY",question:"창작할 때 가장 중요하게 생각하는 것은?"},
+  {id:"q077",category:"MY CREATIVITY",question:"나만의 캐릭터를 만든다면 어떤 성격일까?"},
+  {id:"q078",category:"MY CREATIVITY",question:"내가 좋아하는 색과 분위기로 방을 꾸민다면?"},
+  {id:"q079",category:"MY CREATIVITY",question:"아무런 평가도 받지 않는다면 무엇을 만들어 보고 싶은가?"},
+  {id:"q080",category:"MY CREATIVITY",question:"내 상상력을 자극하는 장소나 물건은?"},
+
+  // DEEP THINKING
+  {id:"q081",category:"DEEP THINKING",question:"나에게 시간이란 어떤 의미인가?"},
+  {id:"q082",category:"DEEP THINKING",question:"행복은 발견하는 것일까, 만들어 가는 것일까?"},
+  {id:"q083",category:"DEEP THINKING",question:"사람은 어떤 계기로 성장한다고 생각하는가?"},
+  {id:"q084",category:"DEEP THINKING",question:"완벽하지 않아도 괜찮다는 것은 어떤 의미일까?"},
+  {id:"q085",category:"DEEP THINKING",question:"내가 생각하는 자유로운 삶이란?"},
+  {id:"q086",category:"DEEP THINKING",question:"실패와 경험의 차이는 무엇이라고 생각하는가?"},
+  {id:"q087",category:"DEEP THINKING",question:"나에게 충분하다는 말은 어떤 의미인가?"},
+  {id:"q088",category:"DEEP THINKING",question:"사람마다 행복의 기준이 다른 이유는 무엇일까?"},
+  {id:"q089",category:"DEEP THINKING",question:"내가 세상에 대해 더 알고 싶은 질문은?"},
+  {id:"q090",category:"DEEP THINKING",question:"지금까지의 생각 중 새롭게 바뀐 생각은?"},
+
+  // MY DAILY LIFE
+  {id:"q091",category:"MY DAILY LIFE",question:"오늘 하루 중 가장 기억에 남는 순간은?"},
+  {id:"q092",category:"MY DAILY LIFE",question:"요즘 나를 자주 웃게 만드는 것은?"},
+  {id:"q093",category:"MY DAILY LIFE",question:"최근 나에게 작은 기쁨을 준 것은?"},
+  {id:"q094",category:"MY DAILY LIFE",question:"요즘 자주 듣는 노래와 그 이유는?"},
+  {id:"q095",category:"MY DAILY LIFE",question:"내가 좋아하는 하루의 시간대는?"},
+  {id:"q096",category:"MY DAILY LIFE",question:"오늘 새롭게 알게 된 사실은?"},
+  {id:"q097",category:"MY DAILY LIFE",question:"요즘 나의 머릿속을 가장 많이 차지하는 생각은?"},
+  {id:"q098",category:"MY DAILY LIFE",question:"최근 나에게 고마웠던 평범한 일은?"},
+  {id:"q099",category:"MY DAILY LIFE",question:"오늘의 나에게 어울리는 제목을 붙인다면?"},
+  {id:"q100",category:"MY DAILY LIFE",question:"지금 이 순간의 나에게 해 주고 싶은 말은?"}
+];
+
+function innerWorldQuestionEscape(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[char]));
+}
+
+function innerWorldQuestionCategoryName(id) {
+  const category = innerWorldQuestionCategories.find(item => item.id === id);
+  return category ? `${category.emoji} ${category.name}` : id;
+}
+
+function innerWorldQuestionRecord(questionId) {
+  return data.innerWorld.questionDiary.find(item => item.questionId === questionId);
+}
+
+function innerWorldQuestionIsFavorite(questionId) {
+  return data.innerWorld.questionFavorites.includes(questionId);
+}
+
+function innerWorldQuestionFilteredData() {
+  const keyword = innerWorldQuestionSearchText.trim().toLowerCase();
+
+  return innerWorldQuestionData.filter(question => {
+    const categoryMatch =
+      innerWorldQuestionCurrentCategory === "ALL" ||
+      question.category === innerWorldQuestionCurrentCategory;
+
+    const favoriteMatch =
+      !innerWorldQuestionFavoritesOnly ||
+      innerWorldQuestionIsFavorite(question.id);
+
+    const record = innerWorldQuestionRecord(question.id);
+    const searchMatch =
+      !keyword ||
+      question.question.toLowerCase().includes(keyword) ||
+      (record && record.answer.toLowerCase().includes(keyword));
+
+    return categoryMatch && favoriteMatch && searchMatch;
+  });
+}
+
+function innerWorldQuestionDiary() {
+  const questions = innerWorldQuestionFilteredData();
+  const selectedQuestion = innerWorldQuestionData.find(
+    item => item.id === innerWorldQuestionCurrentId
+  ) || innerWorldQuestionData[0];
+
+  const selectedRecord = innerWorldQuestionRecord(selectedQuestion.id);
+  const answeredCount = data.innerWorld.questionDiary.length;
+  const favoriteCount = data.innerWorld.questionFavorites.length;
+  const category = innerWorldQuestionCategoryName(selectedQuestion.category);
+
+  return `
+    <div class="iw-question-wrap">
+
+      <div class="iw-question-intro">
+        <h2>QUESTION DIARY ✎</h2>
+        <p>
+          나에게 질문하고, 나의 대답을 기록해 보세요.
+          정답은 없어요. 오늘의 생각을 솔직하게 남기면 충분해요.
+        </p>
+        <div class="iw-question-note" style="margin-top:12px">
+          답변한 질문 ${answeredCount} / 100 · 즐겨찾기 ${favoriteCount}개
+        </div>
+      </div>
+
+      <div class="iw-question-toolbar">
+        <select onchange="innerWorldQuestionChangeCategory(this.value)">
+          <option value="ALL" ${innerWorldQuestionCurrentCategory === "ALL" ? "selected" : ""}>전체 카테고리</option>
+          ${innerWorldQuestionCategories.map(item => `
+            <option value="${item.id}" ${innerWorldQuestionCurrentCategory === item.id ? "selected" : ""}>
+              ${item.emoji} ${item.name}
+            </option>
+          `).join("")}
+        </select>
+
+        <input
+          id="iwQuestionSearch"
+          type="search"
+          placeholder="질문 또는 답변 검색"
+          value="${innerWorldQuestionEscape(innerWorldQuestionSearchText)}"
+          onkeydown="if(event.key==='Enter'){innerWorldQuestionSearch(this.value)}"
+        >
+
+        <button class="iw-question-button" onclick="innerWorldQuestionSearch(document.getElementById('iwQuestionSearch').value)">검색</button>
+
+        <button
+          class="iw-question-button ${innerWorldQuestionFavoritesOnly ? "active" : ""}"
+          onclick="innerWorldQuestionToggleFavoritesView()"
+        >♡ 즐겨찾기</button>
+
+        <button class="iw-question-button primary" onclick="innerWorldQuestionRandom()">
+          ✦ 랜덤 질문
+        </button>
+      </div>
+
+      <div class="iw-question-note">
+        카테고리를 선택해 질문을 둘러보거나, 랜덤 질문으로 새로운 생각을 시작해 보세요.
+      </div>
+
+      <div class="iw-question-layout">
+
+        <div class="iw-question-panel">
+          <h3>QUESTION LIST · ${questions.length}</h3>
+          <div class="iw-question-list">
+            ${questions.length ? questions.map(question => {
+              const record = innerWorldQuestionRecord(question.id);
+              const favorite = innerWorldQuestionIsFavorite(question.id);
+              return `
+                <button
+                  class="iw-question-item ${question.id === selectedQuestion.id ? "selected" : ""}"
+                  onclick="innerWorldQuestionSelect('${question.id}')"
+                >
+                  <strong>
+                    ${favorite ? "♥ " : ""}
+                    ${innerWorldQuestionEscape(question.question)}
+                  </strong>
+                  <span>
+                    ${innerWorldQuestionCategoryName(question.category)}
+                    · ${record ? "답변 완료" : "아직 답변하지 않음"}
+                  </span>
+                </button>
+              `;
+            }).join("") : `
+              <div class="iw-question-empty">
+                조건에 맞는 질문이 없어요.<br>
+                다른 카테고리나 검색어를 선택해 보세요.
+              </div>
+            `}
+          </div>
+        </div>
+
+        <div class="iw-question-panel">
+          <div class="iw-question-editor">
+            <div class="iw-question-category">${innerWorldQuestionEscape(category)}</div>
+            <h3>${innerWorldQuestionEscape(selectedQuestion.question)}</h3>
+
+            <div class="iw-question-note">
+              ${selectedRecord ? `마지막 수정: ${innerWorldQuestionEscape(selectedRecord.updatedAt || selectedRecord.date)}` : "아직 답변하지 않은 질문이에요."}
+            </div>
+
+            <textarea
+              id="iwQuestionAnswer"
+              placeholder="이 질문에 대한 나의 생각을 자유롭게 적어 보세요..."
+            >${selectedRecord ? innerWorldQuestionEscape(selectedRecord.answer) : ""}</textarea>
+
+            <div class="iw-question-toolbar">
+              <button class="iw-question-button primary" onclick="innerWorldQuestionSave()">
+                저장하기
+              </button>
+              <button
+                class="iw-question-button ${innerWorldQuestionIsFavorite(selectedQuestion.id) ? "active" : ""}"
+                onclick="innerWorldQuestionToggleFavorite('${selectedQuestion.id}')"
+              >
+                ${innerWorldQuestionIsFavorite(selectedQuestion.id) ? "♥ 즐겨찾기 해제" : "♡ 즐겨찾기"}
+              </button>
+              ${selectedRecord ? `
+                <button class="iw-question-button" onclick="innerWorldQuestionDelete('${selectedQuestion.id}')">
+                  답변 삭제
+                </button>
+              ` : ""}
+            </div>
+
+            <div class="iw-question-note">
+              답변은 이 기기의 MY LIFE 저장 공간에 자동으로 보관돼요.
+              중요한 기록은 설정 메뉴에서 백업 파일도 만들어 두세요.
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="iw-question-panel">
+        <h3>MY ANSWERS · 내가 남긴 답변</h3>
+        <div class="iw-question-records">
+          ${data.innerWorld.questionDiary.length ? data.innerWorld.questionDiary
+            .slice()
+            .sort((a,b) => (b.updatedAt || b.date || "").localeCompare(a.updatedAt || a.date || ""))
+            .map(record => `
+              <div class="iw-question-record">
+                <small>
+                  ${innerWorldQuestionEscape(record.date || "")}
+                  · ${innerWorldQuestionEscape(innerWorldQuestionCategoryName(record.category))}
+                </small>
+                <h4>${innerWorldQuestionEscape(record.question)}</h4>
+                <p>${innerWorldQuestionEscape(record.answer)}</p>
+                <div class="iw-question-record-actions">
+                  <button class="iw-question-button" onclick="innerWorldQuestionSelect('${record.questionId}')">
+                    답변 수정하기
+                  </button>
+                </div>
+              </div>
+            `).join("") : `
+              <div class="iw-question-empty">
+                아직 작성한 답변이 없어요.<br>
+                마음에 드는 질문을 골라 첫 번째 기록을 남겨 보세요.
+              </div>
+            `}
+        </div>
+      </div>
+
+      <div class="iw-question-panel">
+        <h3>AI QUESTION GENERATOR ✦</h3>
+        <p class="iw-question-note">
+          아래 프롬프트를 복사해 AI에게 전달하면 기존 질문과 겹치지 않는 새로운 질문을 만들 수 있어요.
+          개인적인 답변 내용은 프롬프트에 포함하지 않아요.
+        </p>
+        <button class="iw-question-button primary" onclick="innerWorldQuestionCopyPrompt()">
+          ✧ 새 질문 생성 프롬프트 복사
+        </button>
+      </div>
+
+    </div>
+  `;
+}
+
+function innerWorldQuestionChangeCategory(category) {
+  innerWorldQuestionCurrentCategory = category;
+  innerWorldQuestionFavoritesOnly = false;
+
+  const available = innerWorldQuestionFilteredData();
+  if (available.length) {
+    innerWorldQuestionCurrentId = available[0].id;
+  }
+
+  innerWorldRender();
+}
+
+function innerWorldQuestionToggleFavoritesView() {
+  innerWorldQuestionFavoritesOnly = !innerWorldQuestionFavoritesOnly;
+
+  const available = innerWorldQuestionFilteredData();
+  if (available.length) {
+    innerWorldQuestionCurrentId = available[0].id;
+  }
+
+  innerWorldRender();
+}
+
+function innerWorldQuestionSearch(value) {
+  innerWorldQuestionSearchText = value || "";
+
+  const available = innerWorldQuestionFilteredData();
+  if (available.length) {
+    innerWorldQuestionCurrentId = available[0].id;
+  }
+
+  innerWorldRender();
+}
+
+function innerWorldQuestionSelect(questionId) {
+  innerWorldQuestionCurrentId = questionId;
+  innerWorldRender();
+}
+
+function innerWorldQuestionRandom() {
+  const unanswered = innerWorldQuestionFilteredData().filter(
+    question => !innerWorldQuestionRecord(question.id)
+  );
+
+  if (!unanswered.length) {
+    alert("현재 조건에 맞는 미답변 질문이 없어요. 카테고리나 즐겨찾기 설정을 바꿔 보세요.");
+    return;
+  }
+
+  const picked = unanswered[Math.floor(Math.random() * unanswered.length)];
+  innerWorldQuestionCurrentId = picked.id;
+  innerWorldRender();
+}
+
+function innerWorldQuestionSave() {
+  const question = innerWorldQuestionData.find(
+    item => item.id === innerWorldQuestionCurrentId
+  );
+
+  const textarea = document.getElementById("iwQuestionAnswer");
+  if (!question || !textarea) return;
+
+  const answer = textarea.value.trim();
+
+  if (!answer) {
+    alert("답변을 먼저 작성해 주세요.");
+    textarea.focus();
+    return;
+  }
+
+  const existing = innerWorldQuestionRecord(question.id);
+  const now = today();
+
+  if (existing) {
+    existing.answer = answer;
+    existing.updatedAt = now;
+  } else {
+    data.innerWorld.questionDiary.push({
+      questionId: question.id,
+      category: question.category,
+      question: question.question,
+      answer: answer,
+      date: now,
+      createdAt: now,
+      updatedAt: now
+    });
+  }
+
+  saveData();
+  innerWorldRender();
+  alert("답변을 저장했어요. ♡");
+}
+
+function innerWorldQuestionToggleFavorite(questionId) {
+  const favorites = data.innerWorld.questionFavorites;
+  const index = favorites.indexOf(questionId);
+
+  if (index >= 0) {
+    favorites.splice(index, 1);
+  } else {
+    favorites.push(questionId);
+  }
+
+  saveData();
+  innerWorldRender();
+}
+
+function innerWorldQuestionDelete(questionId) {
+  const record = innerWorldQuestionRecord(questionId);
+  if (!record) return;
+
+  if (!confirm("이 질문의 답변을 삭제할까요? 삭제한 답변은 되돌릴 수 없어요.")) {
+    return;
+  }
+
+  data.innerWorld.questionDiary =
+    data.innerWorld.questionDiary.filter(item => item.questionId !== questionId);
+
+  saveData();
+  innerWorldRender();
+}
+
+function innerWorldQuestionCopyPrompt() {
+  const usedQuestions = data.innerWorld.questionDiary.map(
+    record => record.question
+  );
+
+  const prompt = `너는 자기이해와 일상 기록을 돕는 질문을 만드는 전문 질문 디자이너야.
+
+나를 더 깊이 알아가고 생각을 확장할 수 있는 새로운 QUESTION DIARY 질문 20개를 만들어 줘.
+
+[질문 카테고리]
+1. WHO AM I — 나 자신과 성격
+2. MY VALUES — 가치관과 중요하게 여기는 것
+3. MY INTERESTS — 취향과 관심사
+4. MY DREAMS — 꿈과 바람
+5. MY PAST — 과거의 경험과 기억
+6. MY FUTURE — 미래와 성장
+7. MY RELATIONSHIPS — 사람과 관계
+8. MY CREATIVITY — 창작과 상상력
+9. DEEP THINKING — 생각과 관점
+10. MY DAILY LIFE — 일상과 작은 발견
+
+[이미 사용한 질문]
+${usedQuestions.length ? usedQuestions.map((q,i) => `${i+1}. ${q}`).join("\n") : "아직 없음"}
+
+[제작 규칙]
+- 위 질문과 의미가 비슷하거나 표현만 바꾼 질문은 만들지 마.
+- 새로운 관점과 구체적인 상황을 담아 줘.
+- 답변자가 부담이나 죄책감을 느끼지 않도록 해 줘.
+- 정답을 유도하거나 외모, 성적, 돈, 인간관계를 평가하지 마.
+- 청소년도 편안하게 답할 수 있는 안전하고 따뜻한 질문으로 만들어 줘.
+- 한 질문에는 하나의 주제만 담아 줘.
+- 너무 추상적이거나 어려운 표현은 피하고 자연스러운 한국어로 써 줘.
+- 10개 카테고리에 골고루 배치해 줘.
+- 각 질문 앞에 카테고리 이름을 표시해 줘.
+- 기존 질문과 중복되지 않는지 마지막에 한 번 더 확인해 줘.
+
+[출력 형식]
+카테고리별로 번호를 붙여 질문만 깔끔하게 정리해 줘.
+마지막에는 새 질문 중 가장 추천하는 질문 3개를 별도로 골라 줘.`;
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(prompt)
+      .then(() => alert("AI 질문 생성 프롬프트를 복사했어요! 원하는 AI 채팅에 붙여넣으면 돼요."))
+      .catch(() => window.prompt("아래 프롬프트를 복사해 주세요.", prompt));
+  } else {
+    window.prompt("아래 프롬프트를 복사해 주세요.", prompt);
+  }
+}
+
 /* 처음 화면을 열 때 데이터 표시 */
 gRender();
 </script>
