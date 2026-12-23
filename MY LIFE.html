@@ -5897,7 +5897,6 @@ select:focus {
   </div>
 </div>
 </section>
-</escape>
 
 
 <!-- ========================================
@@ -8546,7 +8545,7 @@ function addTask() {
   saveData();
   refresh();
 }
-{let v=document.getElementById("quickTask").value.trim();if(!v)return;data.tasks.unshift({id:uid(),text:v,done:false});document.getElementById("quickTask").value="";saveData();refresh()}
+
 function toggleTask(id){let t=data.tasks.find(x=>x.id===id);if(t)t.done=!t.done;saveData();refresh()}
 function removeTask(id){data.tasks=data.tasks.filter(x=>x.id!==id);saveData();refresh()}
 function saveQuickMemo(){data.memo=document.getElementById("quickMemo").value;saveData();document.getElementById("memoSaved").textContent="저장되었습니다."}
@@ -8589,11 +8588,7 @@ function saveRecipe() {
   renderMeal();
   alert("레시피북에 저장했어요.");
 }
-{
- let name=document.getElementById("recipeName").value.trim();if(!name)return alert("레시피 이름을 입력해 주세요.");
- data.recipes.unshift({id:uid(),name,ingredients:document.getElementById("recipeIngredients").value,steps:document.getElementById("recipeSteps").value,memo:document.getElementById("recipeMemo").value});
- saveData();renderMeal();alert("레시피북에 저장했어요.");
-}
+
 function renderMeal() {
   document.getElementById("fridgeItems").value = data.fridge || "";
 
@@ -8686,11 +8681,7 @@ function addSchedule() {
   saveData();
   renderFitness();
 }
-{
- let day=document.getElementById("scheduleDay").value.trim(),time=document.getElementById("scheduleTime").value.trim(),name=document.getElementById("scheduleClass").value.trim();
- if(!day||!name)return alert("요일과 운동 종류를 입력해 주세요.");
- data.schedule.push({id:uid(),day,time,name});saveData();renderFitness();
-}
+
 function renderFitness(){
  document.getElementById("fitnessSchedule").innerHTML=data.schedule.map(s=>`<div class="item item-top"><div><b>${esc(s.day)} ${esc(s.time)}</b><p>${esc(s.name)}</p></div><button class="danger" onclick="data.schedule=data.schedule.filter(x=>x.id!=='${s.id}');saveData();renderFitness()">삭제</button></div>`).join("")||'<p class="muted small">등록된 수업이 없어요.</p>';
  document.getElementById("careList").innerHTML=data.care.map(c=>`<div class="item item-top"><span>${esc(c)}</span><button class="danger" onclick="data.care=data.care.filter(x=>x!=='${c}');saveData();renderFitness()">삭제</button></div>`).join("");
@@ -8735,11 +8726,7 @@ function saveWork() {
   saveData();
   renderWriter();
 }
-{
- let title=document.getElementById("workTitle").value.trim();if(!title)return alert("작품 제목을 입력해 주세요.");
- data.works.unshift({id:uid(),title,genre:document.getElementById("workGenre").value,status:document.getElementById("workStatus").value,memo:document.getElementById("workMemo").value,tasks:[]});
- saveData();renderWriter();
-}
+
 function renderWriter(){
  document.getElementById("workList").innerHTML=data.works.map(w=>`<div class="item"><div class="item-top"><div><h4>${esc(w.title)}</h4><span class="tag">${esc(w.genre)}</span><span class="tag">${esc(w.status)}</span>
 </div>
@@ -8790,12 +8777,7 @@ function saveChallenge() {
   saveData();
   renderChallenges();
 }
-{
- let name=document.getElementById("challengeName").value.trim();if(!name)return alert("챌린지 이름을 입력해 주세요.");
- let days=Math.max(1,Math.min(365,Number(document.getElementById("challengeDays").value)||30));
- data.challenges.unshift({id:uid(),name,days,start:document.getElementById("challengeStart").value||today(),items:document.getElementById("challengeItems").value.split("\n").map(x=>x.trim()).filter(Boolean),checks:{},notes:"",finished:false});
- saveData();renderChallenges();
-}
+
 function renderChallenges(){
  document.getElementById("challengeList").innerHTML=data.challenges.map(c=>{
  let total=c.days*Math.max(1,c.items.length),done=Object.values(c.checks).filter(Boolean).length,pct=Math.round(done/total*100);
@@ -8926,7 +8908,7 @@ function saveCustomPrompt() {
   document.getElementById("customPromptTitle").value = "";
   document.getElementById("customPromptText").value = "";
 }
-{let el=document.getElementById(id);if(!el?.textContent)return;data.prompts.unshift({id:uid(),title:"AI 프롬프트 "+new Date().toLocaleDateString(),text:el.textContent});saveData();alert("AI Studio에 보관했어요.")}
+
 
 function savePromptFrom(id) {
   const element = document.getElementById(id);
@@ -8966,7 +8948,7 @@ function saveCustomPrompt() {
   document.getElementById("customPromptTitle").value = "";
   document.getElementById("customPromptText").value = "";
 }
-{let title=document.getElementById("customPromptTitle").value.trim(),text=document.getElementById("customPromptText").value.trim();if(!title||!text)return alert("제목과 내용을 입력해 주세요.");data.prompts.unshift({id:uid(),title,text});saveData();renderPrompts();document.getElementById("customPromptTitle").value="";document.getElementById("customPromptText").value=""}
+
 function renderPrompts(){document.getElementById("savedPrompts").innerHTML=data.prompts.map(p=>`<div class="item"><h4>${esc(p.title)}</h4><p>${esc(p.text)}</p><div class="actions"><button class="secondary" onclick="navigator.clipboard.writeText(${JSON.stringify(p.text)}).then(()=>alert('복사했어요.'))">복사</button><button class="danger" onclick="deletePrompt('${p.id}')">삭제</button></div></div>`).join("")||'<p class="muted small">보관된 프롬프트가 없어요.</p>'}
 function deletePrompt(id){data.prompts=data.prompts.filter(p=>p.id!==id);saveData();renderPrompts()}
 let calendarDate = new Date();
