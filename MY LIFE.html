@@ -7601,7 +7601,10 @@ function myLifeBulkGetCategories() {
       ...definition,
       list: myLifeBulkGetPath(definition.path)
     }))
-    .filter(category => Array.isArray(category.list));
+    .filter(category =>
+      Array.isArray(category.list) &&
+      category.list.length > 0
+    );
 }
 
 
@@ -7732,6 +7735,97 @@ function myLifeBulkUpdateInfo() {
 
 /* 날짜를 YYYY-MM-DD로 통일 */
 
+/* 날짜 값을 YYYY-MM-DD 형식으로 변환 */
+
+function myLifeBulkNormalizeDateValue(value) {
+  if (
+    value === null ||
+    value === undefined ||
+    value === ""
+  ) {
+    return "";
+  }
+
+  /* Date 객체인 경우 */
+  if (value instanceof Date) {
+    if (Number.isNaN(value.getTime())) {
+      return "";
+    }
+
+    return [
+      value.getFullYear(),
+      String(value.getMonth() + 1).padStart(2, "0"),
+      String(value.getDate()).padStart(2, "0")
+    ].join("-");
+  }
+
+  const text = String(value).trim();
+
+  /* YYYY-MM-DD 또는 YYYY.MM.DD 형식 */
+  const normalDate = text.match(
+    /^(\d{4})\s*[-/.]\s*(\d{1,2})\s*[-/.]\s*(\d{1,2})/
+  );
+
+  if (normalDate) {
+    return [
+      normalDate[1],
+      String(normalDate[2]).padStart(2, "0"),
+      String(normalDate[3]).padStart(2, "0")
+    ].join("-");
+  }
+
+  /* YYYYMMDD 형식 */
+  const compactDate = text.match(
+    /^(\d{4})(\d{2})(\d{2})$/
+  );
+
+  if (compactDate) {
+    return [
+      compactDate[1],
+      compactDate[2],
+      compactDate[3]
+    ].join("-");
+  }
+
+  /* 숫자형 타임스탬프 */
+  if (/^\d{10,13}$/.test(text)) {
+    let timestamp = Number(text);
+
+    /* 10자리 숫자는 초 단위로 처리 */
+    if (text.length === 10) {
+      timestamp *= 1000;
+    }
+
+    const date = new Date(timestamp);
+
+    if (Number.isNaN(date.getTime())) {
+      return "";
+    }
+
+    return [
+      date.getFullYear(),
+      String(date.getMonth() + 1).padStart(2, "0"),
+      String(date.getDate()).padStart(2, "0")
+    ].join("-");
+  }
+
+  /* 그 외 날짜 문자열도 가능한 경우 변환 */
+  const parsedDate = new Date(text);
+
+  if (Number.isNaN(parsedDate.getTime())) {
+    return "";
+  }
+
+  return [
+    parsedDate.getFullYear(),
+    String(parsedDate.getMonth() + 1).padStart(2, "0"),
+    String(parsedDate.getDate()).padStart(2, "0")
+  ].join("-");
+}
+
+
+/* 기록에 저장된 날짜 가져오기 */
+
 function myLifeBulkGetRecordDate(record) {
   if (!record || typeof record !== "object") {
     return "";
@@ -7741,22 +7835,20 @@ function myLifeBulkGetRecordDate(record) {
     record.date,
     record.createdAt,
     record.created,
-    record.savedAt
+    record.created_at,
+    record.savedAt,
+    record.saved_at,
+    record.timestamp,
+    record.updatedAt,
+    record.updated_at
   ];
 
   for (const value of candidates) {
-    if (!value) continue;
+    const normalizedDate =
+      myLifeBulkNormalizeDateValue(value);
 
-    const match = String(value).match(
-      /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/
-    );
-
-    if (match) {
-      return [
-        match[1],
-        String(match[2]).padStart(2, "0"),
-        String(match[3]).padStart(2, "0")
-      ].join("-");
+    if (normalizedDate) {
+      return normalizedDate;
     }
   }
 
