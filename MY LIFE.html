@@ -746,6 +746,198 @@ th{background:#f3f1e9;font-weight:500}
   }
 }
 
+/* ========================================
+   MY INNER WORLD
+======================================== */
+
+.inner-world-shell {
+  width: 100%;
+}
+
+.inner-world-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.inner-world-tab {
+  border: 1px solid var(--border, #e5e7e3);
+  background: var(--card, #fff);
+  color: inherit;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.inner-world-tab:hover {
+  border-color: var(--accent, #687c69);
+}
+
+.inner-world-tab.active {
+  background: var(--accent, #687c69);
+  color: white;
+  border-color: var(--accent, #687c69);
+}
+
+.inner-world-content {
+  display: grid;
+  gap: 15px;
+}
+
+.inner-world-card {
+  background: var(--card, #fff);
+  border: 1px solid var(--border, #e5e7e3);
+  border-radius: 15px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.inner-world-card h2 {
+  font-size: 18px;
+  margin: 0 0 9px;
+}
+
+.inner-world-card h3 {
+  font-size: 15px;
+  margin: 0 0 12px;
+}
+
+.inner-world-card p {
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.inner-world-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.inner-world-shortcut {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 8px;
+  min-height: 120px;
+  padding: 17px;
+  border: 1px solid var(--border, #e5e7e3);
+  border-radius: 13px;
+  background: var(--card, #fff);
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+
+.inner-world-shortcut:hover {
+  border-color: var(--accent, #687c69);
+  transform: translateY(-2px);
+}
+
+.inner-world-shortcut .iw-icon {
+  font-size: 23px;
+}
+
+.inner-world-shortcut strong {
+  font-size: 13px;
+}
+
+.inner-world-shortcut span:last-child {
+  color: var(--muted, #858b83);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.inner-world-muted {
+  color: var(--muted, #858b83);
+  font-size: 12px;
+}
+
+.inner-world-empty {
+  padding: 22px;
+  text-align: center;
+  color: var(--muted, #858b83);
+  border: 1px dashed var(--border, #e5e7e3);
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.inner-world-form {
+  display: grid;
+  gap: 10px;
+}
+
+.inner-world-form label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.inner-world-form input,
+.inner-world-form textarea,
+.inner-world-form select {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--border, #e5e7e3);
+  border-radius: 9px;
+  padding: 10px;
+  background: var(--card, #fff);
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+}
+
+.inner-world-form textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.inner-world-form button {
+  justify-self: start;
+}
+
+.inner-world-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.inner-world-actions button {
+  border: 1px solid var(--border, #e5e7e3);
+  border-radius: 9px;
+  padding: 9px 12px;
+  background: var(--card, #fff);
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+
+.inner-world-actions button.primary {
+  background: var(--accent, #687c69);
+  color: white;
+  border-color: var(--accent, #687c69);
+}
+
+@media (max-width: 700px) {
+  .inner-world-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .inner-world-card {
+    padding: 15px;
+  }
+
+  .inner-world-tab {
+    padding: 9px 11px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -789,6 +981,12 @@ th{background:#f3f1e9;font-weight:500}
 <div class="nav-wrap">
   <button class="nav-btn" data-page="ailab">✦　AI LAB</button>
 </div>
+
+<div class="nav-label">MY INNER WORLD</div>
+<div class="nav-wrap">
+  <button class="nav-btn" data-page="innerworld">♡　MY INNER WORLD</button>
+</div>
+
 
   <div class="nav-label">TOOLS</div>
   <div class="nav-wrap">
@@ -1187,6 +1385,19 @@ th{background:#f3f1e9;font-weight:500}
   <div id="aiLabApp"></div>
 </section>
 
+<section id="page-innerworld" class="page hidden">
+  <div class="page-head">
+    <div>
+      <h1>MY INNER WORLD</h1>
+      <p>나의 생각과 취향, 기억과 시간을 기록하는 공간.</p>
+    </div>
+    <span class="muted small">A JOURNEY INTO MYSELF</span>
+  </div>
+
+  <div id="innerWorldApp"></div>
+</section>
+
+
 <section id="page-fitness" class="page hidden">
  <div class="page-head"><div><h1>Fitness & Skin</h1><p>운동 루틴과 피부 상태를 기록해요.</p></div></div>
  <div class="grid">
@@ -1397,6 +1608,40 @@ const defaultData={
  memo:"",displayName:"MY LIFE",accent:"#687c69",pom:{sessions:0,minutes:0}
 };
 let data=loadData();
+
+/* ========================================
+   MY INNER WORLD DATA
+======================================== */
+
+function initializeInnerWorldData() {
+  const defaultInnerWorld = {
+    fiveYearDiary: [],
+    questionDiary: [],
+    habits: [],
+    habitChecks: {},
+    moods: [],
+    interests: [],
+    futureLetters: [],
+    monthlyReflections: [],
+    timeline: [],
+    wordCollection: [],
+    personalityNotes: []
+  };
+
+  if (!data.innerWorld || typeof data.innerWorld !== "object") {
+    data.innerWorld = structuredClone(defaultInnerWorld);
+  } else {
+    data.innerWorld = {
+      ...defaultInnerWorld,
+      ...data.innerWorld
+    };
+  }
+
+  saveData();
+}
+
+initializeInnerWorldData();
+
 function loadData(){
  try{return {...structuredClone(defaultData),...JSON.parse(localStorage.getItem(KEY)||"{}")}}
  catch(e){return structuredClone(defaultData)}
@@ -1429,6 +1674,7 @@ function showPage(name){
  if(name==="lifearchive")renderLifeArchive();
  if(name==="writerstudio")renderWriterStudio();
  if(name==="ailab")renderAILab();
+ if(name==="innerworld")renderInnerWorld();
 }
 document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 function addRecord(category,title,content,extra={}){
@@ -5432,6 +5678,151 @@ document.querySelectorAll('.nav-btn[data-page="growth"]').forEach(button => {
   const el = document.getElementById(id);
   if (el) el.value = today();
 });
+
+/* ========================================
+   MY INNER WORLD MAIN
+======================================== */
+
+let innerWorldCurrentTab = "dashboard";
+
+const innerWorldTabs = [
+  ["dashboard", "♡ 대시보드"],
+  ["fiveYear", "📖 5년 일기"],
+  ["questions", "✎ 질문 일기"],
+  ["habits", "🌷 습관 관리"],
+  ["moods", "☁ 감정 일기"],
+  ["interests", "✧ 관심 지도"],
+  ["letters", "💌 미래의 나"],
+  ["monthly", "☾ 월간 회고"],
+  ["timeline", "⌛ 타임라인"]
+];
+
+function renderInnerWorld() {
+  const root = document.getElementById("innerWorldApp");
+
+  if (!root) return;
+
+  root.innerHTML = `
+    <div class="inner-world-shell">
+
+      <div class="inner-world-tabs">
+        ${innerWorldTabs.map(([key, label]) => `
+          <button
+            class="inner-world-tab ${innerWorldCurrentTab === key ? "active" : ""}"
+            onclick="innerWorldGo('${key}')"
+          >
+            ${label}
+          </button>
+        `).join("")}
+      </div>
+
+      <div class="inner-world-content">
+        ${innerWorldRenderTab()}
+      </div>
+
+    </div>
+  `;
+}
+
+function innerWorldGo(tab) {
+  innerWorldCurrentTab = tab;
+  renderInnerWorld();
+}
+
+function innerWorldRenderTab() {
+  if (innerWorldCurrentTab === "dashboard") {
+    return innerWorldDashboard();
+  }
+
+  const selected = innerWorldTabs.find(x => x[0] === innerWorldCurrentTab);
+
+  return `
+    <div class="inner-world-card">
+      <h2>${selected ? selected[1] : "MY INNER WORLD"}</h2>
+      <div class="inner-world-empty">
+        이 공간은 다음 제작 단계에서 완성할 예정이에요.
+      </div>
+    </div>
+  `;
+}
+
+function innerWorldDashboard() {
+  const diaryCount = data.innerWorld.fiveYearDiary.length;
+  const questionCount = data.innerWorld.questionDiary.length;
+  const habitCount = data.innerWorld.habits.length;
+  const moodCount = data.innerWorld.moods.length;
+
+  const shortcuts = [
+    ["fiveYear", "📖", "FIVE YEAR DIARY", "같은 날짜의 나를 5년 동안 기록하기"],
+    ["questions", "✎", "QUESTION DIARY", "매일 새로운 질문에 답하기"],
+    ["habits", "🌷", "HABIT STUDIO", "나만의 습관과 작은 목표 관리"],
+    ["moods", "☁", "MOOD DIARY", "오늘의 감정과 생각 기록"],
+    ["interests", "✧", "INTEREST MAP", "좋아하는 것과 관심 분야 모으기"],
+    ["letters", "💌", "FUTURE LETTER", "미래의 나에게 편지 쓰기"],
+    ["monthly", "☾", "MONTHLY REFLECTION", "한 달을 돌아보는 시간"],
+    ["timeline", "⌛", "LIFE TIMELINE", "기억하고 싶은 순간 모으기"]
+  ];
+
+  return `
+    <div class="inner-world-card">
+      <h2>Welcome to My Inner World ♡</h2>
+      <p>
+        나의 생각과 취향, 기억과 시간을 차곡차곡 모아 보세요.
+        정답을 찾는 공간이 아니라 나를 알아가는 공간이에요.
+      </p>
+    </div>
+
+    <div class="inner-world-grid">
+      <div class="inner-world-card">
+        <span class="inner-world-muted">FIVE YEAR DIARY</span>
+        <h2>${diaryCount}개</h2>
+        <p>저장한 5년 일기 기록</p>
+      </div>
+
+      <div class="inner-world-card">
+        <span class="inner-world-muted">QUESTION DIARY</span>
+        <h2>${questionCount}개</h2>
+        <p>답변한 질문 기록</p>
+      </div>
+
+      <div class="inner-world-card">
+        <span class="inner-world-muted">MY HABITS</span>
+        <h2>${habitCount}개</h2>
+        <p>등록한 습관</p>
+      </div>
+
+      <div class="inner-world-card">
+        <span class="inner-world-muted">MOOD RECORDS</span>
+        <h2>${moodCount}개</h2>
+        <p>저장한 감정 기록</p>
+      </div>
+    </div>
+
+    <div class="inner-world-card">
+      <h2>MY INNER WORLD MENU</h2>
+
+      <div class="inner-world-grid">
+        ${shortcuts.map(([key, icon, title, description]) => `
+          <button
+            class="inner-world-shortcut"
+            onclick="innerWorldGo('${key}')"
+          >
+            <span class="iw-icon">${icon}</span>
+            <strong>${title}</strong>
+            <span>${description}</span>
+          </button>
+        `).join("")}
+      </div>
+    </div>
+
+    <div class="inner-world-card">
+      <h3>MY PERSONAL SPACE</h3>
+      <p class="inner-world-muted">
+        이곳에 기록한 내용은 현재 사용 중인 브라우저의 MY LIFE 저장 데이터에 보관됩니다.
+      </p>
+    </div>
+  `;
+}
 
 /* 처음 화면을 열 때 데이터 표시 */
 gRender();
