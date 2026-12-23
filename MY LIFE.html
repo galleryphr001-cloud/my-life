@@ -1374,6 +1374,360 @@ th{background:#f3f1e9;font-weight:500}
   }
 }
 
+/* ========================================
+   HABIT STUDIO
+======================================== */
+
+.iw-habit-wrap {
+  display:grid;
+  gap:16px;
+  width:100%;
+}
+
+.iw-habit-hero {
+  padding:22px;
+  border:1px solid var(--border,#e5e7e3);
+  border-radius:15px;
+  background:var(--card,#fff);
+}
+
+.iw-habit-hero h2 {
+  margin:0 0 8px;
+  font-size:22px;
+}
+
+.iw-habit-hero p {
+  margin:0;
+  color:var(--muted,#858b83);
+  font-size:12px;
+  line-height:1.8;
+}
+
+.iw-habit-stats {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+}
+
+.iw-habit-stat {
+  padding:15px;
+  border:1px solid var(--border,#e5e7e3);
+  border-radius:12px;
+  background:var(--card,#fff);
+}
+
+.iw-habit-stat span {
+  display:block;
+  color:var(--muted,#858b83);
+  font-size:10px;
+  margin-bottom:7px;
+}
+
+.iw-habit-stat strong {
+  display:block;
+  font-size:22px;
+  font-weight:700;
+}
+
+.iw-habit-card,
+.iw-habit-form,
+.iw-habit-detail {
+  min-width:0;
+  padding:18px;
+  border:1px solid var(--border,#e5e7e3);
+  border-radius:14px;
+  background:var(--card,#fff);
+}
+
+.iw-habit-section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:14px;
+}
+
+.iw-habit-section-head h3 {
+  margin:0;
+  font-size:15px;
+}
+
+.iw-habit-button {
+  border:1px solid var(--border,#e5e7e3);
+  border-radius:9px;
+  padding:9px 12px;
+  background:var(--card,#fff);
+  color:inherit;
+  font:inherit;
+  font-size:11px;
+  cursor:pointer;
+}
+
+.iw-habit-button.primary {
+  background:var(--accent,#687c69);
+  color:white;
+  border-color:var(--accent,#687c69);
+}
+
+.iw-habit-button.danger {
+  color:#b45d5d;
+}
+
+.iw-habit-form-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+
+.iw-habit-field {
+  display:grid;
+  gap:6px;
+  min-width:0;
+}
+
+.iw-habit-field.full {
+  grid-column:1/-1;
+}
+
+.iw-habit-field label {
+  color:var(--muted,#858b83);
+  font-size:11px;
+  font-weight:600;
+}
+
+.iw-habit-field input,
+.iw-habit-field select,
+.iw-habit-field textarea {
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  padding:11px;
+  border:1px solid var(--border,#e5e7e3);
+  border-radius:9px;
+  background:var(--card,#fff);
+  color:inherit;
+  font:inherit;
+  font-size:12px;
+}
+
+.iw-habit-field textarea {
+  min-height:75px;
+  resize:vertical;
+}
+
+.iw-habit-restdays {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.iw-habit-restday {
+  display:flex;
+  align-items:center;
+  gap:5px;
+  padding:7px 9px;
+  border:1px solid var(--border,#e5e7e3);
+  border-radius:8px;
+  font-size:11px;
+}
+
+.iw-habit-list {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.iw-habit-item {
+  min-width:0;
+  padding:15px;
+  border:1px solid var(--border,#e5e7e3);
+  border-radius:12px;
+  background:var(--card,#fff);
+}
+
+.iw-habit-item.active {
+  border-color:var(--accent,#687c69);
+}
+
+.iw-habit-item-top {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.iw-habit-emoji {
+  display:grid;
+  place-items:center;
+  width:43px;
+  height:43px;
+  flex-shrink:0;
+  border-radius:12px;
+  background:var(--bg,#f4f5f1);
+  font-size:23px;
+}
+
+.iw-habit-item h4 {
+  margin:0 0 4px;
+  font-size:14px;
+  overflow-wrap:anywhere;
+}
+
+.iw-habit-item p {
+  margin:0;
+  color:var(--muted,#858b83);
+  font-size:10px;
+  line-height:1.6;
+}
+
+.iw-habit-progress {
+  height:7px;
+  overflow:hidden;
+  margin:13px 0 7px;
+  border-radius:20px;
+  background:var(--bg,#eceee9);
+}
+
+.iw-habit-progress-fill {
+  height:100%;
+  border-radius:20px;
+  background:var(--accent,#687c69);
+}
+
+.iw-habit-progress-label {
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  color:var(--muted,#858b83);
+  font-size:10px;
+}
+
+.iw-habit-calendar {
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:7px;
+}
+
+.iw-habit-day {
+  min-width:0;
+  min-height:65px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  padding:6px 2px;
+  border:1px solid var(--border,#e5e7e3);
+  border-radius:9px;
+  background:var(--card,#fff);
+  color:inherit;
+  font:inherit;
+  cursor:pointer;
+}
+
+.iw-habit-day strong {
+  font-size:11px;
+}
+
+.iw-habit-day span {
+  font-size:17px;
+}
+
+.iw-habit-day.done {
+  border-color:var(--accent,#687c69);
+  background:var(--bg,#f0f3ed);
+}
+
+.iw-habit-day.rest {
+  opacity:.55;
+  background:var(--bg,#f5f5f2);
+}
+
+.iw-habit-day.future {
+  opacity:.35;
+  cursor:not-allowed;
+}
+
+.iw-habit-day small {
+  font-size:8px;
+  color:var(--muted,#858b83);
+}
+
+.iw-habit-design-preview {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:12px;
+}
+
+.iw-habit-design-cell {
+  display:grid;
+  place-items:center;
+  width:37px;
+  height:37px;
+  border:1px solid var(--border,#e5e7e3);
+  border-radius:9px;
+  background:var(--bg,#f5f6f2);
+  font-size:18px;
+}
+
+.iw-habit-design-cell.done {
+  background:var(--accent,#687c69);
+  color:white;
+  border-color:var(--accent,#687c69);
+}
+
+.iw-habit-empty {
+  padding:22px;
+  border:1px dashed var(--border,#e5e7e3);
+  border-radius:11px;
+  text-align:center;
+  color:var(--muted,#858b83);
+  font-size:12px;
+  line-height:1.8;
+}
+
+.iw-habit-muted {
+  color:var(--muted,#858b83);
+  font-size:10px;
+  line-height:1.8;
+}
+
+.iw-habit-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:12px;
+}
+
+@media (max-width:760px) {
+  .iw-habit-stats {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .iw-habit-list {
+    grid-template-columns:1fr;
+  }
+
+  .iw-habit-form-grid {
+    grid-template-columns:1fr;
+  }
+
+  .iw-habit-field.full {
+    grid-column:auto;
+  }
+
+  .iw-habit-card,
+  .iw-habit-form,
+  .iw-habit-detail {
+    padding:13px;
+  }
+
+  .iw-habit-day {
+    min-height:55px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -6165,6 +6519,7 @@ function innerWorldGo(tab) {
   innerWorldCurrentTab = tab;
   renderInnerWorld();
 }
+
 function innerWorldRenderTab() {
   if (innerWorldCurrentTab === "dashboard") {
     return innerWorldDashboard();
@@ -6178,6 +6533,10 @@ function innerWorldRenderTab() {
     return innerWorldQuestionDiary();
   }
 
+  if (innerWorldCurrentTab === "habits") {
+    return innerWorldHabitStudio();
+  }
+
   const selected = innerWorldTabs.find(x => x[0] === innerWorldCurrentTab);
 
   return `
@@ -6189,6 +6548,7 @@ function innerWorldRenderTab() {
     </div>
   `;
 }
+
 function innerWorldDashboard() {
   const diaryCount = data.innerWorld.fiveYearDiary.length;
   const questionCount = data.innerWorld.questionDiary.length;
@@ -7074,6 +7434,696 @@ ${usedQuestions.length ? usedQuestions.map((q,i) => `${i+1}. ${q}`).join("\n") :
   } else {
     window.prompt("아래 프롬프트를 복사해 주세요.", prompt);
   }
+}
+
+/* ========================================
+   HABIT STUDIO
+======================================== */
+
+let innerWorldHabitSelectedId = "";
+let innerWorldHabitEditId = "";
+
+const innerWorldHabitWeekdays = [
+  "일요일",
+  "월요일",
+  "화요일",
+  "수요일",
+  "목요일",
+  "금요일",
+  "토요일"
+];
+
+function innerWorldRender() {
+  renderInnerWorld();
+}
+
+function innerWorldHabitEscape(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[char]));
+}
+
+function innerWorldHabitDateOffset(dateString, offset) {
+  const parts = dateString.split("-").map(Number);
+  const date = new Date(parts[0], parts[1] - 1, parts[2]);
+  date.setDate(date.getDate() + offset);
+
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+
+  return `${y}-${m}-${d}`;
+}
+
+function innerWorldHabitDuration(habit) {
+  const duration = Number(habit.duration);
+
+  if (duration === 0) {
+    return Math.max(1, Number(habit.customDuration) || 30);
+  }
+
+  return duration || 30;
+}
+
+function innerWorldHabitEndDate(habit) {
+  return innerWorldHabitDateOffset(
+    habit.startDate,
+    innerWorldHabitDuration(habit) - 1
+  );
+}
+
+function innerWorldHabitIsRestDay(habit, dateString) {
+  const parts = dateString.split("-").map(Number);
+  const date = new Date(parts[0], parts[1] - 1, parts[2]);
+  const restDays = Array.isArray(habit.restDays) ? habit.restDays : [];
+
+  return restDays.includes(date.getDay());
+}
+
+function innerWorldHabitChecks(habitId) {
+  if (!data.innerWorld.habitChecks[habitId]) {
+    data.innerWorld.habitChecks[habitId] = [];
+  }
+
+  return data.innerWorld.habitChecks[habitId];
+}
+
+function innerWorldHabitIsDone(habitId, dateString) {
+  return innerWorldHabitChecks(habitId).includes(dateString);
+}
+
+function innerWorldHabitCount(habitId) {
+  return innerWorldHabitChecks(habitId).length;
+}
+
+function innerWorldHabitWeeklyCount(habitId) {
+  let count = 0;
+
+  for (let i = 0; i < 7; i++) {
+    const date = innerWorldHabitDateOffset(today(), -i);
+
+    if (innerWorldHabitIsDone(habitId, date)) {
+      count++;
+    }
+  }
+
+  return count;
+}
+
+function innerWorldHabitElapsedDays(habit) {
+  const start = habit.startDate;
+  const end = innerWorldHabitEndDate(habit);
+  const current = today();
+
+  if (current < start) return 0;
+  if (current > end) return innerWorldHabitDuration(habit);
+
+  const startParts = start.split("-").map(Number);
+  const currentParts = current.split("-").map(Number);
+
+  const startDate = new Date(startParts[0], startParts[1] - 1, startParts[2]);
+  const currentDate = new Date(currentParts[0], currentParts[1] - 1, currentParts[2]);
+
+  return Math.floor((currentDate - startDate) / 86400000) + 1;
+}
+
+function innerWorldHabitGoalRate(habit) {
+  const elapsed = innerWorldHabitElapsedDays(habit);
+
+  if (!elapsed) return 0;
+
+  const expected = Math.max(
+    1,
+    Math.ceil((elapsed / 7) * Number(habit.targetPerWeek || 3))
+  );
+
+  return Math.min(
+    100,
+    Math.round((innerWorldHabitCount(habit.id) / expected) * 100)
+  );
+}
+
+function innerWorldHabitDesignMark(habit, done) {
+  if (!done) return "·";
+
+  if (habit.design === "flower") return "🌸";
+  if (habit.design === "stamp") return "✦";
+
+  return "✓";
+}
+
+function innerWorldHabitStudio() {
+  const habits = data.innerWorld.habits;
+  const totalHabits = habits.length;
+  const totalChecks = habits.reduce(
+    (sum, habit) => sum + innerWorldHabitCount(habit.id),
+    0
+  );
+
+  const weeklyChecks = habits.reduce(
+    (sum, habit) => sum + innerWorldHabitWeeklyCount(habit.id),
+    0
+  );
+
+  const selectedHabit = habits.find(
+    habit => habit.id === innerWorldHabitSelectedId
+  ) || habits[0] || null;
+
+  if (selectedHabit) {
+    innerWorldHabitSelectedId = selectedHabit.id;
+  }
+
+  const editHabit = habits.find(
+    habit => habit.id === innerWorldHabitEditId
+  ) || null;
+
+  const durationValue = editHabit ? Number(editHabit.duration) : 30;
+  const customValue = editHabit ? Number(editHabit.customDuration) || 30 : 30;
+  const restDays = editHabit && Array.isArray(editHabit.restDays)
+    ? editHabit.restDays
+    : [];
+
+  return `
+    <div class="iw-habit-wrap">
+
+      <div class="iw-habit-hero">
+        <h2>HABIT STUDIO 🌷</h2>
+        <p>
+          작은 습관을 나만의 방식으로 기록해 보세요.
+          매일 완벽하게 해내는 것보다 나에게 맞는 속도로 이어 가는 것이 중요해요.
+        </p>
+      </div>
+
+      <div class="iw-habit-stats">
+        <div class="iw-habit-stat">
+          <span>MY HABITS</span>
+          <strong>${totalHabits}</strong>
+        </div>
+        <div class="iw-habit-stat">
+          <span>TOTAL CHECKS</span>
+          <strong>${totalChecks}</strong>
+        </div>
+        <div class="iw-habit-stat">
+          <span>THIS WEEK</span>
+          <strong>${weeklyChecks}</strong>
+        </div>
+        <div class="iw-habit-stat">
+          <span>ACTIVE HABITS</span>
+          <strong>${habits.filter(h => today() >= h.startDate && today() <= innerWorldHabitEndDate(h)).length}</strong>
+        </div>
+      </div>
+
+      <div class="iw-habit-form">
+        <div class="iw-habit-section-head">
+          <h3>${editHabit ? "EDIT HABIT ✎" : "CREATE YOUR HABIT ✧"}</h3>
+          ${editHabit ? `
+            <button class="iw-habit-button" onclick="innerWorldHabitCancelEdit()">
+              취소
+            </button>
+          ` : ""}
+        </div>
+
+        <div class="iw-habit-form-grid">
+
+          <div class="iw-habit-field">
+            <label for="iwHabitName">습관 이름 *</label>
+            <input
+              id="iwHabitName"
+              maxlength="40"
+              placeholder="예: 책 읽기"
+              value="${editHabit ? innerWorldHabitEscape(editHabit.name) : ""}"
+            >
+          </div>
+
+          <div class="iw-habit-field">
+            <label for="iwHabitEmoji">대표 이모지</label>
+            <input
+              id="iwHabitEmoji"
+              maxlength="8"
+              placeholder="예: 📚"
+              value="${editHabit ? innerWorldHabitEscape(editHabit.emoji) : "🌱"}"
+            >
+          </div>
+
+          <div class="iw-habit-field">
+            <label for="iwHabitStart">시작 날짜</label>
+            <input
+              id="iwHabitStart"
+              type="date"
+              value="${editHabit ? innerWorldHabitEscape(editHabit.startDate) : today()}"
+            >
+          </div>
+
+          <div class="iw-habit-field">
+            <label for="iwHabitDuration">도전 기간</label>
+            <select id="iwHabitDuration">
+              <option value="7" ${durationValue === 7 ? "selected" : ""}>7일</option>
+              <option value="14" ${durationValue === 14 ? "selected" : ""}>14일</option>
+              <option value="30" ${durationValue === 30 ? "selected" : ""}>30일</option>
+              <option value="60" ${durationValue === 60 ? "selected" : ""}>60일</option>
+              <option value="90" ${durationValue === 90 ? "selected" : ""}>90일</option>
+              <option value="0" ${durationValue === 0 ? "selected" : ""}>직접 설정</option>
+            </select>
+          </div>
+
+          <div class="iw-habit-field">
+            <label for="iwHabitCustomDuration">직접 설정 기간 (일)</label>
+            <input
+              id="iwHabitCustomDuration"
+              type="number"
+              min="1"
+              max="3650"
+              value="${customValue}"
+            >
+          </div>
+
+          <div class="iw-habit-field">
+            <label for="iwHabitTarget">일주일 목표 횟수</label>
+            <select id="iwHabitTarget">
+              ${[1,2,3,4,5,6,7].map(n => `
+                <option value="${n}" ${Number(editHabit?.targetPerWeek || 3) === n ? "selected" : ""}>
+                  주 ${n}회
+                </option>
+              `).join("")}
+            </select>
+          </div>
+
+          <div class="iw-habit-field">
+            <label for="iwHabitDesign">기록 디자인</label>
+            <select id="iwHabitDesign">
+              <option value="tile" ${!editHabit || editHabit.design === "tile" ? "selected" : ""}>타일 체크 ✓</option>
+              <option value="flower" ${editHabit?.design === "flower" ? "selected" : ""}>꽃 피우기 🌸</option>
+              <option value="stamp" ${editHabit?.design === "stamp" ? "selected" : ""}>스탬프 ✦</option>
+            </select>
+          </div>
+
+          <div class="iw-habit-field full">
+            <label>쉬는 날 설정</label>
+            <div class="iw-habit-restdays">
+              ${innerWorldHabitWeekdays.map((day,index) => `
+                <label class="iw-habit-restday">
+                  <input
+                    type="checkbox"
+                    class="iwHabitRestDay"
+                    value="${index}"
+                    ${restDays.includes(index) ? "checked" : ""}
+                  >
+                  ${day}
+                </label>
+              `).join("")}
+            </div>
+            <div class="iw-habit-muted">
+              선택한 요일은 달력에 휴식일로 표시돼요. 쉬는 날은 목표 달성 여부에 불이익을 주지 않아요.
+            </div>
+          </div>
+
+          <div class="iw-habit-field full">
+            <label for="iwHabitDescription">습관 설명 / 나만의 메모</label>
+            <textarea
+              id="iwHabitDescription"
+              maxlength="500"
+              placeholder="이 습관을 만들고 싶은 이유나 나만의 방법을 적어 보세요."
+            >${editHabit ? innerWorldHabitEscape(editHabit.description || "") : ""}</textarea>
+          </div>
+
+        </div>
+
+        <div class="iw-habit-actions">
+          <button class="iw-habit-button primary" onclick="innerWorldHabitSave()">
+            ${editHabit ? "수정 내용 저장하기" : "＋ 습관 만들기"}
+          </button>
+          ${editHabit ? `
+            <button class="iw-habit-button" onclick="innerWorldHabitCancelEdit()">
+              수정 취소
+            </button>
+          ` : ""}
+        </div>
+      </div>
+
+      <div class="iw-habit-card">
+        <div class="iw-habit-section-head">
+          <h3>MY HABIT COLLECTION 🌿</h3>
+          <span class="iw-habit-muted">${totalHabits}개의 습관</span>
+        </div>
+
+        ${habits.length ? `
+          <div class="iw-habit-list">
+            ${habits.map(habit => {
+              const count = innerWorldHabitCount(habit.id);
+              const duration = innerWorldHabitDuration(habit);
+              const elapsed = innerWorldHabitElapsedDays(habit);
+              const rate = innerWorldHabitGoalRate(habit);
+              const endDate = innerWorldHabitEndDate(habit);
+
+              return `
+                <div class="iw-habit-item ${selectedHabit && selectedHabit.id === habit.id ? "active" : ""}">
+                  <div class="iw-habit-item-top">
+                    <div class="iw-habit-emoji">
+                      ${innerWorldHabitEscape(habit.emoji || "🌱")}
+                    </div>
+                    <div style="min-width:0">
+                      <h4>${innerWorldHabitEscape(habit.name)}</h4>
+                      <p>
+                        ${duration}일 · 주 ${Number(habit.targetPerWeek || 3)}회 목표
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="iw-habit-progress">
+                    <div class="iw-habit-progress-fill" style="width:${rate}%"></div>
+                  </div>
+
+                  <div class="iw-habit-progress-label">
+                    <span>실천 ${count}회</span>
+                    <span>${rate}% · ${elapsed}/${duration}일 경과</span>
+                  </div>
+
+                  <div class="iw-habit-actions">
+                    <button
+                      class="iw-habit-button primary"
+                      onclick="innerWorldHabitSelect('${habit.id}')"
+                    >기록 보기</button>
+                    <button
+                      class="iw-habit-button"
+                      onclick="innerWorldHabitEdit('${habit.id}')"
+                    >수정</button>
+                    <button
+                      class="iw-habit-button danger"
+                      onclick="innerWorldHabitDelete('${habit.id}')"
+                    >삭제</button>
+                  </div>
+
+                  <div class="iw-habit-muted">
+                    ${innerWorldHabitEscape(habit.startDate)} ~ ${innerWorldHabitEscape(endDate)}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        ` : `
+          <div class="iw-habit-empty">
+            아직 만든 습관이 없어요.<br>
+            위에서 첫 번째 습관을 만들어 보세요. 🌱
+          </div>
+        `}
+      </div>
+
+      ${selectedHabit ? innerWorldHabitDetail(selectedHabit) : `
+        <div class="iw-habit-empty">
+          습관을 하나 만들면 여기에 날짜별 기록 달력이 나타나요.
+        </div>
+      `}
+
+    </div>
+  `;
+}
+
+function innerWorldHabitDetail(habit) {
+  const startDate = habit.startDate;
+  const duration = innerWorldHabitDuration(habit);
+  const endDate = innerWorldHabitEndDate(habit);
+  const elapsed = innerWorldHabitElapsedDays(habit);
+  const total = innerWorldHabitCount(habit.id);
+  const weekly = innerWorldHabitWeeklyCount(habit.id);
+  const target = Number(habit.targetPerWeek || 3);
+  const rate = innerWorldHabitGoalRate(habit);
+
+  const calendarDates = [];
+
+  for (let i = 13; i >= 0; i--) {
+    calendarDates.push(innerWorldHabitDateOffset(today(), -i));
+  }
+
+  const mark = innerWorldHabitDesignMark;
+
+  return `
+    <div class="iw-habit-detail">
+
+      <div class="iw-habit-section-head">
+        <div>
+          <h3>
+            ${innerWorldHabitEscape(habit.emoji || "🌱")}
+            ${innerWorldHabitEscape(habit.name)}
+          </h3>
+          <div class="iw-habit-muted">
+            ${innerWorldHabitEscape(habit.description || "나만의 속도로 이어 가는 습관")}
+          </div>
+        </div>
+        <span class="iw-habit-muted">${rate}%</span>
+      </div>
+
+      <div class="iw-habit-stats">
+        <div class="iw-habit-stat">
+          <span>TOTAL CHECKS</span>
+          <strong>${total}</strong>
+        </div>
+        <div class="iw-habit-stat">
+          <span>THIS WEEK</span>
+          <strong>${weekly}/${target}</strong>
+        </div>
+        <div class="iw-habit-stat">
+          <span>ELAPSED DAYS</span>
+          <strong>${elapsed}/${duration}</strong>
+        </div>
+        <div class="iw-habit-stat">
+          <span>END DATE</span>
+          <strong style="font-size:13px">${innerWorldHabitEscape(endDate)}</strong>
+        </div>
+      </div>
+
+      <div style="margin-top:18px">
+        <div class="iw-habit-section-head">
+          <h3>14 DAY CALENDAR · 최근 14일</h3>
+          <span class="iw-habit-muted">날짜를 눌러 기록해 보세요.</span>
+        </div>
+
+        <div class="iw-habit-calendar">
+          ${calendarDates.map(date => {
+            const done = innerWorldHabitIsDone(habit.id,date);
+            const rest = innerWorldHabitIsRestDay(habit,date);
+            const future = date > today();
+            const outside = date < startDate || date > endDate;
+            const disabled = future || outside || rest;
+            const day = Number(date.slice(-2));
+
+            return `
+              <button
+                class="iw-habit-day ${done ? "done" : ""} ${rest ? "rest" : ""} ${future || outside ? "future" : ""}"
+                ${disabled ? "disabled" : `onclick="innerWorldHabitToggleCheck('${habit.id}','${date}')"` }
+                title="${date}"
+              >
+                <strong>${day}</strong>
+                <span>${rest ? "☾" : mark(habit,done)}</span>
+                <small>${rest ? "휴식" : done ? "완료" : outside ? "기간 외" : future ? "예정" : "미기록"}</small>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      </div>
+
+      <div style="margin-top:18px">
+        <div class="iw-habit-section-head">
+          <h3>MY RECORD DESIGN</h3>
+          <span class="iw-habit-muted">
+            ${habit.design === "flower" ? "꽃 디자인" : habit.design === "stamp" ? "스탬프 디자인" : "타일 디자인"}
+          </span>
+        </div>
+
+        <div class="iw-habit-design-preview">
+          ${Array.from({length:14},(_,index) => {
+            const date = innerWorldHabitDateOffset(today(),index - 13);
+            const done = innerWorldHabitIsDone(habit.id,date);
+
+            return `
+              <div class="iw-habit-design-cell ${done ? "done" : ""}">
+                ${mark(habit,done)}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+
+      <div class="iw-habit-muted" style="margin-top:14px">
+        시작일: ${innerWorldHabitEscape(startDate)} · 종료 예정일: ${innerWorldHabitEscape(endDate)}<br>
+        휴식일에는 체크할 필요가 없어요. 실천하지 못한 날도 기록을 초기화하지 않아요.
+      </div>
+
+    </div>
+  `;
+}
+
+function innerWorldHabitSave() {
+  const name = document.getElementById("iwHabitName").value.trim();
+  const emoji = document.getElementById("iwHabitEmoji").value.trim() || "🌱";
+  const startDate = document.getElementById("iwHabitStart").value;
+  const duration = Number(document.getElementById("iwHabitDuration").value);
+  const customDuration = Number(document.getElementById("iwHabitCustomDuration").value);
+  const targetPerWeek = Number(document.getElementById("iwHabitTarget").value);
+  const design = document.getElementById("iwHabitDesign").value;
+  const description = document.getElementById("iwHabitDescription").value.trim();
+
+  const restDays = Array.from(
+    document.querySelectorAll(".iwHabitRestDay:checked")
+  ).map(input => Number(input.value));
+
+  if (!name) {
+    alert("습관 이름을 입력해 주세요.");
+    document.getElementById("iwHabitName").focus();
+    return;
+  }
+
+  if (!startDate) {
+    alert("시작 날짜를 선택해 주세요.");
+    return;
+  }
+
+  if (duration === 0 && (!Number.isInteger(customDuration) || customDuration < 1 || customDuration > 3650)) {
+    alert("직접 설정 기간은 1일부터 3650일까지 입력해 주세요.");
+    return;
+  }
+
+  if (startDate > today()) {
+    alert("시작 날짜는 오늘 또는 과거 날짜로 선택해 주세요.");
+    return;
+  }
+
+  if (innerWorldHabitEditId) {
+    const habit = data.innerWorld.habits.find(
+      item => item.id === innerWorldHabitEditId
+    );
+
+    if (!habit) return;
+
+    habit.name = name;
+    habit.emoji = emoji;
+    habit.startDate = startDate;
+    habit.duration = duration;
+    habit.customDuration = customDuration;
+    habit.targetPerWeek = targetPerWeek;
+    habit.design = design;
+    habit.description = description;
+    habit.restDays = restDays;
+
+    innerWorldHabitSelectedId = habit.id;
+    innerWorldHabitEditId = "";
+  } else {
+    const habit = {
+      id: uid(),
+      name,
+      emoji,
+      startDate,
+      duration,
+      customDuration,
+      targetPerWeek,
+      design,
+      description,
+      restDays,
+      createdAt: today()
+    };
+
+    data.innerWorld.habits.push(habit);
+    data.innerWorld.habitChecks[habit.id] = [];
+    innerWorldHabitSelectedId = habit.id;
+  }
+
+  saveData();
+  renderInnerWorld();
+  alert("습관을 저장했어요. 🌷");
+}
+
+function innerWorldHabitSelect(habitId) {
+  innerWorldHabitSelectedId = habitId;
+  innerWorldHabitEditId = "";
+  renderInnerWorld();
+}
+
+function innerWorldHabitEdit(habitId) {
+  const habit = data.innerWorld.habits.find(
+    item => item.id === habitId
+  );
+
+  if (!habit) return;
+
+  innerWorldHabitEditId = habitId;
+  innerWorldHabitSelectedId = habitId;
+  renderInnerWorld();
+}
+
+function innerWorldHabitCancelEdit() {
+  innerWorldHabitEditId = "";
+  renderInnerWorld();
+}
+
+function innerWorldHabitDelete(habitId) {
+  const habit = data.innerWorld.habits.find(
+    item => item.id === habitId
+  );
+
+  if (!habit) return;
+
+  if (!confirm(`"${habit.name}" 습관과 해당 습관의 체크 기록을 삭제할까요?`)) {
+    return;
+  }
+
+  data.innerWorld.habits = data.innerWorld.habits.filter(
+    item => item.id !== habitId
+  );
+
+  delete data.innerWorld.habitChecks[habitId];
+
+  if (innerWorldHabitSelectedId === habitId) {
+    innerWorldHabitSelectedId = data.innerWorld.habits[0]?.id || "";
+  }
+
+  if (innerWorldHabitEditId === habitId) {
+    innerWorldHabitEditId = "";
+  }
+
+  saveData();
+  renderInnerWorld();
+}
+
+function innerWorldHabitToggleCheck(habitId, dateString) {
+  const habit = data.innerWorld.habits.find(
+    item => item.id === habitId
+  );
+
+  if (!habit) return;
+
+  if (dateString > today()) {
+    alert("아직 오지 않은 날짜는 미리 체크할 수 없어요.");
+    return;
+  }
+
+  if (
+    dateString < habit.startDate ||
+    dateString > innerWorldHabitEndDate(habit)
+  ) {
+    alert("이 날짜는 설정한 습관 기간에 포함되지 않아요.");
+    return;
+  }
+
+  if (innerWorldHabitIsRestDay(habit,dateString)) {
+    alert("이 날은 쉬는 날로 설정되어 있어요. 편하게 쉬어도 괜찮아요.");
+    return;
+  }
+
+  const checks = innerWorldHabitChecks(habitId);
+  const index = checks.indexOf(dateString);
+
+  if (index >= 0) {
+    checks.splice(index,1);
+  } else {
+    checks.push(dateString);
+    checks.sort();
+  }
+
+  saveData();
+  renderInnerWorld();
 }
 
 /* 처음 화면을 열 때 데이터 표시 */
