@@ -5805,56 +5805,100 @@ select:focus {
    <button class="secondary" onclick="testNotification()">알림 테스트</button>
   </div>
  </div>
+
+
+<!-- MY LIFE EXPORT CENTER -->
+<div class="card" style="margin-top:20px">
+  <h2>📦 MY LIFE EXPORT CENTER</h2>
+  <p class="small muted">
+    메뉴별로 기록을 모아 내보내거나, 날짜를 선택해 그날 작성한 기록을 한꺼번에 모아 보세요.
+  </p>
+
+  <hr>
+  <h3>01. 카테고리별 내보내기</h3>
+  <p class="small muted">
+    각 메뉴에 실제로 저장된 기록만 표시됩니다.
+  </p>
+
+  <div class="actions" style="margin:14px 0">
+    <button class="secondary" onclick="myLifeBulkSelectAll(true)">
+      전체 카테고리 선택
+    </button>
+    <button class="secondary" onclick="myLifeBulkSelectAll(false)">
+      전체 선택 해제
+    </button>
+    <button class="secondary" onclick="myLifeBulkRender()">
+      목록 새로고침
+    </button>
+  </div>
+
+  <div id="myLifeBulkCategoryList" class="list"></div>
+
+  <hr>
+  <h3>02. 날짜별 통합 기록 보관함</h3>
+  <p class="small muted">
+    메뉴와 카테고리에 상관없이 선택한 기간에 작성된 기록을 한곳에서 확인할 수 있어요.
+    하루만 보고 싶다면 시작 날짜와 종료 날짜를 똑같이 선택하세요.
+  </p>
+
+  <div class="row" style="margin-top:12px">
+    <div>
+      <label for="myLifeBulkDateFrom">시작 날짜</label>
+      <input type="date" id="myLifeBulkDateFrom">
+    </div>
+    <div>
+      <label for="myLifeBulkDateTo">종료 날짜</label>
+      <input type="date" id="myLifeBulkDateTo">
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="primary" onclick="myLifeBulkRenderDateRecords()">
+      선택한 날짜 기록 불러오기
+    </button>
+    <button class="secondary" onclick="myLifeBulkDateSelectAll(true)">
+      표시된 기록 전체 선택
+    </button>
+    <button class="secondary" onclick="myLifeBulkDateSelectAll(false)">
+      선택 해제
+    </button>
+  </div>
+
+  <p id="myLifeBulkDateInfo" class="small muted">
+    날짜를 선택해 주세요.
+  </p>
+
+  <div id="myLifeBulkDateList" class="list"></div>
+
+  <hr>
+  <h3>03. 파일 형식</h3>
+  <label for="myLifeBulkFormat">내보낼 파일 형식</label>
+  <select id="myLifeBulkFormat">
+    <option value="docx">Word · DOCX</option>
+    <option value="md">Markdown · Obsidian</option>
+    <option value="txt">Text · TXT</option>
+    <option value="html">HTML</option>
+    <option value="pdf">PDF · 인쇄</option>
+    <option value="json">JSON</option>
+    <option value="rtf">RTF</option>
+  </select>
+
+  <p id="myLifeBulkSelectedInfo" class="small muted">
+    내보낼 카테고리를 선택해 주세요.
+  </p>
+
+  <div class="actions">
+    <button class="primary" onclick="myLifeBulkExport()">
+      선택한 카테고리 내보내기 ↓
+    </button>
+    <button class="primary" onclick="myLifeBulkExportDateSelected()">
+      선택한 날짜 기록 내보내기 ↓
+    </button>
+  </div>
+</div>
 </section>
+</escape>
 
- <!-- MY LIFE BULK EXPORT CENTER -->
- <div class="card" style="margin-top:20px">
-   <h2>📦 MY LIFE EXPORT CENTER</h2>
-   <p class="small muted">
-     원하는 기록 카테고리를 선택하고 여러 기록을 한꺼번에 파일로 저장하세요.
-     각 기록은 개별 파일로 분리됩니다.
-   </p>
-
-   <div class="actions" style="margin:14px 0">
-     <button class="secondary" onclick="myLifeBulkSelectAll(true)">
-       전체 선택
-     </button>
-     <button class="secondary" onclick="myLifeBulkSelectAll(false)">
-       전체 해제
-     </button>
-     <button class="secondary" onclick="myLifeBulkRender()">
-       목록 새로고침
-     </button>
-   </div>
-
-   <div id="myLifeBulkCategoryList"
-        class="list"
-        style="margin-top:12px">
-   </div>
-
-   <hr>
-
-   <label for="myLifeBulkFormat">파일 형식</label>
-   <select id="myLifeBulkFormat">
-     <option value="md">Markdown · Obsidian</option>
-     <option value="docx">Word · DOCX</option>
-     <option value="txt">Text · TXT</option>
-     <option value="html">HTML</option>
-     <option value="json">JSON</option>
-     <option value="rtf">RTF</option>
-     <option value="pdf">PDF · 인쇄</option>
-   </select>
-
-   <p class="small muted" id="myLifeBulkSelectedInfo">
-     카테고리를 선택해 주세요.
-   </p>
-
-   <button class="primary"
-           style="margin-top:12px"
-           onclick="myLifeBulkExport()">
-     선택한 카테고리 내보내기 ↓
-   </button>
- </div>
 
 <!-- ========================================
      MY LIFE EXPANSION
@@ -7330,78 +7374,252 @@ async function myLifeExportByPath(path, id, format) {
    MY LIFE — BULK EXPORT CENTER
 ========================================= */
 
-function myLifeBulkLabel(path) {
-  const labels = {
-    records: "ALL RECORDS",
-    tasks: "TODAY'S TASKS",
-    events: "CALENDAR",
-    recipes: "MEAL & RECIPE",
-    schedule: "SCHEDULE",
-    care: "FITNESS & SKIN",
-    reviews: "STUDY",
-    works: "WRITER'S NOTE",
-    challenges: "CHALLENGE",
-    prompts: "AI STUDIO",
-    media: "CAMERA & ALBUM",
-    fiveYearDiary: "5년 일기",
-    questionDiary: "질문 일기",
-    habits: "습관 관리",
-    moods: "감정 일기",
-    interests: "관심 지도",
-    futureLetters: "미래의 나",
-    monthlyReflections: "월간 회고",
-    timeline: "타임라인",
-    thenNow: "THEN & NOW",
-    randomMemory: "랜덤 추억",
-    wordCollection: "단어 수집",
-    personalityNotes: "성격 노트",
-    youtube: "유튜브 기록"
-  };
 
-  const last = String(path).split(".").pop();
-  return labels[last] || last;
+/* ========================================
+   MY LIFE — CATEGORY & DATE EXPORT CENTER
+======================================== */
+
+const myLifeBulkCategoryDefinitions = [
+  {
+    group: "기본 메뉴",
+    path: "records",
+    label: "ALL RECORDS"
+  },
+  {
+    group: "기본 메뉴",
+    path: "tasks",
+    label: "TODAY'S TASKS"
+  },
+  {
+    group: "기본 메뉴",
+    path: "events",
+    label: "CALENDAR"
+  },
+  {
+    group: "기본 메뉴",
+    path: "recipes",
+    label: "MEAL & RECIPE"
+  },
+  {
+    group: "기본 메뉴",
+    path: "schedule",
+    label: "FITNESS SCHEDULE"
+  },
+  {
+    group: "기본 메뉴",
+    path: "care",
+    label: "FITNESS & SKIN"
+  },
+  {
+    group: "기본 메뉴",
+    path: "reviews",
+    label: "STUDY REVIEW"
+  },
+  {
+    group: "기본 메뉴",
+    path: "works",
+    label: "WRITER'S NOTE"
+  },
+  {
+    group: "기본 메뉴",
+    path: "challenges",
+    label: "CHALLENGE"
+  },
+  {
+    group: "기본 메뉴",
+    path: "prompts",
+    label: "AI STUDIO"
+  },
+  {
+    group: "기본 메뉴",
+    path: "media",
+    label: "CAMERA & ALBUM"
+  },
+
+  {
+    group: "MY INNER WORLD",
+    path: "innerWorld.fiveYearDiary",
+    label: "5년 일기"
+  },
+  {
+    group: "MY INNER WORLD",
+    path: "innerWorld.questionDiary",
+    label: "질문 일기"
+  },
+  {
+    group: "MY INNER WORLD",
+    path: "innerWorld.habits",
+    label: "습관 관리"
+  },
+  {
+    group: "MY INNER WORLD",
+    path: "innerWorld.moods",
+    label: "감정 일기"
+  },
+  {
+    group: "MY INNER WORLD",
+    path: "innerWorld.interests",
+    label: "관심 지도"
+  },
+  {
+    group: "MY INNER WORLD",
+    path: "innerWorld.futureLetters",
+    label: "미래의 나"
+  },
+  {
+    group: "MY INNER WORLD",
+    path: "innerWorld.monthlyReflections",
+    label: "월간 회고"
+  },
+  {
+    group: "MY INNER WORLD",
+    path: "innerWorld.timeline",
+    label: "타임라인"
+  },
+  {
+    group: "MY INNER WORLD",
+    path: "innerWorld.thenNow",
+    label: "THEN & NOW"
+  },
+  {
+    group: "MY INNER WORLD",
+    path: "innerWorld.wordCollection",
+    label: "단어 수집"
+  },
+  {
+    group: "MY INNER WORLD",
+    path: "innerWorld.personalityNotes",
+    label: "성격 노트"
+  },
+
+  {
+    group: "BEYOND GROWTH",
+    path: "beyondGrowth.curiosity",
+    label: "호기심 탐구"
+  },
+  {
+    group: "BEYOND GROWTH",
+    path: "beyondGrowth.skills",
+    label: "스킬 성장"
+  },
+  {
+    group: "BEYOND GROWTH",
+    path: "beyondGrowth.comfort",
+    label: "컴포트 존"
+  },
+  {
+    group: "BEYOND GROWTH",
+    path: "beyondGrowth.manual",
+    label: "나만의 매뉴얼"
+  },
+  {
+    group: "BEYOND GROWTH",
+    path: "beyondGrowth.random",
+    label: "랜덤 미션"
+  },
+  {
+    group: "BEYOND GROWTH",
+    path: "beyondGrowth.simulator",
+    label: "시뮬레이터"
+  },
+
+  {
+    group: "TRAVEL UNIVERSE",
+    path: "travelUniverse.destinations",
+    label: "DREAM DESTINATIONS"
+  },
+  {
+    group: "TRAVEL UNIVERSE",
+    path: "travelUniverse.diary",
+    label: "TRAVEL DIARY"
+  },
+  {
+    group: "TRAVEL UNIVERSE",
+    path: "travelUniverse.imaginary",
+    label: "IMAGINARY TRIP"
+  },
+  {
+    group: "TRAVEL UNIVERSE",
+    path: "travelUniverse.vlogs",
+    label: "TRAVEL VLOGS"
+  },
+  {
+    group: "TRAVEL UNIVERSE",
+    path: "travelUniverse.planner",
+    label: "TRAVEL PLANNER"
+  },
+
+  {
+    group: "LIFE EXPANSION",
+    path: "expansion.youtube",
+    label: "YOUTUBE 기록"
+  },
+  {
+    group: "LIFE EXPANSION",
+    path: "expansion.rivals",
+    label: "MY RIVAL"
+  },
+  {
+    group: "LIFE EXPANSION",
+    path: "expansion.goals",
+    label: "GOALS"
+  },
+  {
+    group: "LIFE EXPANSION",
+    path: "expansion.prompts",
+    label: "MY PROMPTS"
+  },
+  {
+    group: "LIFE EXPANSION",
+    path: "expansion.aiResults",
+    label: "AI RESULT ARCHIVE"
+  }
+];
+
+
+/* 경로를 따라 실제 데이터 가져오기 */
+
+function myLifeBulkGetPath(path) {
+  return path.split(".").reduce((value, key) => {
+    return value && value[key] !== undefined
+      ? value[key]
+      : null;
+  }, data);
 }
+
+
+/* 지정한 카테고리만 가져오기 */
 
 function myLifeBulkGetCategories() {
-  const result = [];
+  return myLifeBulkCategoryDefinitions
+    .map(definition => ({
+      ...definition,
+      list: myLifeBulkGetPath(definition.path)
+    }))
+    .filter(category => Array.isArray(category.list));
+}
 
-  function scan(value, path) {
-    if (!value || typeof value !== "object") return;
 
-    if (Array.isArray(value)) {
-      const isRecordList =
-        value.length === 0 ||
-        value.some(item =>
-          item &&
-          typeof item === "object" &&
-          !Array.isArray(item)
-        );
+/* 문자열 형태의 기록도 내보낼 수 있게 변환 */
 
-      if (isRecordList) {
-        result.push({
-          path,
-          label: myLifeBulkLabel(path),
-          list: value
-        });
-      }
-
-      return;
-    }
-
-    Object.keys(value).forEach(key => {
-      if (key === "selectedYoutubeDate") return;
-
-      scan(
-        value[key],
-        path ? path + "." + key : key
-      );
-    });
+function myLifeBulkNormalizeRecord(record) {
+  if (
+    record &&
+    typeof record === "object" &&
+    !Array.isArray(record)
+  ) {
+    return record;
   }
 
-  scan(data, "");
-
-  return result.filter(item => item.path);
+  return {
+    title: String(record ?? "기록"),
+    content: String(record ?? ""),
+    date: ""
+  };
 }
+
+
+/* 카테고리 목록 표시 */
 
 function myLifeBulkRender() {
   const box = document.getElementById(
@@ -7412,29 +7630,58 @@ function myLifeBulkRender() {
 
   const categories = myLifeBulkGetCategories();
 
-  box.innerHTML = categories.map(category => `
-    <label class="item item-top"
-           style="display:flex;align-items:center;gap:12px;padding:10px">
+  const groups = {};
 
-      <input
-        type="checkbox"
-        class="my-life-bulk-check"
-        value="${myLifeExportEscapeHTML(category.path)}"
-        style="width:18px;height:18px;flex-shrink:0"
-        onchange="myLifeBulkUpdateInfo()">
+  categories.forEach(category => {
+    if (!groups[category.group]) {
+      groups[category.group] = [];
+    }
 
-      <span style="flex:1">
-        <strong>${myLifeExportEscapeHTML(category.label)}</strong>
-        <span class="small muted">
-          · ${category.list.length}개 기록
-        </span>
-      </span>
+    groups[category.group].push(category);
+  });
 
-    </label>
-  `).join("");
+  box.innerHTML = Object.entries(groups).map(
+    ([groupName, items]) => `
+      <div style="margin:15px 0">
+        <h3>${myLifeExportEscapeHTML(groupName)}</h3>
+
+        ${items.map(category => `
+          <label class="item item-top"
+                 style="display:flex;align-items:center;gap:12px;padding:10px">
+
+            <input
+              type="checkbox"
+              class="my-life-bulk-check"
+              value="${myLifeExportEscapeHTML(category.path)}"
+              style="width:18px;height:18px;flex-shrink:0"
+              onchange="myLifeBulkUpdateInfo()">
+
+            <span style="flex:1">
+              <strong>
+                ${myLifeExportEscapeHTML(category.label)}
+              </strong>
+              <span class="small muted">
+                · ${category.list.length}개 기록
+              </span>
+            </span>
+
+          </label>
+        `).join("")}
+      </div>
+    `
+  ).join("");
 
   myLifeBulkUpdateInfo();
+
+  const from = document.getElementById("myLifeBulkDateFrom");
+  const to = document.getElementById("myLifeBulkDateTo");
+
+  if (from && !from.value) from.value = today();
+  if (to && !to.value) to.value = today();
+
+  myLifeBulkRenderDateRecords();
 }
+
 
 function myLifeBulkSelectAll(checked) {
   document.querySelectorAll(
@@ -7445,6 +7692,7 @@ function myLifeBulkSelectAll(checked) {
 
   myLifeBulkUpdateInfo();
 }
+
 
 function myLifeBulkUpdateInfo() {
   const info = document.getElementById(
@@ -7465,7 +7713,9 @@ function myLifeBulkUpdateInfo() {
         item => item.path === input.value
       );
 
-      return sum + (category ? category.list.length : 0);
+      return sum + (
+        category ? category.list.length : 0
+      );
     },
     0
   );
@@ -7473,6 +7723,168 @@ function myLifeBulkUpdateInfo() {
   info.textContent =
     `${selected.length}개 카테고리 선택 · 총 ${total}개 기록`;
 }
+
+
+/* 날짜를 YYYY-MM-DD로 통일 */
+
+function myLifeBulkGetRecordDate(record) {
+  if (!record || typeof record !== "object") {
+    return "";
+  }
+
+  const candidates = [
+    record.date,
+    record.createdAt,
+    record.created,
+    record.savedAt
+  ];
+
+  for (const value of candidates) {
+    if (!value) continue;
+
+    const match = String(value).match(
+      /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/
+    );
+
+    if (match) {
+      return [
+        match[1],
+        String(match[2]).padStart(2, "0"),
+        String(match[3]).padStart(2, "0")
+      ].join("-");
+    }
+  }
+
+  return "";
+}
+
+
+/* 날짜별 기록을 모아 두는 공간 */
+
+let myLifeDateEntries = [];
+
+
+function myLifeBulkRenderDateRecords() {
+  const from = document.getElementById(
+    "myLifeBulkDateFrom"
+  );
+
+  const to = document.getElementById(
+    "myLifeBulkDateTo"
+  );
+
+  const box = document.getElementById(
+    "myLifeBulkDateList"
+  );
+
+  const info = document.getElementById(
+    "myLifeBulkDateInfo"
+  );
+
+  if (!from || !to || !box || !info) return;
+
+  const startDate = from.value;
+  const endDate = to.value;
+
+  if (!startDate || !endDate) {
+    info.textContent = "시작 날짜와 종료 날짜를 선택해 주세요.";
+    box.innerHTML = "";
+    return;
+  }
+
+  if (startDate > endDate) {
+    info.textContent = "종료 날짜는 시작 날짜보다 빠를 수 없어요.";
+    box.innerHTML = "";
+    return;
+  }
+
+  myLifeDateEntries = [];
+
+  myLifeBulkGetCategories().forEach(category => {
+    category.list.forEach(rawRecord => {
+      const record = myLifeBulkNormalizeRecord(rawRecord);
+      const date = myLifeBulkGetRecordDate(record);
+
+      if (
+        date &&
+        date >= startDate &&
+        date <= endDate
+      ) {
+        myLifeDateEntries.push({
+          path: category.path,
+          group: category.group,
+          label: category.label,
+          date,
+          record
+        });
+      }
+    });
+  });
+
+  myLifeDateEntries.sort((a, b) => {
+    return b.date.localeCompare(a.date);
+  });
+
+  info.textContent =
+    `${startDate} ~ ${endDate} · 총 ${myLifeDateEntries.length}개 기록`;
+
+
+  box.innerHTML = myLifeDateEntries.length
+    ? myLifeDateEntries.map((entry, index) => {
+        const title = myLifeExportGetTitle(entry.record);
+
+        const summary = myLifeExportBuildText(
+          entry.record,
+          entry.label
+        ).slice(0, 220);
+
+        return `
+          <label class="item"
+                 style="display:flex;gap:10px;align-items:flex-start;padding:13px">
+
+            <input
+              type="checkbox"
+              class="my-life-date-check"
+              value="${index}"
+              style="width:18px;height:18px;flex-shrink:0;margin-top:3px">
+
+            <span style="flex:1;min-width:0">
+              <strong>${myLifeExportEscapeHTML(title)}</strong>
+
+              <span class="small muted" style="display:block;margin-top:5px">
+                ${myLifeExportEscapeHTML(entry.group)}
+                · ${myLifeExportEscapeHTML(entry.label)}
+                · ${entry.date}
+              </span>
+
+              <span class="small" style="display:block;margin-top:7px;white-space:pre-wrap">
+                ${myLifeExportEscapeHTML(summary)}
+              </span>
+            </span>
+
+          </label>
+        `;
+      }).join("")
+    : `
+      <div class="item">
+        <p class="small muted">
+          선택한 기간에 날짜가 확인되는 기록이 없어요.
+        </p>
+      </div>
+    `;
+}
+
+
+function myLifeBulkDateSelectAll(checked) {
+  document.querySelectorAll(
+    ".my-life-date-check"
+  ).forEach(input => {
+    input.checked = checked;
+  });
+}
+
+
+/* 파일 이름 */
 
 function myLifeBulkFilename(record, index) {
   const date = myLifeExportCleanName(
@@ -7485,6 +7897,9 @@ function myLifeBulkFilename(record, index) {
 
   return `${date}_${title}_${index + 1}`;
 }
+
+
+/* 통합 HTML 및 PDF용 문서 */
 
 function myLifeBulkBuildHTML(groups) {
   const sections = groups.map(group => {
@@ -7511,8 +7926,6 @@ function myLifeBulkBuildHTML(groups) {
     <html lang="ko">
     <head>
       <meta charset="UTF-8">
-      <meta name="viewport"
-            content="width=device-width, initial-scale=1">
       <title>MY LIFE ARCHIVE</title>
       <style>
         body {
@@ -7528,7 +7941,7 @@ function myLifeBulkBuildHTML(groups) {
           padding-bottom:12px;
         }
         hr {
-          margin:40px 0;
+          margin:35px 0;
           border:0;
           border-top:1px solid #ddd;
         }
@@ -7541,6 +7954,9 @@ function myLifeBulkBuildHTML(groups) {
     </html>
   `;
 }
+
+
+/* DOCX 파일 */
 
 async function myLifeBulkCreateDOCX(record, category) {
   if (typeof docx === "undefined") {
@@ -7601,35 +8017,13 @@ async function myLifeBulkCreateDOCX(record, category) {
   return await docx.Packer.toBlob(documentFile);
 }
 
-async function myLifeBulkExport() {
-  const checks = Array.from(
-    document.querySelectorAll(
-      ".my-life-bulk-check:checked"
-    )
-  );
 
-  if (!checks.length) {
-    alert("먼저 내보낼 카테고리를 선택해 주세요.");
-    return;
-  }
+/* 선택한 그룹을 실제 파일로 만들기 */
 
+async function myLifeBulkExportGroups(groups, filenamePrefix) {
   const format = document.getElementById(
     "myLifeBulkFormat"
   ).value;
-
-  const allCategories = myLifeBulkGetCategories();
-
-  const groups = checks.map(input => {
-    const category = allCategories.find(
-      item => item.path === input.value
-    );
-
-    return category ? {
-      path: category.path,
-      label: category.label,
-      records: category.list
-    } : null;
-  }).filter(Boolean);
 
   const total = groups.reduce(
     (sum, group) => sum + group.records.length,
@@ -7637,12 +8031,12 @@ async function myLifeBulkExport() {
   );
 
   if (!total) {
-    alert("선택한 카테고리에 저장된 기록이 없어요.");
+    alert("내보낼 기록이 없어요.");
     return;
   }
 
   if (!confirm(
-    `${groups.length}개 카테고리의 ${total}개 기록을 내보낼까요?`
+    `${groups.length}개 분류의 ${total}개 기록을 내보낼까요?`
   )) return;
 
   try {
@@ -7676,14 +8070,14 @@ async function myLifeBulkExport() {
     const zip = new JSZip();
 
     for (const group of groups) {
-      const folderName = myLifeExportCleanName(
-        group.label
+      const folder = zip.folder(
+        myLifeExportCleanName(group.label)
       );
 
-      const folder = zip.folder(folderName);
-
       for (let i = 0; i < group.records.length; i++) {
-        const record = group.records[i];
+        const record = myLifeBulkNormalizeRecord(
+          group.records[i]
+        );
 
         const filename = myLifeBulkFilename(
           record,
@@ -7696,7 +8090,6 @@ async function myLifeBulkExport() {
         );
 
         let content;
-        const extension = format;
 
         if (format === "md") {
           content = myLifeExportBuildMarkdown(
@@ -7722,7 +8115,7 @@ async function myLifeBulkExport() {
         }
 
         folder.file(
-          filename + "." + extension,
+          filename + "." + format,
           content
         );
       }
@@ -7734,24 +8127,95 @@ async function myLifeBulkExport() {
 
     myLifeExportDownload(
       blob,
-      "MY_LIFE_SELECTED_ARCHIVE_" +
-      today() + ".zip"
+      filenamePrefix + "_" + today() + ".zip"
     );
 
     alert(`${total}개 기록을 파일로 만들었어요!`);
 
   } catch (error) {
-    console.error(
-      "MY LIFE bulk export error:",
-      error
-    );
+    console.error("MY LIFE bulk export error:", error);
 
     alert(
       "내보내기 중 문제가 생겼어요. " +
-      "인터넷 연결과 파일 형식을 확인해 주세요."
+      "파일 형식이나 라이브러리를 확인해 주세요."
     );
   }
 }
+
+
+/* 선택한 카테고리 내보내기 */
+
+async function myLifeBulkExport() {
+  const checks = Array.from(
+    document.querySelectorAll(
+      ".my-life-bulk-check:checked"
+    )
+  );
+
+  if (!checks.length) {
+    alert("먼저 카테고리를 선택해 주세요.");
+    return;
+  }
+
+  const categories = myLifeBulkGetCategories();
+
+  const groups = checks.map(input => {
+    const category = categories.find(
+      item => item.path === input.value
+    );
+
+    return category ? {
+      label: category.group + " · " + category.label,
+      records: category.list
+    } : null;
+  }).filter(Boolean);
+
+  await myLifeBulkExportGroups(
+    groups,
+    "MY_LIFE_CATEGORY_ARCHIVE"
+  );
+}
+
+
+/* 날짜별 선택 기록 내보내기 */
+
+async function myLifeBulkExportDateSelected() {
+  const checks = Array.from(
+    document.querySelectorAll(
+      ".my-life-date-check:checked"
+    )
+  );
+
+  if (!checks.length) {
+    alert("먼저 날짜별 목록에서 기록을 선택해 주세요.");
+    return;
+  }
+
+  const selectedEntries = checks.map(input => {
+    return myLifeDateEntries[Number(input.value)];
+  }).filter(Boolean);
+
+  const grouped = {};
+
+  selectedEntries.forEach(entry => {
+    const key = entry.path;
+
+    if (!grouped[key]) {
+      grouped[key] = {
+        label: entry.group + " · " + entry.label,
+        records: []
+      };
+    }
+
+    grouped[key].records.push(entry.record);
+  });
+
+  await myLifeBulkExportGroups(
+    Object.values(grouped),
+    "MY_LIFE_DATE_ARCHIVE"
+  );
+}
+
 
 function recordHTML(r) {
   const attachments = Array.isArray(r.attachments) ? r.attachments : [];
@@ -8059,7 +8523,24 @@ function refresh(){
  
  renderDashboardStats();
 }
-function addTask(){let v=document.getElementById("quickTask").value.trim();if(!v)return;data.tasks.unshift({id:uid(),text:v,done:false});document.getElementById("quickTask").value="";saveData();refresh()}
+
+function addTask() {
+  const value = document.getElementById("quickTask").value.trim();
+
+  if (!value) return;
+
+  data.tasks.unshift({
+    id: uid(),
+    text: value,
+    done: false,
+    createdAt: today()
+  });
+
+  document.getElementById("quickTask").value = "";
+  saveData();
+  refresh();
+}
+{let v=document.getElementById("quickTask").value.trim();if(!v)return;data.tasks.unshift({id:uid(),text:v,done:false});document.getElementById("quickTask").value="";saveData();refresh()}
 function toggleTask(id){let t=data.tasks.find(x=>x.id===id);if(t)t.done=!t.done;saveData();refresh()}
 function removeTask(id){data.tasks=data.tasks.filter(x=>x.id!==id);saveData();refresh()}
 function saveQuickMemo(){data.memo=document.getElementById("quickMemo").value;saveData();document.getElementById("memoSaved").textContent="저장되었습니다."}
@@ -8080,7 +8561,29 @@ function saveMeal(){
  document.getElementById("mealFood").value="";alert("식사 기록을 저장했어요.");
 }
 function saveFridge(){data.fridge=document.getElementById("fridgeItems").value;saveData();alert("냉장고 재료를 저장했어요.")}
-function saveRecipe(){
+
+function saveRecipe() {
+  const name = document.getElementById("recipeName").value.trim();
+
+  if (!name) {
+    alert("레시피 이름을 입력해 주세요.");
+    return;
+  }
+
+  data.recipes.unshift({
+    id: uid(),
+    name,
+    ingredients: document.getElementById("recipeIngredients").value,
+    steps: document.getElementById("recipeSteps").value,
+    memo: document.getElementById("recipeMemo").value,
+    createdAt: today()
+  });
+
+  saveData();
+  renderMeal();
+  alert("레시피북에 저장했어요.");
+}
+{
  let name=document.getElementById("recipeName").value.trim();if(!name)return alert("레시피 이름을 입력해 주세요.");
  data.recipes.unshift({id:uid(),name,ingredients:document.getElementById("recipeIngredients").value,steps:document.getElementById("recipeSteps").value,memo:document.getElementById("recipeMemo").value});
  saveData();renderMeal();alert("레시피북에 저장했어요.");
@@ -8155,7 +8658,29 @@ function saveExercise(){
  addRecord("운동",type,`운동 시간: ${mins}분\n컨디션: ${document.getElementById("exerciseMood").value}\n${document.getElementById("exerciseMemo").value}`);
 }
 function saveSkin(){addRecord("피부 관리",document.getElementById("skinType").value||"피부 관리 기록","피부 상태: "+document.getElementById("skinCondition").value+"\n"+document.getElementById("skinMemo").value)}
-function addSchedule(){
+
+function addSchedule() {
+  const day = document.getElementById("scheduleDay").value.trim();
+  const time = document.getElementById("scheduleTime").value.trim();
+  const name = document.getElementById("scheduleClass").value.trim();
+
+  if (!day || !name) {
+    alert("요일과 운동 종류를 입력해 주세요.");
+    return;
+  }
+
+  data.schedule.push({
+    id: uid(),
+    day,
+    time,
+    name,
+    createdAt: today()
+  });
+
+  saveData();
+  renderFitness();
+}
+{
  let day=document.getElementById("scheduleDay").value.trim(),time=document.getElementById("scheduleTime").value.trim(),name=document.getElementById("scheduleClass").value.trim();
  if(!day||!name)return alert("요일과 운동 종류를 입력해 주세요.");
  data.schedule.push({id:uid(),day,time,name});saveData();renderFitness();
@@ -8182,7 +8707,29 @@ function renderStudy(){
  document.getElementById("studyTotal").textContent=total+"분";
  document.getElementById("studyHistory").innerHTML=data.records.filter(r=>r.category==="공부").slice(0,8).map(recordHTML).join("")||'<p class="small muted">공부 기록이 아직 없어요.</p>';
 }
-function saveWork(){
+
+function saveWork() {
+  const title = document.getElementById("workTitle").value.trim();
+
+  if (!title) {
+    alert("작품 제목을 입력해 주세요.");
+    return;
+  }
+
+  data.works.unshift({
+    id: uid(),
+    title,
+    genre: document.getElementById("workGenre").value,
+    status: document.getElementById("workStatus").value,
+    memo: document.getElementById("workMemo").value,
+    tasks: [],
+    createdAt: today()
+  });
+
+  saveData();
+  renderWriter();
+}
+{
  let title=document.getElementById("workTitle").value.trim();if(!title)return alert("작품 제목을 입력해 주세요.");
  data.works.unshift({id:uid(),title,genre:document.getElementById("workGenre").value,status:document.getElementById("workStatus").value,memo:document.getElementById("workMemo").value,tasks:[]});
  saveData();renderWriter();
@@ -8202,7 +8749,42 @@ function addWorkTask(){let w=data.works.find(x=>x.id===document.getElementById("
 function renderWorkTasks(){let w=data.works.find(x=>x.id===document.getElementById("workSelect").value);document.getElementById("workTaskList").innerHTML=w?w.tasks.map(t=>`<div class="checkline"><input type="checkbox" ${t.done?"checked":""} onchange="toggleWorkTask('${w.id}','${t.id}')"><label>${esc(t.text)}</label></div>`).join(""):'<p class="small muted">작품을 먼저 추가해 주세요.</p>'}
 function toggleWorkTask(wid,tid){let w=data.works.find(x=>x.id===wid),t=w?.tasks.find(x=>x.id===tid);if(t)t.done=!t.done;saveData();renderWorkTasks()}
 document.getElementById("workSelect").addEventListener("change",renderWorkTasks);
-function saveChallenge(){
+
+function saveChallenge() {
+  const name = document.getElementById("challengeName").value.trim();
+
+  if (!name) {
+    alert("챌린지 이름을 입력해 주세요.");
+    return;
+  }
+
+  const days = Math.max(
+    1,
+    Math.min(
+      365,
+      Number(document.getElementById("challengeDays").value) || 30
+    )
+  );
+
+  data.challenges.unshift({
+    id: uid(),
+    name,
+    days,
+    start: document.getElementById("challengeStart").value || today(),
+    items: document.getElementById("challengeItems").value
+      .split("\n")
+      .map(item => item.trim())
+      .filter(Boolean),
+    checks: {},
+    notes: "",
+    finished: false,
+    createdAt: today()
+  });
+
+  saveData();
+  renderChallenges();
+}
+{
  let name=document.getElementById("challengeName").value.trim();if(!name)return alert("챌린지 이름을 입력해 주세요.");
  let days=Math.max(1,Math.min(365,Number(document.getElementById("challengeDays").value)||30));
  data.challenges.unshift({id:uid(),name,days,start:document.getElementById("challengeStart").value||today(),items:document.getElementById("challengeItems").value.split("\n").map(x=>x.trim()).filter(Boolean),checks:{},notes:"",finished:false});
@@ -8299,8 +8881,86 @@ function generatePrompt(type){
 }
 function copyPrompt(id){let el=document.getElementById(id);if(!el||!el.textContent)return alert("먼저 프롬프트를 만들어 주세요.");navigator.clipboard.writeText(el.textContent).then(()=>alert("프롬프트를 복사했어요.")).catch(()=>alert("복사 권한이 없어요. 프롬프트를 직접 선택해 복사해 주세요."))}
 function editPrompt(id){let el=document.getElementById(id);if(!el)return;let v=prompt("프롬프트를 수정하세요.",el.textContent);if(v!==null)el.textContent=v}
-function savePromptFrom(id){let el=document.getElementById(id);if(!el?.textContent)return;data.prompts.unshift({id:uid(),title:"AI 프롬프트 "+new Date().toLocaleDateString(),text:el.textContent});saveData();alert("AI Studio에 보관했어요.")}
-function saveCustomPrompt(){let title=document.getElementById("customPromptTitle").value.trim(),text=document.getElementById("customPromptText").value.trim();if(!title||!text)return alert("제목과 내용을 입력해 주세요.");data.prompts.unshift({id:uid(),title,text});saveData();renderPrompts();document.getElementById("customPromptTitle").value="";document.getElementById("customPromptText").value=""}
+
+function savePromptFrom(id) {
+  const element = document.getElementById(id);
+
+  if (!element || !element.textContent) return;
+
+  data.prompts.unshift({
+    id: uid(),
+    title: "AI 프롬프트 " + new Date().toLocaleDateString(),
+    text: element.textContent,
+    createdAt: today()
+  });
+
+  saveData();
+  alert("AI Studio에 보관했어요.");
+}
+
+function saveCustomPrompt() {
+  const title = document.getElementById("customPromptTitle").value.trim();
+  const text = document.getElementById("customPromptText").value.trim();
+
+  if (!title || !text) {
+    alert("제목과 내용을 입력해 주세요.");
+    return;
+  }
+
+  data.prompts.unshift({
+    id: uid(),
+    title,
+    text,
+    createdAt: today()
+  });
+
+  saveData();
+  renderPrompts();
+
+  document.getElementById("customPromptTitle").value = "";
+  document.getElementById("customPromptText").value = "";
+}
+{let el=document.getElementById(id);if(!el?.textContent)return;data.prompts.unshift({id:uid(),title:"AI 프롬프트 "+new Date().toLocaleDateString(),text:el.textContent});saveData();alert("AI Studio에 보관했어요.")}
+
+function savePromptFrom(id) {
+  const element = document.getElementById(id);
+
+  if (!element || !element.textContent) return;
+
+  data.prompts.unshift({
+    id: uid(),
+    title: "AI 프롬프트 " + new Date().toLocaleDateString(),
+    text: element.textContent,
+    createdAt: today()
+  });
+
+  saveData();
+  alert("AI Studio에 보관했어요.");
+}
+
+function saveCustomPrompt() {
+  const title = document.getElementById("customPromptTitle").value.trim();
+  const text = document.getElementById("customPromptText").value.trim();
+
+  if (!title || !text) {
+    alert("제목과 내용을 입력해 주세요.");
+    return;
+  }
+
+  data.prompts.unshift({
+    id: uid(),
+    title,
+    text,
+    createdAt: today()
+  });
+
+  saveData();
+  renderPrompts();
+
+  document.getElementById("customPromptTitle").value = "";
+  document.getElementById("customPromptText").value = "";
+}
+{let title=document.getElementById("customPromptTitle").value.trim(),text=document.getElementById("customPromptText").value.trim();if(!title||!text)return alert("제목과 내용을 입력해 주세요.");data.prompts.unshift({id:uid(),title,text});saveData();renderPrompts();document.getElementById("customPromptTitle").value="";document.getElementById("customPromptText").value=""}
 function renderPrompts(){document.getElementById("savedPrompts").innerHTML=data.prompts.map(p=>`<div class="item"><h4>${esc(p.title)}</h4><p>${esc(p.text)}</p><div class="actions"><button class="secondary" onclick="navigator.clipboard.writeText(${JSON.stringify(p.text)}).then(()=>alert('복사했어요.'))">복사</button><button class="danger" onclick="deletePrompt('${p.id}')">삭제</button></div></div>`).join("")||'<p class="muted small">보관된 프롬프트가 없어요.</p>'}
 function deletePrompt(id){data.prompts=data.prompts.filter(p=>p.id!==id);saveData();renderPrompts()}
 let calendarDate = new Date();
