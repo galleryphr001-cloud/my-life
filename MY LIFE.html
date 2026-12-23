@@ -4699,6 +4699,271 @@ select:focus {
   }
 }
 
+/* ========================================
+   YOUTUBE COLLAPSIBLE VIDEO CARDS
+======================================== */
+
+.ex-video-item {
+  padding: 13px;
+  margin: 11px 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.ex-video-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 0;
+  margin: 8px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.ex-video-summary:hover {
+  background: var(--soft);
+}
+
+.ex-video-summary-thumb {
+  display: flex;
+  flex: 0 0 100px;
+  width: 100px;
+  height: 65px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 7px;
+  background: var(--soft);
+  color: var(--accent);
+  font-size: 22px;
+}
+
+.ex-video-summary-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ex-video-summary-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.ex-video-summary-text strong {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ex-video-summary-text small {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.ex-video-summary-tags {
+  color: var(--accent);
+  font-size: 10px;
+}
+
+.ex-video-summary-toggle {
+  flex: 0 0 auto;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.ex-video-detail {
+  display: none;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.ex-video-detail.is-expanded {
+  display: block;
+}
+
+.ex-video-detail .ex-video-thumb {
+  width: 100%;
+  max-width: 420px;
+}
+
+.ex-video-detail .ex-video-actions {
+  margin-top: 14px;
+}
+
+@media (max-width: 600px) {
+  .ex-video-item {
+    padding: 11px;
+  }
+
+  .ex-video-summary {
+    gap: 9px;
+  }
+
+  .ex-video-summary-thumb {
+    flex-basis: 83px;
+    width: 83px;
+    height: 57px;
+  }
+
+  .ex-video-summary-text strong {
+    font-size: 12px;
+  }
+
+  .ex-video-summary-toggle {
+    font-size: 9px;
+  }
+}
+
+/* ========================================
+   MOBILE LIFE EXPANSION CATEGORY SCREEN
+======================================== */
+
+.ex-mobile-category-screen {
+  display: none;
+}
+
+.ex-mobile-category-back {
+  display: none;
+}
+
+.ex-mobile-category-heading {
+  margin: 8px 0 20px;
+}
+
+.ex-mobile-category-heading h2 {
+  margin: 9px 0;
+  font: normal 27px var(--serif);
+}
+
+.ex-mobile-category-heading p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.ex-mobile-category-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 86px;
+  padding: 15px;
+  margin: 9px 0;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.ex-mobile-category-card:active {
+  background: var(--soft);
+}
+
+.ex-mobile-category-number {
+  align-self: flex-start;
+  color: var(--accent);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.ex-mobile-category-icon {
+  display: flex;
+  flex: 0 0 37px;
+  width: 37px;
+  height: 37px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: var(--soft);
+  font-size: 17px;
+}
+
+.ex-mobile-category-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ex-mobile-category-text strong {
+  font-size: 11px;
+  letter-spacing: .4px;
+}
+
+.ex-mobile-category-text small {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.ex-mobile-category-arrow {
+  color: var(--accent);
+  font-size: 17px;
+}
+
+.ex-mobile-category-back {
+  margin: 0 0 15px;
+}
+
+.ex-mobile-category-back button {
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+/* 모바일에서는 가로 메뉴 대신 카테고리 화면 사용 */
+@media (max-width: 600px) {
+
+  .ex-expansion-nav {
+    display: none;
+  }
+
+  .ex-mobile-category-screen {
+    display: block;
+    margin: 20px 0;
+  }
+
+  .ex-mobile-category-screen.is-hidden {
+    display: none !important;
+  }
+
+  .ex-mobile-category-back.is-visible {
+    display: block;
+  }
+
+  .ex-expansion-panel {
+    display: none !important;
+  }
+
+  .ex-expansion-panel.mobile-active {
+    display: block !important;
+  }
+
+}
+
 
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -5559,6 +5824,79 @@ select:focus {
 </div>
 
 
+<!-- MOBILE LIFE EXPANSION CATEGORY SCREEN -->
+<div id="exMobileCategoryScreen" class="ex-mobile-category-screen">
+
+  <div class="ex-mobile-category-heading">
+    <span class="ex-eyebrow">EXPLORE YOUR WORLD</span>
+    <h2>Choose your space.</h2>
+    <p>오늘 기록하고 싶은 공간을 선택해 주세요.</p>
+  </div>
+
+  <button type="button" class="ex-mobile-category-card"
+    onclick="exShowExpansionTab('youtube')">
+    <span class="ex-mobile-category-number">01</span>
+    <span class="ex-mobile-category-icon">🎬</span>
+    <span class="ex-mobile-category-text">
+      <strong>YOUTUBE ARCHIVE</strong>
+      <small>내가 본 영상과 기억하고 싶은 순간</small>
+    </span>
+    <span class="ex-mobile-category-arrow">→</span>
+  </button>
+
+  <button type="button" class="ex-mobile-category-card"
+    onclick="exShowExpansionTab('rival')">
+    <span class="ex-mobile-category-number">02</span>
+    <span class="ex-mobile-category-icon">✦</span>
+    <span class="ex-mobile-category-text">
+      <strong>MY RIVAL</strong>
+      <small>나만의 캐릭터와 가상 일상</small>
+    </span>
+    <span class="ex-mobile-category-arrow">→</span>
+  </button>
+
+  <button type="button" class="ex-mobile-category-card"
+    onclick="exShowExpansionTab('goals')">
+    <span class="ex-mobile-category-number">03</span>
+    <span class="ex-mobile-category-icon">🎯</span>
+    <span class="ex-mobile-category-text">
+      <strong>GOAL & EXECUTION</strong>
+      <small>목표를 세우고 실행 기록 남기기</small>
+    </span>
+    <span class="ex-mobile-category-arrow">→</span>
+  </button>
+
+  <button type="button" class="ex-mobile-category-card"
+    onclick="exShowExpansionTab('airesults')">
+    <span class="ex-mobile-category-number">04</span>
+    <span class="ex-mobile-category-icon">🤖</span>
+    <span class="ex-mobile-category-text">
+      <strong>AI RESULT ARCHIVE</strong>
+      <small>AI와 함께 만든 결과물 보관</small>
+    </span>
+    <span class="ex-mobile-category-arrow">→</span>
+  </button>
+
+  <button type="button" class="ex-mobile-category-card"
+    onclick="exShowExpansionTab('prompts')">
+    <span class="ex-mobile-category-number">05</span>
+    <span class="ex-mobile-category-icon">✎</span>
+    <span class="ex-mobile-category-text">
+      <strong>PROMPT LIBRARY</strong>
+      <small>나만의 프롬프트 모음</small>
+    </span>
+    <span class="ex-mobile-category-arrow">→</span>
+  </button>
+
+</div>
+
+<!-- MOBILE CATEGORY BACK BUTTON -->
+<div id="exMobileCategoryBack" class="ex-mobile-category-back">
+  <button type="button" onclick="exShowExpansionMenu()">
+    ← 카테고리 목록으로 돌아가기
+  </button>
+</div>
+
 <!-- YOUTUBE -->
 <div class="ex-section ex-expansion-panel active"
      data-expansion-panel="youtube">
@@ -5576,7 +5914,11 @@ select:focus {
     <input type="file" id="exYoutubeFile" accept=".html,.htm,.json,application/json,text/html">
     <button class="ex-primary" onclick="exImportYoutube()">시청 기록 가져오기</button>
     <div id="exYoutubeImportStatus" class="ex-status"></div>
-    <p class="ex-help">기존 기록의 메모와 즐겨찾기는 가능한 한 유지하며, 같은 영상과 같은 날짜의 중복 기록은 추가하지 않아요.</p>
+    <p class="ex-help">
+  같은 영상과 같은 시청 시각의 기록은 자동으로 중복 제거해요.
+  다른 날짜나 시간에 다시 시청한 기록은 별도로 보존하며,
+  기존 메모와 카테고리, 즐겨찾기는 최대한 유지해요.
+</p>
   </div>
 
   <div class="ex-stats-grid">
@@ -5619,16 +5961,45 @@ select:focus {
       <input id="exYoutubeSearch" placeholder="제목, 채널, 메모 검색" oninput="exYoutubePage=0;exRenderYoutube()">
     </div>
 
-    <div class="ex-youtube-toolbar">
-      <label class="ex-youtube-check">
-        <input type="checkbox" id="exYoutubeSelectAll" onchange="exYoutubeToggleVisible(this.checked)">
-        현재 보이는 영상 전체 선택
-      </label>
-      <span id="exYoutubeSelectedCount">0개 선택</span>
-      <button onclick="exDeleteYoutubeSelected()">선택한 영상 삭제</button>
-      <button class="ex-youtube-danger" onclick="exDeleteYoutubeAll()">전체 기록 삭제</button>
-    </div>
+   
+<div class="ex-youtube-toolbar">
 
+  <label class="ex-youtube-check">
+    <input type="checkbox"
+      id="exYoutubeSelectAll"
+      onchange="exYoutubeToggleVisible(this.checked)">
+    현재 보이는 영상 전체 선택
+  </label>
+
+  <label class="ex-youtube-check">
+    <input type="checkbox"
+      id="exYoutubeNotesOnly"
+      onchange="exYoutubePage=0;exRenderYoutube()">
+    메모 있는 영상만 보기
+  </label>
+
+  <span id="exYoutubeSelectedCount">0개 선택</span>
+
+  <button onclick="exYoutubeExpandAll()">
+    전체 펼치기
+  </button>
+
+  <button onclick="exYoutubeCollapseAll()">
+    전체 접기
+  </button>
+
+  <button onclick="exDeleteYoutubeSelected()">
+    선택한 영상 삭제
+  </button>
+
+  <button class="ex-youtube-danger"
+    onclick="exDeleteYoutubeAll()">
+    전체 기록 삭제
+  </button>
+
+</div>
+
+   
     <div id="exYoutubeList"></div>
     <div class="ex-youtube-more-wrap">
       <button id="exYoutubeMore" onclick="exYoutubeShowMore()">더 많은 영상 보기</button>
@@ -5801,6 +6172,8 @@ select:focus {
       <h3>MY COMMITMENTS</h3>
       <div id="exGoalList"></div>
     </div>
+
+  </div>
 
 
 <!-- AI RESULT ARCHIVE -->
@@ -17050,11 +17423,16 @@ function exSafeUrl(value) {
    YOUTUBE ARCHIVE — COMPLETE UPGRADE
 ======================================== */
 
+
 let exYoutubeSelectedDate = today();
 let exYoutubePage = 0;
 let exYoutubePageSize = 50;
 let exYoutubeSelectedIds = new Set();
 let exYoutubeOpenEmbedId = "";
+
+/* 펼쳐진 영상 카드 ID 저장 */
+let exYoutubeExpandedIds = new Set();
+
 
 /* 날짜 형식 통일 */
 function exYoutubeParseKoreanDate(value) {
@@ -17307,103 +17685,284 @@ function exParseYoutubeHTML(source) {
 }
 
 /* 기존 기록에 새 날짜를 반영하면서 메모 유지 */
+
+/* ========================================
+   YOUTUBE DUPLICATE DETECTION
+======================================== */
+
+/* 영상 ID 추출 */
+function exYoutubeGetRecordVideoId(item) {
+  if (item.videoId) return String(item.videoId);
+
+  return exYoutubeVideoId(item.link || "");
+}
+
+/* 시청 기록의 고유 키 만들기 */
+function exYoutubeGetRecordKey(item) {
+  const videoId = exYoutubeGetRecordVideoId(item);
+
+  if (!videoId) {
+    return "";
+  }
+
+  let watchedTime = "";
+
+  if (item.watchedAt) {
+    const parsed = new Date(item.watchedAt);
+
+    if (!Number.isNaN(parsed.getTime())) {
+      watchedTime = String(parsed.getTime());
+    }
+  }
+
+  /*
+    시청 시각이 있으면 영상 ID + 정확한 시각
+    시청 시각이 없으면 영상 ID + 날짜
+  */
+  if (watchedTime) {
+    return videoId + "|time|" + watchedTime;
+  }
+
+  return videoId + "|date|" + String(item.date || "unknown");
+}
+
+/* 중복 기록을 합칠 때 기존 정보를 보존 */
+function exYoutubeMergeRecordInfo(target, source) {
+  if (!target.videoId && source.videoId) {
+    target.videoId = source.videoId;
+  }
+
+  if (!target.link && source.link) {
+    target.link = source.link;
+  }
+
+  if (
+    (!target.title ||
+      target.title === "제목을 확인할 수 없는 영상") &&
+    source.title
+  ) {
+    target.title = source.title;
+  }
+
+  if (!target.channel && source.channel) {
+    target.channel = source.channel;
+  }
+
+  if (!target.watchedAt && source.watchedAt) {
+    target.watchedAt = source.watchedAt;
+  }
+
+  if (
+    (!target.date || target.date === "날짜 미확인") &&
+    source.date
+  ) {
+    target.date = source.date;
+  }
+
+  if (source.dateFixed) {
+    target.dateFixed = true;
+  }
+
+  /* 기존 메모가 비어 있을 때만 다른 기록의 메모 사용 */
+  if (
+    (!target.note || !target.note.trim()) &&
+    source.note &&
+    source.note.trim()
+  ) {
+    target.note = source.note;
+  }
+
+  /* 기본 카테고리일 때만 다른 카테고리로 보완 */
+  if (
+    (!target.category || target.category === "미분류") &&
+    source.category &&
+    source.category !== "미분류"
+  ) {
+    target.category = source.category;
+  }
+
+  /* 즐겨찾기는 하나라도 켜져 있으면 유지 */
+  target.favorite = Boolean(
+    target.favorite || source.favorite
+  );
+
+  return target;
+}
+
+
+/* ========================================
+   YOUTUBE IMPORT MERGE
+   기존 기록 + 새 파일 중복 자동 정리
+======================================== */
+
 function exYoutubeMergeImport(imported) {
   const existing = data.expansion.youtube;
-  const existingKeys = new Set();
-
-  existing.forEach(item => {
-    if (!item.link || !item.date) return;
-
-    existingKeys.add(item.link + "|" + item.date);
-  });
 
   let added = 0;
   let updated = 0;
   let skipped = 0;
+  let cleaned = 0;
 
-  const importedKeys = new Set();
+  /*
+    1. 기존 아카이브 내부의 중복 기록 정리
+    메모, 카테고리, 즐겨찾기는 합쳐서 보존
+  */
+
+  const existingMap = new Map();
+  const cleanedRecords = [];
+
+  existing.forEach(item => {
+    const key = exYoutubeGetRecordKey(item);
+
+    if (!key) {
+      cleanedRecords.push(item);
+      return;
+    }
+
+    if (existingMap.has(key)) {
+      const original = existingMap.get(key);
+
+      exYoutubeMergeRecordInfo(original, item);
+      cleaned++;
+      return;
+    }
+
+    existingMap.set(key, item);
+    cleanedRecords.push(item);
+  });
+
+  existing.splice(
+    0,
+    existing.length,
+    ...cleanedRecords
+  );
+
+  /*
+    2. 새 Takeout 파일 내부 중복 제거
+  */
+
+  const importMap = new Map();
+  const uniqueImported = [];
 
   imported.forEach(incoming => {
-    const key = incoming.link + "|" + incoming.date;
+    const key = exYoutubeGetRecordKey(incoming);
 
-    if (importedKeys.has(key)) {
+    if (!key) {
+      uniqueImported.push(incoming);
+      return;
+    }
+
+    if (importMap.has(key)) {
+      const original = importMap.get(key);
+
+      exYoutubeMergeRecordInfo(original, incoming);
       skipped++;
       return;
     }
 
-    importedKeys.add(key);
+    importMap.set(key, incoming);
+    uniqueImported.push(incoming);
+  });
 
-    const exact = existing.find(item =>
-      item.link === incoming.link &&
-      item.date === incoming.date
-    );
+  /*
+    3. 기존 기록과 새 기록 비교
+  */
 
-    if (exact) {
-      if (!exact.videoId) exact.videoId = incoming.videoId;
+  uniqueImported.forEach(incoming => {
+    const key = exYoutubeGetRecordKey(incoming);
 
-      if (
-        (!exact.title ||
-          exact.title === "제목을 확인할 수 없는 영상") &&
-        incoming.title
-      ) {
-        exact.title = incoming.title;
-      }
+    if (!key) return;
 
-      if (!exact.channel && incoming.channel) {
-        exact.channel = incoming.channel;
-      }
+    /*
+      정확히 같은 영상 ID + 시청 시각이 이미 존재하면
+      기존 기록을 유지하고 정보만 보완
+    */
 
-      if (!exact.watchedAt && incoming.watchedAt) {
-        exact.watchedAt = incoming.watchedAt;
-      }
+    if (existingMap.has(key)) {
+      const original = existingMap.get(key);
 
-      exact.dateFixed = incoming.dateFixed;
+      exYoutubeMergeRecordInfo(original, incoming);
+
       skipped++;
       return;
     }
 
     /*
-      이전 버전에서 날짜를 오늘로 잘못 저장한 기록을
-      같은 링크끼리 찾아 실제 날짜로 복구해요.
-      메모, 카테고리, 즐겨찾기는 그대로 보존해요.
+      과거 날짜가 오늘 날짜로 잘못 저장된
+      구버전 기록 복구
     */
-    const legacy = existing.find(item =>
-      item.link === incoming.link &&
-      item.date === today() &&
-      !item.dateFixed &&
-      !existingKeys.has(item.link + "|" + incoming.date)
-    );
+
+    const incomingVideoId =
+      exYoutubeGetRecordVideoId(incoming);
+
+    const legacy = existing.find(item => {
+      const existingVideoId =
+        exYoutubeGetRecordVideoId(item);
+
+      return (
+        existingVideoId === incomingVideoId &&
+        item.date === today() &&
+        !item.dateFixed &&
+        !item.watchedAt &&
+        incoming.date &&
+        incoming.date !== "날짜 미확인"
+      );
+    });
 
     if (legacy) {
       legacy.date = incoming.date;
       legacy.watchedAt = incoming.watchedAt;
       legacy.dateFixed = incoming.dateFixed;
-      legacy.videoId = incoming.videoId;
 
-      if (incoming.title) legacy.title = incoming.title;
-      if (incoming.channel) legacy.channel = incoming.channel;
+      exYoutubeMergeRecordInfo(legacy, incoming);
 
-      existingKeys.add(incoming.link + "|" + incoming.date);
+      /*
+        날짜 복구 후 새로운 고유 키 등록
+      */
+      const repairedKey =
+        exYoutubeGetRecordKey(legacy);
+
+      if (repairedKey) {
+        existingMap.set(repairedKey, legacy);
+      }
+
       updated++;
       return;
     }
 
-    existing.push({
+    /*
+      기존에 없는 기록만 새로 추가
+    */
+
+    const newItem = {
       id: uid(),
       ...incoming
-    });
+    };
 
-    existingKeys.add(key);
+    existing.push(newItem);
+
+    existingMap.set(key, newItem);
+
     added++;
   });
+
+  /*
+    4. 최신 시청 기록부터 정렬
+  */
 
   existing.sort((a, b) => {
     return String(b.watchedAt || b.date)
       .localeCompare(String(a.watchedAt || a.date));
   });
 
-  return { added, updated, skipped };
+  return {
+    added,
+    updated,
+    skipped,
+    cleaned
+  };
 }
+
 
 /* 파일 가져오기 */
 async function exImportYoutube() {
@@ -17449,12 +18008,15 @@ async function exImportYoutube() {
       item => item.date === "날짜 미확인"
     ).length;
 
-    status.textContent =
-      "파일에서 " + imported.length + "개 확인 · " +
-      result.added + "개 신규 추가 · " +
-      result.updated + "개 날짜 복구 · " +
-      result.skipped + "개 중복 또는 기존 기록 유지" +
-      (unknown ? " · 날짜 확인 필요 " + unknown + "개" : "");
+    
+status.textContent =
+  "파일에서 " + imported.length + "개 확인 · " +
+  result.added + "개 신규 추가 · " +
+  result.updated + "개 날짜 복구 · " +
+  result.skipped + "개 중복 제외 · " +
+  result.cleaned + "개 기존 중복 정리" +
+  (unknown ? " · 날짜 확인 필요 " + unknown + "개" : "");
+
 
   } catch (error) {
     console.error(error);
@@ -17530,19 +18092,27 @@ function exRenderYoutubeCalendar(month, list) {
 }
 
 /* 영상 한 개의 카드 만들기 */
+
+/* 영상 한 개의 접힌 카드 만들기 */
 function exYoutubeRenderItem(item) {
   const videoId =
     item.videoId || exYoutubeVideoId(item.link || "");
 
   const thumbnail = videoId
-    ? "https://i.ytimg.com/vi/" + encodeURIComponent(videoId) + "/hqdefault.jpg"
+    ? "https://i.ytimg.com/vi/" +
+      encodeURIComponent(videoId) +
+      "/hqdefault.jpg"
     : "";
 
   const isOpen = exYoutubeOpenEmbedId === item.id;
+  const isExpanded = exYoutubeExpandedIds.has(item.id);
+  const hasNote = Boolean(item.note && item.note.trim());
 
   return `
     <article class="ex-video-item">
+
       <div class="ex-video-top">
+
         <label>
           <input
             type="checkbox"
@@ -17554,133 +18124,161 @@ function exYoutubeRenderItem(item) {
         <span class="ex-meta">
           ${item.favorite ? "★ 즐겨찾기" : ""}
         </span>
+
       </div>
 
-      ${thumbnail && !isOpen ? `
-        <img
-          class="ex-video-thumb"
-          src="${esc(thumbnail)}"
-          alt="유튜브 영상 썸네일"
-          loading="lazy"
-          onerror="this.style.display='none'">
-      ` : ""}
+      <!-- 접힌 상태에서도 보이는 영상 요약 -->
+      <button
+        type="button"
+        class="ex-video-summary"
+        onclick="exYoutubeToggleExpanded('${item.id}')"
+        aria-expanded="${isExpanded}">
 
-      <h4>${esc(item.title || "제목 없음")}</h4>
+        <span class="ex-video-summary-thumb">
+          ${thumbnail ? `
+            <img
+              src="${esc(thumbnail)}"
+              alt=""
+              loading="lazy"
+              onerror="this.style.display='none'">
+          ` : "▶"}
+        </span>
 
-      <div class="ex-meta">
-        ${esc(item.date || "날짜 미확인")}
-        · ${esc(item.watchedAt || "")}
-        · ${esc(item.channel || "채널 정보 없음")}
-      </div>
+        <span class="ex-video-summary-text">
 
-      ${isOpen && videoId ? `
-        <iframe
-          class="ex-video-player"
-          src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}"
-          title="${esc(item.title || "YouTube video")}"
-          loading="lazy"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen>
-        </iframe>
-      ` : ""}
+          <strong>
+            ${esc(item.title || "제목 없음")}
+          </strong>
 
-      <div class="ex-video-actions">
-        ${videoId ? `
-          <button onclick="exYoutubeToggleEmbed('${item.id}')">
-            ${isOpen ? "영상 닫기" : "▶ 영상 재생"}
-          </button>
+          <small>
+            ${esc(item.date || "날짜 미확인")}
+            ·
+            ${esc(item.channel || "채널 정보 없음")}
+          </small>
+
+          <span class="ex-video-summary-tags">
+            ${hasNote ? "✎ 메모 있음" : "메모 없음"}
+            ${item.favorite ? " · ★ 즐겨찾기" : ""}
+          </span>
+
+        </span>
+
+        <span class="ex-video-summary-toggle">
+          ${isExpanded ? "접기 ▲" : "펼치기 ▼"}
+        </span>
+
+      </button>
+
+      <!-- 펼쳤을 때만 보이는 상세 내용 -->
+      <div class="ex-video-detail ${isExpanded ? "is-expanded" : ""}">
+
+        ${thumbnail && !isOpen ? `
+          <img
+            class="ex-video-thumb"
+            src="${esc(thumbnail)}"
+            alt="유튜브 영상 썸네일"
+            loading="lazy"
+            onerror="this.style.display='none'">
         ` : ""}
 
-        <a
-          href="${esc(item.link || "#")}"
-          target="_blank"
-          rel="noopener noreferrer">
-          유튜브에서 열기 ↗
-        </a>
+        <div class="ex-meta">
+          시청 날짜: ${esc(item.date || "날짜 미확인")}
+          <br>
+          시청 시간: ${esc(item.watchedAt || "시간 미확인")}
+          <br>
+          채널: ${esc(item.channel || "채널 정보 없음")}
+        </div>
 
-        <button onclick="exToggleYoutubeFavorite('${item.id}')">
-          ${item.favorite ? "★ 즐겨찾기 해제" : "☆ 즐겨찾기"}
+        ${isOpen && videoId ? `
+          <iframe
+            class="ex-video-player"
+            src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}"
+            title="${esc(item.title || "YouTube video")}"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        ` : ""}
+
+        <div class="ex-video-actions">
+
+          ${videoId ? `
+            <button onclick="exYoutubeToggleEmbed('${item.id}')">
+              ${isOpen ? "영상 닫기" : "▶ 영상 재생"}
+            </button>
+          ` : ""}
+
+          <a
+            href="${esc(item.link || "#")}"
+            target="_blank"
+            rel="noopener noreferrer">
+            유튜브에서 열기 ↗
+          </a>
+
+          <button onclick="exToggleYoutubeFavorite('${item.id}')">
+            ${item.favorite ? "★ 즐겨찾기 해제" : "☆ 즐겨찾기"}
+          </button>
+
+          <button onclick="exDeleteYoutube('${item.id}')">
+            기록 삭제
+          </button>
+
+        </div>
+
+        <label>
+          나의 카테고리
+          <select id="exYtCategory_${item.id}">
+            ${[
+              "미분류",
+              "공부",
+              "자기계발",
+              "음악",
+              "브이로그",
+              "취미",
+              "엔터테인먼트",
+              "기타"
+            ].map(category => `
+              <option value="${esc(category)}"
+                ${item.category === category ? "selected" : ""}>
+                ${category}
+              </option>
+            `).join("")}
+          </select>
+        </label>
+
+        <label>
+          나의 메모
+          <textarea
+            class="ex-video-note"
+            id="exYtNote_${item.id}"
+            placeholder="이 영상에서 기억하고 싶은 내용, 감상, 배운 점...">${esc(item.note || "")}</textarea>
+        </label>
+
+        <button onclick="exSaveYoutubeNote('${item.id}')">
+          메모 저장
         </button>
 
-        <button onclick="exDeleteYoutube('${item.id}')">
-          기록 삭제
-        </button>
       </div>
-
-      <label>
-        나의 카테고리
-        <select id="exYtCategory_${item.id}">
-          ${[
-            "미분류",
-            "공부",
-            "자기계발",
-            "음악",
-            "브이로그",
-            "취미",
-            "엔터테인먼트",
-            "기타"
-          ].map(category => `
-            <option value="${esc(category)}"
-              ${item.category === category ? "selected" : ""}>
-              ${category}
-            </option>
-          `).join("")}
-        </select>
-      </label>
-
-      <label>
-        나의 메모
-        <textarea
-          class="ex-video-note"
-          id="exYtNote_${item.id}"
-          placeholder="이 영상에서 기억하고 싶은 내용, 감상, 배운 점...">${esc(item.note || "")}</textarea>
-      </label>
-
-      <button onclick="exSaveYoutubeNote('${item.id}')">
-        메모 저장
-      </button>
     </article>
   `;
 }
 
+
 /* 전체 유튜브 화면 렌더링 */
-function exRenderYoutube() {
-  if (!data.expansion || !Array.isArray(data.expansion.youtube)) {
-    return;
-  }
 
-  const list = data.expansion.youtube;
-  const picker = document.getElementById("exYoutubeMonthPicker");
+/* 현재 검색 및 메모 필터에 해당하는 영상 가져오기 */
+function exYoutubeGetFilteredItems() {
   const search = document.getElementById("exYoutubeSearch");
+  const notesOnly = document.getElementById("exYoutubeNotesOnly");
 
-  if (!picker) return;
-
-  if (!picker.value) {
-    picker.value = today().slice(0, 7);
-  }
-
-  const month = picker.value;
   const keyword = search
     ? search.value.trim().toLowerCase()
     : "";
 
-  const monthItems = list.filter(item =>
-    String(item.date || "").startsWith(month)
-  );
+  const onlyNotes = notesOnly ? notesOnly.checked : false;
 
-  document.getElementById("exYoutubeTotal").textContent =
-    list.length.toLocaleString();
-
-  document.getElementById("exYoutubeMonth").textContent =
-    monthItems.length.toLocaleString();
-
-  document.getElementById("exYoutubeNotes").textContent =
-    list.filter(item => item.note && item.note.trim()).length.toLocaleString();
-
-  exRenderYoutubeCalendar(month, list);
-
-  const filtered = list.filter(item => {
+  return data.expansion.youtube.filter(item => {
     const text = [
       item.title,
       item.channel,
@@ -17690,10 +18288,97 @@ function exRenderYoutube() {
       item.link
     ].join(" ").toLowerCase();
 
-    return !keyword || text.includes(keyword);
+    const matchesKeyword =
+      !keyword || text.includes(keyword);
+
+    const hasNote =
+      Boolean(item.note && item.note.trim());
+
+    return matchesKeyword && (!onlyNotes || hasNote);
+  });
+}
+
+/* 현재 필터 결과 전체 펼치기 */
+function exYoutubeExpandAll() {
+  const filtered = exYoutubeGetFilteredItems();
+
+  filtered.forEach(item => {
+    exYoutubeExpandedIds.add(item.id);
   });
 
+  exRenderYoutube();
+}
+
+/* 현재 필터 결과 전체 접기 */
+function exYoutubeCollapseAll() {
+  const filtered = exYoutubeGetFilteredItems();
+
+  filtered.forEach(item => {
+    exYoutubeExpandedIds.delete(item.id);
+  });
+
+  exRenderYoutube();
+}
+
+/* 영상 카드 하나만 열고 닫기 */
+function exYoutubeToggleExpanded(id) {
+  if (exYoutubeExpandedIds.has(id)) {
+    exYoutubeExpandedIds.delete(id);
+  } else {
+    exYoutubeExpandedIds.add(id);
+  }
+
+  exRenderYoutube();
+}
+
+
+/* 전체 유튜브 화면 렌더링 */
+function exRenderYoutube() {
+  if (!data.expansion || !Array.isArray(data.expansion.youtube)) {
+    return;
+  }
+
+  const list = data.expansion.youtube;
+  const picker = document.getElementById("exYoutubeMonthPicker");
+
+  if (!picker) return;
+
+  if (!picker.value) {
+    picker.value = today().slice(0, 7);
+  }
+
+  const month = picker.value;
+
+  const monthItems = list.filter(item =>
+    String(item.date || "").startsWith(month)
+  );
+
+  const total = document.getElementById("exYoutubeTotal");
+  const monthCount = document.getElementById("exYoutubeMonth");
+  const noteCount = document.getElementById("exYoutubeNotes");
+
+  if (total) {
+    total.textContent = list.length.toLocaleString();
+  }
+
+  if (monthCount) {
+    monthCount.textContent = monthItems.length.toLocaleString();
+  }
+
+  if (noteCount) {
+    noteCount.textContent = list.filter(
+      item => item.note && item.note.trim()
+    ).length.toLocaleString();
+  }
+
+  exRenderYoutubeCalendar(month, list);
+
+  /* 검색 및 메모 필터 적용 */
+  const filtered = exYoutubeGetFilteredItems();
+
   const container = document.getElementById("exYoutubeList");
+
+  if (!container) return;
 
   const totalPages = Math.max(
     1,
@@ -17708,8 +18393,12 @@ function exRenderYoutube() {
   );
 
   if (!visible.length) {
-    container.innerHTML =
-      `<div class="ex-empty">아직 영상이 없거나 검색 결과가 없어요.</div>`;
+    const notesOnly =
+      document.getElementById("exYoutubeNotesOnly");
+
+    container.innerHTML = notesOnly && notesOnly.checked
+      ? `<div class="ex-empty">메모가 작성된 영상이 아직 없어요.</div>`
+      : `<div class="ex-empty">아직 영상이 없거나 검색 결과가 없어요.</div>`;
   } else {
     container.innerHTML = visible
       .map(item => exYoutubeRenderItem(item))
@@ -17747,6 +18436,7 @@ function exRenderYoutube() {
   }
 }
 
+
 /* 더 보기 */
 function exYoutubeShowMore() {
   exYoutubePage++;
@@ -17781,24 +18471,9 @@ function exYoutubeToggleOne(id, checked) {
   }
 }
 
+
 function exYoutubeToggleVisible(checked) {
-  const search = document.getElementById("exYoutubeSearch");
-  const keyword = search
-    ? search.value.trim().toLowerCase()
-    : "";
-
-  const filtered = data.expansion.youtube.filter(item => {
-    const text = [
-      item.title,
-      item.channel,
-      item.note,
-      item.category,
-      item.date,
-      item.link
-    ].join(" ").toLowerCase();
-
-    return !keyword || text.includes(keyword);
-  });
+  const filtered = exYoutubeGetFilteredItems();
 
   const visible = filtered.slice(
     0,
@@ -17816,21 +18491,6 @@ function exYoutubeToggleVisible(checked) {
   exRenderYoutube();
 }
 
-/* 영상 메모 저장 */
-function exSaveYoutubeNote(id) {
-  const item = data.expansion.youtube.find(x => x.id === id);
-  if (!item) return;
-
-  const note = document.getElementById("exYtNote_" + id);
-  const category = document.getElementById("exYtCategory_" + id);
-
-  item.note = note ? note.value : "";
-  item.category = category ? category.value : "미분류";
-
-  exSave();
-  exRenderYoutube();
-  alert("영상 메모를 저장했어요.");
-}
 
 /* 즐겨찾기 */
 function exToggleYoutubeFavorite(id) {
@@ -17844,12 +18504,18 @@ function exToggleYoutubeFavorite(id) {
 }
 
 /* 임베드 재생 */
+
 function exYoutubeToggleEmbed(id) {
-  exYoutubeOpenEmbedId =
-    exYoutubeOpenEmbedId === id ? "" : id;
+  if (exYoutubeOpenEmbedId === id) {
+    exYoutubeOpenEmbedId = "";
+  } else {
+    exYoutubeOpenEmbedId = id;
+    exYoutubeExpandedIds.add(id);
+  }
 
   exRenderYoutube();
 }
+
 
 /* 개별 삭제 */
 function exDeleteYoutube(id) {
@@ -18707,6 +19373,11 @@ function exRenderAIResults() {
    LIFE EXPANSION INTERNAL TAB SYSTEM
 ======================================== */
 
+/* ========================================
+   LIFE EXPANSION NAVIGATION SYSTEM
+======================================== */
+
+/* 카테고리 선택 시 해당 화면 열기 */
 function exShowExpansionTab(name) {
   const panels = document.querySelectorAll(
     "#page-expansion [data-expansion-panel]"
@@ -18716,11 +19387,28 @@ function exShowExpansionTab(name) {
     "#page-expansion [data-expansion-tab]"
   );
 
+  const mobileScreen =
+    document.getElementById("exMobileCategoryScreen");
+
+  const mobileBack =
+    document.getElementById("exMobileCategoryBack");
+
+  const isMobile =
+    window.matchMedia("(max-width: 600px)").matches;
+
+  if (mobileScreen) {
+    mobileScreen.classList.add("is-hidden");
+  }
+
+  if (mobileBack) {
+    mobileBack.classList.toggle("is-visible", isMobile);
+  }
+
   panels.forEach(panel => {
-    panel.classList.toggle(
-      "active",
-      panel.dataset.expansionPanel === name
-    );
+    const active = panel.dataset.expansionPanel === name;
+
+    panel.classList.toggle("active", active);
+    panel.classList.toggle("mobile-active", active && isMobile);
   });
 
   buttons.forEach(button => {
@@ -18731,9 +19419,53 @@ function exShowExpansionTab(name) {
   });
 }
 
+/* 모바일 카테고리 목록으로 돌아가기 */
+function exShowExpansionMenu() {
+  const mobileScreen =
+    document.getElementById("exMobileCategoryScreen");
+
+  const mobileBack =
+    document.getElementById("exMobileCategoryBack");
+
+  const panels = document.querySelectorAll(
+    "#page-expansion [data-expansion-panel]"
+  );
+
+  if (mobileScreen) {
+    mobileScreen.classList.remove("is-hidden");
+  }
+
+  if (mobileBack) {
+    mobileBack.classList.remove("is-visible");
+  }
+
+  panels.forEach(panel => {
+    panel.classList.remove("mobile-active");
+  });
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+/* 화면 크기에 따라 처음 표시할 메뉴 결정 */
+function exResetExpansionNavigation() {
+  const isMobile =
+    window.matchMedia("(max-width: 600px)").matches;
+
+  if (isMobile) {
+    exShowExpansionMenu();
+  } else {
+    exShowExpansionTab("youtube");
+  }
+}
+
+
 /* ========================================
    MAIN RENDER
 ======================================== */
+
 
 function renderExpansion() {
   exInitData();
@@ -18747,10 +19479,11 @@ function renderExpansion() {
   exRenderPrompts();
   exRenderAIResults();
 
-    exSetRivalType(exRivalDraftType);
+  exSetRivalType(exRivalDraftType);
 
-  exShowExpansionTab("youtube");
+  exResetExpansionNavigation();
 }
+
 
 /* 새 페이지 데이터 초기화 */
 exInitData();
