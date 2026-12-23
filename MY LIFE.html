@@ -2610,6 +2610,316 @@ select:focus {
   }
 }
 
+/* ========================================
+   BEYOND GROWTH
+======================================== */
+
+.bg-intro {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  padding:30px;
+  background:var(--soft);
+  border:1px solid var(--line);
+  margin-bottom:18px;
+}
+
+.bg-eyebrow {
+  font-size:10px;
+  letter-spacing:2px;
+  color:var(--muted);
+}
+
+.bg-intro h2 {
+  font-family:var(--serif);
+  font-size:25px;
+  margin:12px 0 8px;
+}
+
+.bg-intro p {
+  color:var(--muted);
+  line-height:1.7;
+  margin:0;
+}
+
+.bg-intro-symbol {
+  font-family:var(--serif);
+  font-size:65px;
+  color:var(--accent);
+  padding:0 15px;
+}
+
+.bg-overview {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin-bottom:22px;
+}
+
+.bg-stat {
+  background:var(--paper);
+  border:1px solid var(--line);
+  padding:17px;
+}
+
+.bg-stat strong {
+  display:block;
+  font-size:25px;
+  font-family:var(--serif);
+  margin-top:7px;
+}
+
+.bg-stat span {
+  font-size:11px;
+  color:var(--muted);
+}
+
+.bg-tabs {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  border-bottom:1px solid var(--line);
+  padding-bottom:13px;
+  margin-bottom:18px;
+}
+
+.bg-tab {
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink);
+  padding:10px 13px;
+  border-radius:3px;
+  font-size:12px;
+}
+
+.bg-tab.active {
+  background:var(--accent);
+  color:white;
+  border-color:var(--accent);
+}
+
+.bg-panel {
+  background:var(--paper);
+  border:1px solid var(--line);
+  padding:22px;
+  margin-bottom:16px;
+}
+
+.bg-panel h2,
+.bg-panel h3 {
+  font-family:var(--serif);
+}
+
+.bg-panel h2 {
+  font-size:22px;
+  margin:0 0 8px;
+}
+
+.bg-panel h3 {
+  font-size:17px;
+  margin:0 0 13px;
+}
+
+.bg-description {
+  color:var(--muted);
+  line-height:1.7;
+  font-size:12px;
+  margin-bottom:18px;
+}
+
+.bg-form-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.bg-field {
+  min-width:0;
+}
+
+.bg-field.full {
+  grid-column:1/-1;
+}
+
+.bg-field label {
+  display:block;
+  font-size:12px;
+  margin-bottom:7px;
+  color:var(--muted);
+}
+
+.bg-field input,
+.bg-field textarea,
+.bg-field select {
+  width:100%;
+  border:1px solid var(--line);
+  background:#fffefa;
+  color:var(--ink);
+  padding:11px;
+  border-radius:3px;
+}
+
+.bg-field textarea {
+  min-height:95px;
+  resize:vertical;
+  line-height:1.6;
+}
+
+.bg-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:15px;
+}
+
+.bg-actions button {
+  border:1px solid var(--line);
+  background:var(--paper);
+  padding:10px 14px;
+  border-radius:3px;
+}
+
+.bg-actions .bg-primary {
+  background:var(--accent);
+  color:white;
+  border-color:var(--accent);
+}
+
+.bg-list {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.bg-item {
+  border:1px solid var(--line);
+  background:var(--paper);
+  padding:17px;
+  min-width:0;
+}
+
+.bg-item h3 {
+  font-family:var(--serif);
+  font-size:17px;
+  margin:0 0 8px;
+  overflow-wrap:anywhere;
+}
+
+.bg-item p {
+  font-size:12px;
+  line-height:1.7;
+  color:var(--muted);
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.bg-meta {
+  color:var(--muted);
+  font-size:10px;
+  margin:8px 0;
+}
+
+.bg-item-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:12px;
+}
+
+.bg-item-actions button {
+  border:1px solid var(--line);
+  background:transparent;
+  padding:7px 10px;
+  font-size:11px;
+}
+
+.bg-progress {
+  height:6px;
+  background:var(--soft);
+  margin:12px 0;
+  overflow:hidden;
+}
+
+.bg-progress div {
+  height:100%;
+  background:var(--accent);
+}
+
+.bg-empty {
+  padding:25px;
+  border:1px dashed var(--line);
+  color:var(--muted);
+  text-align:center;
+  font-size:12px;
+  line-height:1.8;
+  grid-column:1/-1;
+}
+
+.bg-prompt {
+  background:#f5f3ed;
+  border:1px solid var(--line);
+  padding:15px;
+  margin-top:15px;
+}
+
+.bg-prompt textarea {
+  width:100%;
+  min-height:145px;
+  padding:12px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  line-height:1.7;
+  font-size:12px;
+}
+
+.bg-tag {
+  display:inline-block;
+  font-size:10px;
+  color:var(--accent);
+  border:1px solid var(--line);
+  padding:4px 8px;
+  margin-bottom:8px;
+}
+
+.bg-note {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
+  margin-top:12px;
+}
+
+@media(max-width:700px) {
+  .bg-overview {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .bg-list,
+  .bg-form-grid {
+    grid-template-columns:1fr;
+  }
+
+  .bg-field.full {
+    grid-column:auto;
+  }
+
+  .bg-intro {
+    padding:20px;
+  }
+
+  .bg-intro-symbol {
+    font-size:40px;
+  }
+
+  .bg-tab {
+    flex:1 1 auto;
+  }
+
+  .bg-panel {
+    padding:15px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -2639,6 +2949,7 @@ select:focus {
   <div class="nav-label">MY GROWTH</div>
 <div class="nav-wrap">
   <button class="nav-btn" data-page="growth">✦　GROWTH ARCHIVE</button>
+  <button class="nav-btn" data-page="beyondgrowth">✧　BEYOND GROWTH</button>
 </div>
 <div class="nav-label">MY LIFE ARCHIVE</div>
 <div class="nav-wrap">
@@ -3311,6 +3622,38 @@ select:focus {
  <div class="card" style="margin-top:16px"><h3>저장된 프롬프트</h3><div id="savedPrompts" class="list"></div></div>
 </section>
 
+<section id="page-beyondgrowth" class="page hidden">
+  <div class="page-head">
+    <div>
+      <h1>Beyond Growth</h1>
+      <p>Explore your curiosity, develop your abilities and discover yourself.</p>
+    </div>
+    <span class="muted small">YOUR PERSONAL GROWTH UNIVERSE</span>
+  </div>
+
+  <div class="bg-intro">
+    <div>
+      <span class="bg-eyebrow">A NEW CHAPTER OF MY LIFE</span>
+      <h2>나의 가능성을 탐험하는 공간</h2>
+      <p>궁금한 것을 탐구하고, 새로운 능력을 발견하고, 경험을 통해 나를 발전시켜 보세요.</p>
+    </div>
+    <div class="bg-intro-symbol">✧</div>
+  </div>
+
+  <div class="bg-overview" id="bgOverview"></div>
+
+  <div class="bg-tabs">
+    <button class="bg-tab active" onclick="bgSetTab('curiosity')">✦ 호기심 지도</button>
+    <button class="bg-tab" onclick="bgSetTab('skills')">♧ 능력 성장 트리</button>
+    <button class="bg-tab" onclick="bgSetTab('comfort')">✧ 새로운 경험</button>
+    <button class="bg-tab" onclick="bgSetTab('manual')">♡ 나 사용 설명서</button>
+    <button class="bg-tab" onclick="bgSetTab('random')">☄ 랜덤 경험</button>
+    <button class="bg-tab" onclick="bgSetTab('simulator')">◇ 선택 시뮬레이터</button>
+  </div>
+
+  <div id="bgWorkspace"></div>
+</section>
+
 <section id="page-settings" class="page hidden">
  <div class="page-head"><div><h1>Settings & Backup</h1><p>나만의 MY LIFE를 설정하고 데이터를 백업해요.</p></div></div>
  <div class="grid">
@@ -3396,6 +3739,40 @@ function initializeInnerWorldData() {
 
 initializeInnerWorldData();
 
+/* ========================================
+   BEYOND GROWTH DATA
+======================================== */
+
+function initializeBeyondGrowthData() {
+  const defaults = {
+    curiosity: [],
+    skills: [],
+    comfort: [],
+    manual: [],
+    random: [],
+    simulator: []
+  };
+
+  if (!data.beyondGrowth || typeof data.beyondGrowth !== "object") {
+    data.beyondGrowth = structuredClone(defaults);
+  } else {
+    data.beyondGrowth = {
+      ...defaults,
+      ...data.beyondGrowth
+    };
+  }
+
+  Object.keys(defaults).forEach(key => {
+    if (!Array.isArray(data.beyondGrowth[key])) {
+      data.beyondGrowth[key] = [];
+    }
+  });
+
+  saveData();
+}
+
+initializeBeyondGrowthData();
+
 function loadData(){
  try{return {...structuredClone(defaultData),...JSON.parse(localStorage.getItem(KEY)||"{}")}}
  catch(e){return structuredClone(defaultData)}
@@ -3430,6 +3807,7 @@ function showPage(name){
  if(name==="writerstudio")renderWriterStudio();
  if(name==="ailab")renderAILab();
  if(name==="innerworld")renderInnerWorld();
+ if(name==="beyondgrowth")renderBeyondGrowth();
 }
 document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 function addRecord(category,title,content,extra={}){
@@ -11133,6 +11511,574 @@ function innerWorldMoodDelete(date) {
 
   saveData();
   renderInnerWorld();
+}
+
+/* ========================================
+   BEYOND GROWTH ENGINE
+======================================== */
+
+let bgCurrentTab = "curiosity";
+let bgEditingId = null;
+
+const bgModules = {
+  curiosity: {
+    title:"CURIOSITY MAP",
+    subtitle:"궁금한 질문을 발견하고 나만의 탐구로 발전시켜 보세요.",
+    fields:[
+      ["title","탐구 질문","예: 사람마다 기억하는 방식은 왜 다를까?"],
+      ["context","궁금해진 계기","어떤 상황에서 이 질문이 떠올랐나요?"],
+      ["details","현재 알고 있는 내용","지금까지 알고 있는 내용을 적어 보세요."],
+      ["outcome","탐구 결과 및 새로운 발견","탐구한 내용과 새롭게 알게 된 점"],
+      ["related","관련 질문 및 참고 자료","연결할 질문이나 참고 링크"]
+    ]
+  },
+  skills: {
+    title:"SKILL TREE",
+    subtitle:"발전시키고 싶은 능력을 등록하고 연습 과정을 쌓아 보세요.",
+    fields:[
+      ["title","능력 이름","예: 비판적 사고"],
+      ["context","능력을 발전시키고 싶은 이유","왜 이 능력을 키우고 싶나요?"],
+      ["details","연습 방법과 세부 능력","어떤 방식으로 연습할까요?"],
+      ["outcome","연습 결과 및 성장 기록","실제로 연습한 내용과 결과"],
+      ["related","다음 단계","다음에 도전할 과제"]
+    ]
+  },
+  comfort: {
+    title:"COMFORT ZONE EXPANDER",
+    subtitle:"익숙하지 않은 분야에 도전하고 새로운 경험을 발견하세요.",
+    fields:[
+      ["title","도전 이름","예: 새로운 예술 분야 탐색하기"],
+      ["context","도전 내용","구체적으로 무엇을 해볼까요?"],
+      ["details","도전 전 기대","무엇을 기대하고 있나요?"],
+      ["outcome","도전 후 후기","실제로 해본 경험과 느낀 점"],
+      ["related","새롭게 발견한 점","다시 해보고 싶은 점이나 추가 경험"]
+    ]
+  },
+  manual: {
+    title:"PERSONAL MANUAL",
+    subtitle:"나에게 잘 맞는 생활 방식과 성장 방법을 발견하세요.",
+    fields:[
+      ["title","발견한 나의 특성","예: 나는 시각 자료를 활용할 때 이해가 잘된다."],
+      ["context","발견한 상황","어떤 경험을 통해 알게 되었나요?"],
+      ["details","구체적인 설명","이 특성이 나타나는 상황과 조건"],
+      ["outcome","앞으로 활용할 방법","생활이나 학습에 어떻게 활용할까요?"],
+      ["related","추가로 확인할 점","더 알아보고 싶은 나의 특성"]
+    ]
+  },
+  random: {
+    title:"RANDOM LIFE EXPERIENCE",
+    subtitle:"작은 미션으로 평소와 다른 경험을 만들어 보세요.",
+    fields:[
+      ["title","오늘의 미션","미션 이름"],
+      ["context","실행 방법","어떻게 해볼까요?"],
+      ["details","실행 전 생각","기대하는 점"],
+      ["outcome","완료 후 경험","무엇을 해봤고 무엇을 발견했나요?"],
+      ["related","추가 기록","다시 해보고 싶은 점"]
+    ]
+  },
+  simulator: {
+    title:"LIFE SIMULATOR",
+    subtitle:"선택지를 비교하고 나에게 중요한 판단 기준을 발견하세요.",
+    fields:[
+      ["title","고민 제목","예: 새로운 공부를 시작할까?"],
+      ["context","현재 상황","지금 어떤 상황인가요?"],
+      ["details","선택지 A / B / C","각 선택지와 장단점을 적어 보세요."],
+      ["outcome","나의 판단과 최종 선택","어떤 선택을 했고 이유는 무엇인가요?"],
+      ["related","선택 후 회고","실제 결과와 새롭게 알게 된 점"]
+    ]
+  }
+};
+
+function bgEscape(value) {
+  return esc(value || "");
+}
+
+function bgGetList() {
+  return data.beyondGrowth[bgCurrentTab];
+}
+
+function bgSetTab(tab) {
+  if (!bgModules[tab]) return;
+
+  bgCurrentTab = tab;
+  bgEditingId = null;
+  renderBeyondGrowth();
+}
+
+function bgOverviewRender() {
+  const total = Object.values(data.beyondGrowth)
+    .reduce((sum, list) => sum + list.length, 0);
+
+  const curiosity = data.beyondGrowth.curiosity.length;
+  const skills = data.beyondGrowth.skills.length;
+  const experiences =
+    data.beyondGrowth.comfort.length +
+    data.beyondGrowth.random.length;
+
+  document.getElementById("bgOverview").innerHTML = `
+    <div class="bg-stat">
+      <span>ALL DISCOVERIES</span>
+      <strong>${total}</strong>
+      <span>전체 성장 기록</span>
+    </div>
+    <div class="bg-stat">
+      <span>CURIOSITY</span>
+      <strong>${curiosity}</strong>
+      <span>탐구한 질문</span>
+    </div>
+    <div class="bg-stat">
+      <span>SKILLS</span>
+      <strong>${skills}</strong>
+      <span>등록한 능력</span>
+    </div>
+    <div class="bg-stat">
+      <span>EXPERIENCES</span>
+      <strong>${experiences}</strong>
+      <span>새로운 경험</span>
+    </div>
+    <div class="bg-stat">
+      <span>PERSONAL NOTES</span>
+      <strong>${data.beyondGrowth.manual.length}</strong>
+      <span>나에 대한 발견</span>
+    </div>
+    <div class="bg-stat">
+      <span>DECISIONS</span>
+      <strong>${data.beyondGrowth.simulator.length}</strong>
+      <span>선택 분석</span>
+    </div>
+  `;
+}
+
+function bgFormRender() {
+  const config = bgModules[bgCurrentTab];
+  const existing = bgEditingId
+    ? bgGetList().find(item => item.id === bgEditingId)
+    : null;
+
+  const fields = config.fields.map(([key,label,placeholder]) => `
+    <div class="bg-field ${key === "title" ? "" : "full"}">
+      <label for="bg_${key}">${label}</label>
+      <textarea
+        id="bg_${key}"
+        placeholder="${bgEscape(placeholder)}"
+        ${key === "title" ? 'rows="2"' : ""}
+      >${existing ? bgEscape(existing[key]) : ""}</textarea>
+    </div>
+  `).join("");
+
+  const skillExtra = bgCurrentTab === "skills" ? `
+    <div class="bg-field">
+      <label for="bg_level">현재 성장 단계 (1~10)</label>
+      <input
+        id="bg_level"
+        type="number"
+        min="1"
+        max="10"
+        value="${existing ? Number(existing.level || 1) : 1}"
+      >
+    </div>
+  ` : "";
+
+  return `
+    <div class="bg-panel">
+      <h2>${existing ? "기록 수정하기" : "새로운 기록 만들기"}</h2>
+      <p class="bg-description">
+        ${existing ? "기존 내용을 수정하고 저장하세요." : config.subtitle}
+      </p>
+
+      <div class="bg-form-grid">
+        ${fields}
+        ${skillExtra}
+      </div>
+
+      <div class="bg-actions">
+        <button class="bg-primary" onclick="bgSaveItem()">
+          ${existing ? "수정 내용 저장" : "기록 저장"}
+        </button>
+        ${existing ? `
+          <button onclick="bgCancelEdit()">수정 취소</button>
+        ` : ""}
+        <button onclick="bgPromptCreate()">AI 프롬프트 만들기</button>
+      </div>
+
+      <div id="bgPromptArea"></div>
+    </div>
+  `;
+}
+
+function bgSaveItem() {
+  const config = bgModules[bgCurrentTab];
+  const item = {};
+
+  config.fields.forEach(([key]) => {
+    const field = document.getElementById("bg_" + key);
+    item[key] = field ? field.value.trim() : "";
+  });
+
+  if (!item.title) {
+    alert("제목을 입력해 주세요.");
+    return;
+  }
+
+  if (bgCurrentTab === "skills") {
+    const level = Number(document.getElementById("bg_level").value);
+    item.level = Math.min(10,Math.max(1,level || 1));
+  }
+
+  const list = bgGetList();
+  const existing = bgEditingId
+    ? list.find(record => record.id === bgEditingId)
+    : null;
+
+  if (existing) {
+    Object.assign(existing,item);
+    existing.updatedAt = today();
+  } else {
+    list.unshift({
+      id:uid(),
+      ...item,
+      createdAt:today(),
+      updatedAt:today()
+    });
+  }
+
+  bgEditingId = null;
+  saveData();
+  renderBeyondGrowth();
+  alert("성장 기록을 저장했어요.");
+}
+
+function bgEditItem(id) {
+  bgEditingId = id;
+  renderBeyondGrowth();
+  document.getElementById("bgWorkspace")
+    .scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function bgCancelEdit() {
+  bgEditingId = null;
+  renderBeyondGrowth();
+}
+
+function bgDeleteItem(id) {
+  if (!confirm("이 기록을 삭제할까요?")) return;
+
+  data.beyondGrowth[bgCurrentTab] =
+    bgGetList().filter(item => item.id !== id);
+
+  if (bgEditingId === id) bgEditingId = null;
+
+  saveData();
+  renderBeyondGrowth();
+}
+
+function bgCardRender(item) {
+  const config = bgModules[bgCurrentTab];
+
+  const level = Number(item.level || 1);
+  const progress = bgCurrentTab === "skills"
+    ? level * 10
+    : 0;
+
+  return `
+    <article class="bg-item">
+      <span class="bg-tag">${config.title}</span>
+      <h3>${bgEscape(item.title)}</h3>
+      <div class="bg-meta">
+        작성일 ${bgEscape(item.createdAt || "")}
+      </div>
+
+      ${bgCurrentTab === "skills" ? `
+        <div class="bg-meta">성장 단계 ${level} / 10</div>
+        <div class="bg-progress">
+          <div style="width:${progress}%"></div>
+        </div>
+      ` : ""}
+
+      ${item.context ? `
+        <p><strong>상황 및 계기</strong><br>${bgEscape(item.context)}</p>
+      ` : ""}
+
+      ${item.details ? `
+        <p><strong>내용</strong><br>${bgEscape(item.details)}</p>
+      ` : ""}
+
+      ${item.outcome ? `
+        <p><strong>결과 및 발견</strong><br>${bgEscape(item.outcome)}</p>
+      ` : ""}
+
+      ${item.related ? `
+        <p><strong>추가 기록</strong><br>${bgEscape(item.related)}</p>
+      ` : ""}
+
+      <div class="bg-item-actions">
+        <button onclick="bgEditItem('${item.id}')">수정</button>
+        <button onclick="bgDeleteItem('${item.id}')">삭제</button>
+        <button onclick="bgPromptCreate('${item.id}')">AI 분석</button>
+      </div>
+    </article>
+  `;
+}
+
+function bgListRender() {
+  const list = bgGetList();
+
+  if (!list.length) {
+    return `
+      <div class="bg-empty">
+        아직 등록된 기록이 없어요.<br>
+        첫 번째 기록을 만들어 보세요.
+      </div>
+    `;
+  }
+
+  return list.map(bgCardRender).join("");
+}
+
+function bgPromptBuild(item) {
+  const config = bgModules[bgCurrentTab];
+
+  const context = item
+    ? config.fields.map(([key,label]) =>
+        label + ": " + (item[key] || "")
+      ).join("\n")
+    : config.fields.map(([key,label]) => {
+        const field = document.getElementById("bg_" + key);
+        return label + ": " + (field ? field.value : "");
+      }).join("\n");
+
+  const prompts = {
+    curiosity: `
+너는 나의 탐구 파트너야.
+
+다음은 내가 궁금해하는 주제야.
+
+${context}
+
+이 주제를 더 깊이 탐구할 수 있도록 도와줘.
+
+1. 흥미로운 하위 질문 10개
+2. 서로 다른 학문적 관점
+3. 탐구하기 좋은 순서
+4. 참고할 만한 자료의 종류
+5. 내가 직접 생각해 볼 질문
+
+사실과 추측을 구분하고, 확인되지 않은 정보는 사실처럼 단정하지 마.
+`,
+    skills: `
+너는 나의 능력 성장 코치야.
+
+${context}
+
+다음 내용을 작성해 줘.
+
+1. 이 능력을 구성하는 세부 능력
+2. 초급부터 고급까지의 발전 단계
+3. 실제로 할 수 있는 연습 과제
+4. 성장 여부를 확인할 수 있는 결과물
+5. 일주일 동안 실천할 수 있는 계획
+
+막연한 조언보다 구체적인 연습을 중심으로 작성해 줘.
+`,
+    comfort: `
+너는 새로운 경험을 추천하는 탐험 가이드야.
+
+${context}
+
+이 경험을 더 풍부하게 만들 수 있도록 도와줘.
+
+1. 이 활동에서 발견할 수 있는 것
+2. 시작하기 전에 알아두면 좋은 점
+3. 활동 중 관찰할 만한 부분
+4. 활동 후 돌아볼 질문
+5. 비슷하지만 다른 후속 경험
+
+안전하고 현실적으로 실행할 수 있는 방법을 제안해 줘.
+`,
+    manual: `
+너는 나의 자기이해를 돕는 분석 파트너야.
+
+${context}
+
+다음 내용을 정리해 줘.
+
+1. 기록에서 발견되는 행동 패턴
+2. 내가 선호하는 환경
+3. 활용할 수 있는 강점
+4. 더 탐색해 볼 특성
+5. 일상에 적용할 수 있는 방법
+
+제한된 기록으로 나를 단정하지 말고,
+관찰과 추측을 분리해서 작성해 줘.
+`,
+    random: `
+나의 새로운 경험을 확장해 주는 미션 코치야.
+
+${context}
+
+이 경험과 연결되는 새로운 미션 10개를 제안해 줘.
+
+각 미션에는 실행 방법, 예상 시간,
+새롭게 배울 수 있는 점을 포함해 줘.
+안전하고 무리 없이 할 수 있는 활동으로 구성해 줘.
+`,
+    simulator: `
+너는 중립적인 의사결정 분석 파트너야.
+
+${context}
+
+다음 내용을 분석해 줘.
+
+1. 각 선택지의 장점과 단점
+2. 단기적으로 고려할 점
+3. 장기적으로 고려할 점
+4. 예상하지 못한 변수
+5. 내가 중요하게 생각할 기준
+6. 최종 결정을 위해 스스로 답할 질문
+
+미래를 확정적으로 예측하지 말고
+여러 가능성을 중립적으로 설명해 줘.
+`
+  };
+
+  return prompts[bgCurrentTab];
+}
+
+async function bgPromptCopy(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    alert("AI 프롬프트를 복사했어요. AI 채팅창에 붙여넣어 주세요.");
+  } catch (error) {
+    const box = document.createElement("textarea");
+    box.value = text;
+    document.body.appendChild(box);
+    box.select();
+    document.execCommand("copy");
+    box.remove();
+    alert("프롬프트를 복사했어요.");
+  }
+}
+
+function bgPromptCreate(id) {
+  let item = null;
+
+  if (id) {
+    item = bgGetList().find(record => record.id === id);
+  }
+
+  const prompt = bgPromptBuild(item);
+  const area = document.getElementById("bgPromptArea");
+
+  if (!area) return;
+
+  area.innerHTML = `
+    <div class="bg-prompt">
+      <span class="bg-tag">AI ASSISTANT</span>
+      <h3>나만의 AI 프롬프트</h3>
+      <p class="bg-description">
+        아래 프롬프트를 복사해 AI 채팅창에 붙여넣으세요.
+      </p>
+      <textarea id="bgPromptText" readonly></textarea>
+      <div class="bg-actions">
+        <button class="bg-primary" onclick="bgPromptCopy(document.getElementById('bgPromptText').value)">
+          프롬프트 복사
+        </button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("bgPromptText").value = prompt;
+  area.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+const bgRandomMissions = [
+  "오늘 처음 알게 된 개념 하나를 내 말로 설명해 보기",
+  "평소 읽지 않던 분야의 글 한 편 읽기",
+  "좋아하는 작품의 구성과 표현 방식 분석하기",
+  "주변에서 흥미로운 패턴 세 가지 찾아보기",
+  "새로운 단어 다섯 개를 찾아 짧은 글 쓰기",
+  "하나의 사물을 서로 다른 관점에서 설명하기",
+  "관심 있는 역사적 사건의 배경 조사하기",
+  "평소 궁금했던 질문 하나를 깊게 탐구하기",
+  "사진 한 장을 찍고 그 장면의 이야기를 글로 쓰기",
+  "내가 배운 내용을 다른 사람에게 설명한다고 생각하고 정리하기",
+  "하나의 문제에 대해 서로 다른 해결 방법 세 가지 생각하기",
+  "좋아하는 노래의 분위기와 구성 분석하기",
+  "짧은 글을 쓰고 제목을 다섯 가지 만들어 보기",
+  "관심 분야의 입문 자료를 찾아 읽기",
+  "오늘 새롭게 발견한 사실을 기록하기"
+];
+
+function bgDrawRandomMission() {
+  const mission =
+    bgRandomMissions[
+      Math.floor(Math.random() * bgRandomMissions.length)
+    ];
+
+  document.getElementById("bg_title").value = mission;
+  document.getElementById("bg_context").value =
+    "오늘 이 미션을 실천해 보기";
+  document.getElementById("bg_details").value =
+    "미션을 시작하기 전의 생각";
+  document.getElementById("bg_outcome").value = "";
+  document.getElementById("bg_related").value = "";
+}
+
+function bgRenderRandomButton() {
+  if (bgCurrentTab !== "random") return "";
+
+  return `
+    <div class="bg-panel">
+      <h3>오늘의 랜덤 미션</h3>
+      <p class="bg-description">
+        버튼을 누르면 새로운 경험을 위한 미션이 등장해요.
+      </p>
+      <button class="primary" onclick="bgDrawRandomMission()">
+        ✧ 오늘의 미션 뽑기
+      </button>
+    </div>
+  `;
+}
+
+function renderBeyondGrowth() {
+  initializeBeyondGrowthData();
+
+  const config = bgModules[bgCurrentTab];
+
+  bgOverviewRender();
+
+  document.querySelectorAll(".bg-tab").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.getAttribute("onclick").includes("'" + bgCurrentTab + "'")
+    );
+  });
+
+  document.getElementById("bgWorkspace").innerHTML = `
+    <div class="bg-panel">
+      <span class="bg-eyebrow">EXPLORE YOURSELF</span>
+      <h2>${config.title}</h2>
+      <p class="bg-description">${config.subtitle}</p>
+    </div>
+
+    ${bgRandomButtonArea()}
+
+    ${bgFormRender()}
+
+    <div class="bg-panel">
+      <h3>MY ARCHIVE</h3>
+      <p class="bg-description">
+        지금까지 이 공간에 저장한 나의 기록이에요.
+      </p>
+      <div class="bg-list">
+        ${bgListRender()}
+      </div>
+    </div>
+  `;
+}
+
+function bgRandomButtonArea() {
+  return bgRenderRandomButton();
 }
 
 /* 처음 화면을 열 때 데이터 표시 */
