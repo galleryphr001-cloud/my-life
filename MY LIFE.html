@@ -2336,6 +2336,280 @@ th{background:#f3f1e9;font-weight:500}
   }
 }
 
+/* ========================================
+   MY LIFE — UNIFIED DESIGN SYSTEM
+======================================== */
+
+/* 공통 카드 */
+
+.card {
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(45, 48, 38, 0.025);
+}
+
+.card h2,
+.card h3 {
+  letter-spacing: -0.3px;
+}
+
+/* 공통 버튼 */
+
+button {
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+button.primary,
+.primary {
+  border-radius: 7px;
+  font-weight: 600;
+}
+
+button.secondary,
+.secondary {
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 10px 14px;
+}
+
+button.secondary:hover,
+.secondary:hover {
+  background: var(--soft);
+  border-color: var(--accent);
+}
+
+button.danger,
+.danger {
+  border-radius: 7px;
+}
+
+/* 공통 입력창 */
+
+input,
+textarea,
+select {
+  border-radius: 7px;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(104, 124, 105, 0.10);
+}
+
+/* 페이지 제목 */
+
+.page-head {
+  margin-bottom: 24px;
+}
+
+.page-head h1 {
+  letter-spacing: -0.8px;
+}
+
+/* 대시보드 통계 */
+
+.dashboard-insights {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.dashboard-insights-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.dashboard-insights-head h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: normal;
+}
+
+.dashboard-insights-head p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.dashboard-insights-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dashboard-insight {
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+}
+
+.dashboard-insight span,
+.dashboard-insight small {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.dashboard-insight strong {
+  display: block;
+  margin: 9px 0 5px;
+  font-family: var(--serif);
+  font-size: 27px;
+  font-weight: normal;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-category-box {
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+
+.dashboard-category-box h3 {
+  margin: 0 0 10px;
+  font-size: 12px;
+}
+
+.dashboard-category-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid #efeee9;
+  font-size: 12px;
+}
+
+.dashboard-category-row strong {
+  color: var(--accent);
+}
+
+/* 전체 검색 */
+
+.global-search-card {
+  max-width: 950px;
+}
+
+.global-search-card > input {
+  min-height: 46px;
+  font-size: 14px;
+}
+
+#globalSearchCount {
+  margin: 13px 0;
+}
+
+.global-search-result {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.global-search-result:last-child {
+  border-bottom: 0;
+}
+
+.global-search-result-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.global-search-source {
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+}
+
+.global-search-result h3 {
+  margin: 9px 0 5px;
+  font-size: 15px;
+}
+
+.global-search-result p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.global-search-empty {
+  padding: 28px 10px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+}
+
+/* 모바일 대응 */
+
+@media (max-width: 900px) {
+  .dashboard-insights-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-insights {
+    padding: 14px;
+  }
+
+  .dashboard-insights-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-insights-head button {
+    width: 100%;
+  }
+
+  .dashboard-insights-grid {
+    gap: 8px;
+  }
+
+  .dashboard-insight {
+    padding: 11px;
+  }
+
+  .dashboard-insight strong {
+    font-size: 23px;
+  }
+
+  .global-search-card {
+    padding: 13px;
+  }
+
+  .global-search-result {
+    padding: 13px 0;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -2352,6 +2626,7 @@ th{background:#f3f1e9;font-weight:500}
     <button class="nav-btn active" data-page="home">⌂　HOME</button>
     <button class="nav-btn" data-page="calendar">▦　CALENDAR</button>
     <button class="nav-btn" data-page="records">▤　ALL RECORDS</button>
+    <button class="nav-btn" data-page="search">⌕　GLOBAL SEARCH</button>
   </div>
   <div class="nav-label">MY ROUTINE</div>
   <div class="nav-wrap">
@@ -2403,6 +2678,52 @@ th{background:#f3f1e9;font-weight:500}
   <div class="card"><span class="muted small">STUDY TIME</span><div class="stat" id="statStudy">0분</div><span class="small muted">누적 공부 시간</span></div>
   <div class="card"><span class="muted small">CHALLENGES</span><div class="stat" id="statChallenges">0</div><span class="small muted">진행 중인 챌린지</span></div>
  </div>
+ 
+<div class="dashboard-insights">
+  <div class="dashboard-insights-head">
+    <div>
+      <h2>MY LIFE AT A GLANCE</h2>
+      <p>지금까지 차곡차곡 쌓아 온 나의 기록</p>
+    </div>
+    <button class="secondary" onclick="printAllDataPDF()">
+      전체 아카이브 PDF
+    </button>
+  </div>
+
+  <div class="dashboard-insights-grid">
+    <div class="dashboard-insight">
+      <span>ALL ARCHIVE ITEMS</span>
+      <strong id="dashboardAllCount">0</strong>
+      <small>전체 저장 항목</small>
+    </div>
+
+    <div class="dashboard-insight">
+      <span>INNER WORLD</span>
+      <strong id="dashboardInnerCount">0</strong>
+      <small>내면 기록</small>
+    </div>
+
+    <div class="dashboard-insight">
+      <span>SCHEDULES</span>
+      <strong id="dashboardEventCount">0</strong>
+      <small>저장된 일정</small>
+    </div>
+
+    <div class="dashboard-insight">
+      <span>TASKS COMPLETED</span>
+      <strong id="dashboardTaskCount">0</strong>
+      <small>완료한 할 일</small>
+    </div>
+  </div>
+
+  <div class="dashboard-category-box">
+    <h3>MY RECORD CATEGORIES</h3>
+    <div id="dashboardCategoryStats">
+      <p class="small muted">아직 통계를 표시할 기록이 없어요.</p>
+    </div>
+  </div>
+</div>
+
  <div class="grid" style="margin-top:16px">
   <div class="card"><h3>Today's Checklist</h3>
    <div class="row"><input id="quickTask" placeholder="오늘 할 일 추가하기"><button class="primary" onclick="addTask()">추가</button></div>
@@ -2499,6 +2820,31 @@ th{background:#f3f1e9;font-weight:500}
   <div id="allRecords" class="list" style="margin-top:14px"></div>
  </div>
 </section>
+
+<section id="page-search" class="page hidden">
+  <div class="page-head">
+    <div>
+      <h1>Global Search</h1>
+      <p>MY LIFE 곳곳에 저장한 기록을 한 번에 찾아보세요.</p>
+    </div>
+    <span class="muted small">SEARCH YOUR ARCHIVE</span>
+  </div>
+
+  <div class="card global-search-card">
+    <label for="globalSearchInput">검색어</label>
+    <input
+      id="globalSearchInput"
+      type="search"
+      placeholder="제목, 내용, 날짜, 단어 등을 검색하세요."
+      oninput="renderGlobalSearch()"
+    >
+    <p class="small muted" id="globalSearchCount">
+      검색어를 입력하면 전체 기록을 찾아드려요.
+    </p>
+    <div id="globalSearchResults" class="list"></div>
+  </div>
+</section>
+
 <section id="page-growth" class="page hidden">
   <div class="page-head">
     <div>
@@ -2976,7 +3322,15 @@ th{background:#f3f1e9;font-weight:500}
   </div>
   <div class="card"><h3>데이터 관리</h3>
    <p class="small muted">기록을 JSON 파일로 내보내거나 이전 백업을 불러올 수 있어요.</p>
-   <div class="actions"><button class="primary" onclick="exportData()">전체 데이터 백업</button><label class="secondary" style="display:inline-block">백업 불러오기<input type="file" accept=".json,application/json" onchange="importData(event)" style="display:none"></label></div>
+   <div class="actions">
+  <button class="primary" onclick="exportData()">
+    JSON 백업
+  </button>
+
+  <button class="secondary" onclick="printAllDataPDF()">
+    PDF 내보내기
+  </button>
+</div>
    <hr><button class="danger" onclick="clearData()">전체 데이터 초기화</button>
   </div>
   <div class="card"><h3>카테고리 추가</h3>
@@ -3063,6 +3417,7 @@ function showPage(name){
  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
  if(name==="calendar")renderCalendar();
  if(name==="records")renderAllRecords();
+ if(name==="search")renderGlobalSearch();
  if(name==="meal")renderMeal();
  if(name==="fitness")renderFitness();
  if(name==="study")renderStudy();
@@ -3311,6 +3666,273 @@ function recordHTML(r) {
   `;
 }
 
+/* ========================================
+   MY LIFE — GLOBAL SEARCH & DASHBOARD
+======================================== */
+
+/* 전체 데이터에서 검색 가능한 기록 모으기 */
+
+function globalSearchBuildEntries() {
+  const entries = [];
+
+  const sourceNames = {
+    records: "ALL RECORDS",
+    tasks: "TODAY'S TASKS",
+    events: "CALENDAR",
+    recipes: "MEAL",
+    schedule: "SCHEDULE",
+    care: "FITNESS & SKIN",
+    reviews: "STUDY",
+    works: "WRITER'S NOTE",
+    challenges: "CHALLENGE",
+    prompts: "AI STUDIO",
+    media: "CAMERA & ALBUM"
+  };
+
+  Object.keys(data).forEach(key => {
+    const value = data[key];
+
+    if (key === "innerWorld") return;
+
+    if (Array.isArray(value)) {
+      value.forEach(item => {
+        entries.push({
+          source: sourceNames[key] || key.toUpperCase(),
+          item
+        });
+      });
+    } else if (
+      typeof value === "string" &&
+      value.trim()
+    ) {
+      entries.push({
+        source: key === "memo" ? "QUICK MEMO" : key.toUpperCase(),
+        item: { title: key, content: value }
+      });
+    } else if (
+      value &&
+      typeof value === "object"
+    ) {
+      entries.push({
+        source: key.toUpperCase(),
+        item: value
+      });
+    }
+  });
+
+  const innerWorldNames = {
+    fiveYearDiary: "FIVE YEAR DIARY",
+    questionDiary: "QUESTION DIARY",
+    habits: "HABIT STUDIO",
+    moods: "MOOD DIARY",
+    interests: "INTEREST MAP",
+    futureLetters: "FUTURE LETTER",
+    monthlyReflections: "MONTHLY REFLECTION",
+    timeline: "LIFE TIMELINE",
+    thenNow: "THEN & NOW",
+    wordCollection: "WORD COLLECTION",
+    personalityNotes: "PERSONALITY NOTES"
+  };
+
+  if (data.innerWorld && typeof data.innerWorld === "object") {
+    Object.keys(innerWorldNames).forEach(key => {
+      const list = data.innerWorld[key];
+
+      if (!Array.isArray(list)) return;
+
+      list.forEach(item => {
+        entries.push({
+          source: innerWorldNames[key],
+          item
+        });
+      });
+    });
+  }
+
+  return entries;
+}
+
+
+/* 객체 안의 텍스트를 안전하게 모으기 */
+
+function globalSearchExtractText(value, depth = 0) {
+  if (depth > 5 || value === null || value === undefined) {
+    return "";
+  }
+
+  if (typeof value === "string") {
+    if (
+      value.startsWith("data:image/") ||
+      value.startsWith("data:video/")
+    ) {
+      return "";
+    }
+
+    return value;
+  }
+
+  if (typeof value === "number" || typeof value === "boolean") {
+    return String(value);
+  }
+
+  if (Array.isArray(value)) {
+    return value
+      .map(item => globalSearchExtractText(item, depth + 1))
+      .join(" ");
+  }
+
+  if (typeof value === "object") {
+    return Object.entries(value)
+      .filter(([key]) => {
+        return ![
+          "base64",
+          "imageData",
+          "videoData",
+          "dataUrl"
+        ].includes(key);
+      })
+      .map(([key, item]) => {
+        return globalSearchExtractText(item, depth + 1);
+      })
+      .join(" ");
+  }
+
+  return "";
+}
+
+
+/* 검색 결과 화면 */
+
+function renderGlobalSearch() {
+  const input = document.getElementById("globalSearchInput");
+  const resultBox = document.getElementById("globalSearchResults");
+  const countBox = document.getElementById("globalSearchCount");
+
+  if (!input || !resultBox || !countBox) return;
+
+  const query = input.value.trim().toLowerCase();
+
+  if (!query) {
+    countBox.textContent = "검색어를 입력하면 전체 기록을 찾아드려요.";
+    resultBox.innerHTML = "";
+    return;
+  }
+
+  const entries = globalSearchBuildEntries();
+
+  const results = entries.filter(entry => {
+    const text = globalSearchExtractText(entry.item).toLowerCase();
+    return text.includes(query);
+  });
+
+  countBox.textContent = `총 ${results.length}개의 기록을 찾았어요.`;
+
+  resultBox.innerHTML = results.map(entry => {
+    const item = entry.item || {};
+
+    const title =
+      item.title ||
+      item.question ||
+      item.word ||
+      item.text ||
+      item.name ||
+      item.date ||
+      "제목 없는 기록";
+
+    const date =
+      item.date ||
+      item.createdAt ||
+      item.updatedAt ||
+      "";
+
+    const content = globalSearchExtractText(item)
+      .replace(/\s+/g, " ")
+      .trim();
+
+    return `
+      <div class="global-search-result">
+        <div class="global-search-result-top">
+          <span class="global-search-source">
+            ${esc(entry.source)}
+          </span>
+          <span class="small muted">
+            ${esc(date)}
+          </span>
+        </div>
+
+        <h3>${esc(title)}</h3>
+
+        <p>${esc(content.slice(0, 650))}${
+          content.length > 650 ? "..." : ""
+        }</p>
+      </div>
+    `;
+  }).join("") || `
+    <div class="global-search-empty">
+      검색 결과가 없어요. 다른 단어로 검색해 보세요.
+    </div>
+  `;
+}
+
+
+/* 대시보드 통계 계산 */
+
+function renderDashboardStats() {
+  const allBox = document.getElementById("dashboardAllCount");
+  if (!allBox) return;
+
+  const entries = globalSearchBuildEntries();
+
+  const innerCount = data.innerWorld
+    ? Object.keys(data.innerWorld)
+        .reduce((sum, key) => {
+          return sum + (
+            Array.isArray(data.innerWorld[key])
+              ? data.innerWorld[key].length
+              : 0
+          );
+        }, 0)
+    : 0;
+
+  const completedTasks = Array.isArray(data.tasks)
+    ? data.tasks.filter(task => task.done).length
+    : 0;
+
+  allBox.textContent = entries.length + innerCount;
+
+  document.getElementById("dashboardInnerCount").textContent =
+    innerCount;
+
+  document.getElementById("dashboardEventCount").textContent =
+    Array.isArray(data.events) ? data.events.length : 0;
+
+  document.getElementById("dashboardTaskCount").textContent =
+    completedTasks;
+
+  const categoryBox = document.getElementById("dashboardCategoryStats");
+
+  if (!categoryBox) return;
+
+  const categoryCounts = {};
+
+  (data.records || []).forEach(record => {
+    const category = record.category || "기타";
+    categoryCounts[category] = (categoryCounts[category] || 0) + 1;
+  });
+
+  const sorted = Object.entries(categoryCounts)
+    .sort((a, b) => b[1] - a[1]);
+
+  categoryBox.innerHTML = sorted.length
+    ? sorted.map(([name, count]) => `
+        <div class="dashboard-category-row">
+          <span>${esc(name)}</span>
+          <strong>${count}</strong>
+        </div>
+      `).join("")
+    : '<p class="small muted">아직 분류된 기록이 없어요.</p>';
+}
+
 function refresh(){
  document.getElementById("statRecords").textContent=data.records.length;
  document.getElementById("statStudy").textContent=data.records.filter(r=>r.category==="공부").reduce((s,r)=>s+(Number(r.minutes)||0),0)+"분";
@@ -3319,6 +3941,8 @@ function refresh(){
  document.getElementById("taskList").innerHTML=data.tasks.map(t=>`<div class="checkline"><input type="checkbox" ${t.done?"checked":""} onchange="toggleTask('${t.id}')"><label style="${t.done?'text-decoration:line-through;color:#999':''}">${esc(t.text)}</label><button class="danger" onclick="removeTask('${t.id}')">×</button></div>`).join("");
  document.getElementById("quickMemo").value=data.memo||"";
  document.getElementById("weeklyOverview").innerHTML=`<div class="stat">${data.records.filter(r=>r.date>=weekStart()).length}</div><span class="small muted">이번 주 기록 수</span>`;
+ 
+ renderDashboardStats();
 }
 function addTask(){let v=document.getElementById("quickTask").value.trim();if(!v)return;data.tasks.unshift({id:uid(),text:v,done:false});document.getElementById("quickTask").value="";saveData();refresh()}
 function toggleTask(id){let t=data.tasks.find(x=>x.id===id);if(t)t.done=!t.done;saveData();refresh()}
@@ -3737,15 +4361,329 @@ function setAccent(){data.accent=document.getElementById("accentColor").value;do
 function saveDisplayName(){data.displayName=document.getElementById("displayName").value;document.querySelector(".brand").childNodes[0].textContent=data.displayName+" ";saveData()}
 function addCategory(){let v=document.getElementById("newCategory").value.trim();if(!v)return;if(!data.categories.includes(v))data.categories.push(v);document.getElementById("newCategory").value="";saveData();renderSettings()}
 function removeCategory(v){if(confirm(v+" 카테고리를 삭제할까요?")){data.categories=data.categories.filter(x=>x!==v);saveData();renderSettings()}}
-function exportData(){
- let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
- a.href=url;a.download="my-life-backup-"+today()+".json";a.click();URL.revokeObjectURL(url);
+
+/* ========================================
+   MY LIFE — FULL ARCHIVE PDF
+======================================== */
+
+function printAllDataPDF() {
+  const entries = globalSearchBuildEntries();
+
+  const groups = {};
+
+  entries.forEach(entry => {
+    if (!groups[entry.source]) {
+      groups[entry.source] = [];
+    }
+
+    groups[entry.source].push(entry.item);
+  });
+
+  const escapeHTML = value => {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    }[char]));
+  };
+
+  const sections = Object.entries(groups).map(([name, items]) => {
+    const cards = items.map(item => {
+      const title =
+        item.title ||
+        item.question ||
+        item.word ||
+        item.text ||
+        item.name ||
+        item.date ||
+        "제목 없는 기록";
+
+      const date =
+        item.date ||
+        item.createdAt ||
+        item.updatedAt ||
+        "";
+
+      const content = globalSearchExtractText(item)
+        .replace(/\s+/g, " ")
+        .trim();
+
+      return `
+        <article class="record">
+          <div class="record-date">${escapeHTML(date)}</div>
+          <h3>${escapeHTML(title)}</h3>
+          <p>${escapeHTML(content || "내용 없음")}</p>
+        </article>
+      `;
+    }).join("");
+
+    return `
+      <section>
+        <h2>${escapeHTML(name)}</h2>
+        ${cards || "<p>저장된 기록이 없습니다.</p>"}
+      </section>
+    `;
+  }).join("");
+
+  const popup = window.open("", "_blank");
+
+  if (!popup) {
+    alert("팝업이 차단되었어요. 브라우저에서 팝업을 허용한 뒤 다시 시도해 주세요.");
+    return;
+  }
+
+  popup.document.open();
+
+  popup.document.write(`
+    <!DOCTYPE html>
+    <html lang="ko">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>MY LIFE — FULL ARCHIVE</title>
+
+      <style>
+        * {
+          box-sizing: border-box;
+        }
+
+        body {
+          margin: 0;
+          padding: 45px;
+          color: #292923;
+          background: #fff;
+          font-family: Arial, "Noto Sans KR", sans-serif;
+          line-height: 1.7;
+        }
+
+        .cover {
+          padding: 55px 0 35px;
+          border-bottom: 2px solid #687c69;
+          margin-bottom: 35px;
+        }
+
+        .cover h1 {
+          font-family: Georgia, serif;
+          font-size: 38px;
+          font-weight: normal;
+          letter-spacing: -1px;
+        }
+
+        .cover p {
+          color: #88877e;
+          font-size: 12px;
+        }
+
+        section {
+          margin: 35px 0;
+          page-break-inside: auto;
+        }
+
+        section h2 {
+          padding-bottom: 10px;
+          border-bottom: 1px solid #dedbd1;
+          color: #687c69;
+          font-size: 19px;
+          page-break-after: avoid;
+        }
+
+        .record {
+          padding: 15px 0;
+          border-bottom: 1px solid #e9e7e0;
+          page-break-inside: avoid;
+        }
+
+        .record-date {
+          color: #88877e;
+          font-size: 10px;
+        }
+
+        .record h3 {
+          margin: 5px 0;
+          font-size: 15px;
+        }
+
+        .record p {
+          margin: 5px 0 0;
+          font-size: 12px;
+          white-space: normal;
+          overflow-wrap: anywhere;
+        }
+
+        .footer {
+          margin-top: 50px;
+          padding-top: 15px;
+          border-top: 1px solid #dedbd1;
+          color: #88877e;
+          font-size: 10px;
+          text-align: center;
+        }
+
+        @page {
+          size: A4;
+          margin: 16mm;
+        }
+
+        @media print {
+          body {
+            padding: 0;
+          }
+        }
+      </style>
+    </head>
+
+    <body>
+      <div class="cover">
+        <h1>MY LIFE</h1>
+        <p>PERSONAL LIFE ARCHIVE</p>
+        <p>ARCHIVE DATE · ${escapeHTML(today())}</p>
+        <p>TOTAL ITEMS · ${entries.length}</p>
+      </div>
+
+      ${sections || "<p>아직 저장된 기록이 없습니다.</p>"}
+
+      <div class="footer">
+        MY LIFE · A PERSONAL SPACE FOR EVERY DAY
+      </div>
+    </body>
+    </html>
+  `);
+
+  popup.document.close();
+
+  setTimeout(() => {
+    popup.focus();
+    popup.print();
+  }, 700);
 }
-function importData(e){
- let f=e.target.files[0];if(!f)return;let reader=new FileReader();
- reader.onload=()=>{try{let obj=JSON.parse(reader.result);if(!confirm("현재 데이터를 백업 파일 내용으로 교체할까요?"))return;data={...structuredClone(defaultData),...obj};saveData();location.reload()}catch(err){alert("올바른 백업 파일이 아니에요.")}};
- reader.readAsText(f);
+
+
+/* ========================================
+   MY LIFE — BACKUP & RESTORE
+======================================== */
+
+/* 전체 데이터 백업 */
+
+function exportData() {
+  const backup = {
+    app: "MY LIFE",
+    version: 2,
+    exportedAt: new Date().toISOString(),
+    backupDate: today(),
+    data: data
+  };
+
+  const blob = new Blob(
+    [JSON.stringify(backup, null, 2)],
+    { type: "application/json" }
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "MY-LIFE-BACKUP-" + today() + ".json";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+  alert("MY LIFE 백업 파일을 만들었어요. ♡");
 }
+
+
+/* 백업 파일 복원 */
+
+function importData(event) {
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  if (!file.name.toLowerCase().endsWith(".json")) {
+    alert("JSON 백업 파일만 불러올 수 있어요.");
+    event.target.value = "";
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+
+      if (
+        !parsed ||
+        typeof parsed !== "object" ||
+        Array.isArray(parsed)
+      ) {
+        throw new Error("Invalid backup format");
+      }
+
+      // 새 백업 형식과 기존 백업 형식 모두 지원
+      const restoredData = parsed.data || parsed;
+
+      if (
+        !restoredData ||
+        typeof restoredData !== "object" ||
+        Array.isArray(restoredData)
+      ) {
+        throw new Error("Invalid data");
+      }
+
+      if (
+        !Array.isArray(restoredData.records) &&
+        !restoredData.innerWorld
+      ) {
+        throw new Error("MY LIFE data not found");
+      }
+
+      const confirmed = confirm(
+        "백업 파일을 불러오면 현재 데이터가 백업 파일의 내용으로 교체됩니다.\n\n" +
+        "현재 데이터가 필요하다면 먼저 백업해 주세요.\n\n" +
+        "복원을 진행할까요?"
+      );
+
+      if (!confirmed) {
+        event.target.value = "";
+        return;
+      }
+
+      data = {
+        ...structuredClone(defaultData),
+        ...restoredData
+      };
+
+      saveData();
+
+      alert(
+        "백업 데이터를 복원했어요.\n" +
+        "화면을 새로고침합니다."
+      );
+
+      location.reload();
+
+    } catch (error) {
+      alert(
+        "백업 파일을 읽지 못했어요.\n" +
+        "MY LIFE에서 만든 올바른 JSON 파일인지 확인해 주세요."
+      );
+    }
+
+    event.target.value = "";
+  };
+
+  reader.onerror = () => {
+    alert("파일을 읽는 중 문제가 발생했어요.");
+    event.target.value = "";
+  };
+
+  reader.readAsText(file);
+}
+
 function clearData(){if(confirm("정말 모든 데이터를 삭제할까요? 이 작업은 되돌릴 수 없어요.")){if(confirm("삭제 전에 백업했나요?")){localStorage.removeItem(KEY);location.reload()}}}
 async function enableNotifications(){if(!("Notification" in window))return alert("이 브라우저는 알림을 지원하지 않아요.");let p=await Notification.requestPermission();alert("알림 권한: "+p)}
 function testNotification(){if(!("Notification" in window)||Notification.permission!=="granted")return alert("먼저 알림 권한을 허용해 주세요.");new Notification("MY LIFE",{body:"알림 테스트입니다."})}
