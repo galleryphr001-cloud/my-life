@@ -6816,6 +6816,467 @@ function attachmentHTML(a) {
   return "";
 }
 
+/* =========================================
+   MY LIFE — INDIVIDUAL RECORD EXPORT
+   개별 기록 파일 내보내기
+========================================= */
+
+function myLifeExportMenu(path, id) {
+  return `
+    <select
+      class="secondary"
+      aria-label="기록 파일 형식 선택"
+      onchange="myLifeExportByPath('${path}','${id}',this.value);this.value='';"
+      style="max-width:150px"
+    >
+      <option value="">파일로 내보내기 ↓</option>
+      <option value="md">Markdown · Obsidian</option>
+      <option value="docx">Word · DOCX</option>
+      <option value="txt">텍스트 · TXT</option>
+      <option value="html">웹 문서 · HTML</option>
+      <option value="pdf">PDF · 인쇄</option>
+      <option value="json">JSON · 원본 데이터</option>
+      <option value="rtf">RTF · 문서</option>
+    </select>
+  `;
+}
+
+function myLifeExportFind(path, id) {
+  const keys = String(path).split(".");
+  let list = data;
+
+  for (const key of keys) {
+    if (list === null || list === undefined) return null;
+    list = list[key];
+  }
+
+  if (!Array.isArray(list)) return null;
+
+  return list.find(item =>
+    String(item.id ?? "") === String(id) ||
+    String(item.questionId ?? "") === String(id) ||
+    String(item.date ?? "") === String(id)
+  ) || null;
+}
+
+function myLifeExportCleanName(value) {
+  return String(value || "MY-LIFE-RECORD")
+    .replace(/[\\/:*?"<>|]/g, "_")
+    .replace(/\s+/g, "_")
+    .replace(/[. ]+$/g, "")
+    .slice(0, 100) || "MY-LIFE-RECORD";
+}
+
+function myLifeExportEscapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[char]));
+}
+
+function myLifeExportValue(value, depth = 0) {
+  if (value === null || value === undefined) return "";
+
+  if (depth > 8) return "[중첩 데이터 생략]";
+
+  if (typeof value === "string") {
+    if (
+      value.startsWith("data:image/") ||
+      value.startsWith("data:video/") ||
+      value.startsWith("data:audio/")
+    ) {
+      return "[첨부된 미디어 데이터 — 원본 앱에 보관]";
+    }
+
+    return value;
+  }
+
+  if (typeof value === "number" || typeof value === "boolean") {
+    return String(value);
+  }
+
+  if (Array.isArray(value)) {
+    if (!value.length) return "";
+
+    return value.map(item =>
+      myLifeExportValue(item, depth + 1)
+    ).filter(Boolean).join("\n");
+  }
+
+  if (typeof value === "object") {
+    return Object.entries(value)
+      .filter(([key]) => key !== "id")
+      .map(([key, item]) => {
+        const text = myLifeExportValue(item, depth + 1);
+        return text ? `${key}: ${text}` : "";
+      })
+      .filter(Boolean)
+      .join("\n");
+  }
+
+  return String(value);
+}
+
+function myLifeExportGetTitle(record) {
+  return (
+    record.title ||
+    record.name ||
+    record.question ||
+    record.word ||
+    record.month ||
+    record.date ||
+    "MY LIFE 기록"
+  );
+}
+
+function myLifeExportGetDate(record) {
+  return (
+    record.date ||
+    record.createdAt ||
+    record.created ||
+    record.updatedAt ||
+    today()
+  );
+}
+
+function myLifeExportBuildText(record, category) {
+  const title = myLifeExportGetTitle(record);
+  const date = myLifeExportGetDate(record);
+
+  const excluded = new Set([
+    "id",
+    "createdAt",
+    "updatedAt"
+  ]);
+
+  const lines = [
+    title,
+    "=".repeat(Math.min(40, String(title).length + 4)),
+    "",
+    `카테고리: ${category}`,
+    `날짜: ${date}`,
+    ""
+  ];
+
+  Object.entries(record).forEach(([key, value]) => {
+    if (excluded.has(key)) return;
+    if (value === null || value === undefined || value === "") return;
+
+    const text = myLifeExportValue(value);
+
+    if (!text) return;
+
+    lines.push(`[${key}]`);
+    lines.push(text);
+    lines.push("");
+  });
+
+  return lines.join("\n").trim();
+}
+
+function myLifeExportBuildMarkdown(record, category) {
+  const title = myLifeExportGetTitle(record);
+  const date = myLifeExportGetDate(record);
+
+  const lines = [
+    "---",
+    `title: ${JSON.stringify(String(title))}`,
+    `date: ${JSON.stringify(String(date))}`,
+    `category: ${JSON.stringify(String(category))}`,
+    'tags: ["MY LIFE"]',
+    "---",
+    "",
+    `# ${title}`,
+    "",
+    `> 카테고리: ${category}`,
+    `> 기록 날짜: ${date}`,
+    ""
+  ];
+
+  Object.entries(record).forEach(([key, value]) => {
+    if (["id", "createdAt", "updatedAt"].includes(key)) return;
+    if (value === null || value === undefined || value === "") return;
+
+    const text = myLifeExportValue(value);
+
+    if (!text) return;
+
+    lines.push(`## ${key}`);
+    lines.push("");
+    lines.push(text);
+    lines.push("");
+  });
+
+  return lines.join("\n").trim() + "\n";
+}
+
+function myLifeExportDownload(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = filename;
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+function myLifeExportBuildHTML(record, category) {
+  const title = myLifeExportGetTitle(record);
+  const date = myLifeExportGetDate(record);
+
+  const sections = Object.entries(record)
+    .filter(([key, value]) =>
+      !["id", "createdAt", "updatedAt"].includes(key) &&
+      value !== null &&
+      value !== undefined &&
+      value !== ""
+    )
+    .map(([key, value]) => `
+      <section>
+        <h2>${myLifeExportEscapeHTML(key)}</h2>
+        <p>${myLifeExportEscapeHTML(myLifeExportValue(value))}</p>
+      </section>
+    `).join("");
+
+  return `<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${myLifeExportEscapeHTML(title)}</title>
+<style>
+body {
+  max-width: 850px;
+  margin: 50px auto;
+  padding: 0 24px;
+  font-family: Arial, sans-serif;
+  line-height: 1.8;
+  color: #333;
+}
+h1 {
+  padding-bottom: 15px;
+  border-bottom: 2px solid #ddd;
+}
+h2 {
+  margin-top: 30px;
+  font-size: 17px;
+  color: #687c69;
+}
+p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.meta {
+  color: #888;
+  font-size: 13px;
+}
+@media print {
+  body { margin: 15mm auto; }
+}
+</style>
+</head>
+<body>
+<h1>${myLifeExportEscapeHTML(title)}</h1>
+<div class="meta">
+${myLifeExportEscapeHTML(category)} ·
+${myLifeExportEscapeHTML(date)}
+</div>
+${sections}
+</body>
+</html>`;
+}
+
+function myLifeExportRTF(text) {
+  let output = "";
+
+  for (let i = 0; i < text.length; i++) {
+    const code = text.charCodeAt(i);
+
+    if (code === 10) {
+      output += "\\line ";
+    } else if (code === 13) {
+      continue;
+    } else if (code === 92 || code === 123 || code === 125) {
+      output += "\\" + text[i];
+    } else if (code > 127) {
+      output += "\\u" + (code > 32767 ? code - 65536 : code) + "?";
+    } else {
+      output += text[i];
+    }
+  }
+
+  return "{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0 Arial;}}\\f0\\fs22 " +
+    output +
+    "}";
+}
+
+async function myLifeExportDOCX(record, category, filename) {
+  if (typeof docx === "undefined") {
+    alert("Word 문서 라이브러리를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.");
+    return;
+  }
+
+  const title = myLifeExportGetTitle(record);
+  const date = myLifeExportGetDate(record);
+  const children = [];
+
+  children.push(
+    new docx.Paragraph({
+      text: String(title),
+      heading: docx.HeadingLevel.TITLE
+    })
+  );
+
+  children.push(
+    new docx.Paragraph({
+      children: [
+        new docx.TextRun({
+          text: `카테고리: ${category} · 날짜: ${date}`,
+          color: "777777",
+          size: 20
+        })
+      ]
+    })
+  );
+
+  children.push(new docx.Paragraph({ text: "" }));
+
+  Object.entries(record).forEach(([key, value]) => {
+    if (["id", "createdAt", "updatedAt"].includes(key)) return;
+    if (value === null || value === undefined || value === "") return;
+
+    const text = myLifeExportValue(value);
+    if (!text) return;
+
+    children.push(
+      new docx.Paragraph({
+        text: String(key),
+        heading: docx.HeadingLevel.HEADING_2
+      })
+    );
+
+    String(text).split("\n").forEach(line => {
+      children.push(
+        new docx.Paragraph({
+          children: [
+            new docx.TextRun({
+              text: line || " "
+            })
+          ]
+        })
+      );
+    });
+  });
+
+  const documentFile = new docx.Document({
+    sections: [{
+      properties: {},
+      children
+    }]
+  });
+
+  const blob = await docx.Packer.toBlob(documentFile);
+
+  myLifeExportDownload(blob, filename + ".docx");
+}
+
+async function myLifeExportByPath(path, id, format) {
+  if (!format) return;
+
+  const record = myLifeExportFind(path, id);
+
+  if (!record) {
+    alert("기록을 찾지 못했어요. 화면을 새로고침한 뒤 다시 시도해 주세요.");
+    return;
+  }
+
+  const category = path.split(".").pop();
+  const title = myLifeExportCleanName(myLifeExportGetTitle(record));
+  const date = myLifeExportCleanName(myLifeExportGetDate(record));
+  const filename = `${date}_${title}`;
+
+  const text = myLifeExportBuildText(record, category);
+  const markdown = myLifeExportBuildMarkdown(record, category);
+
+  try {
+    if (format === "md") {
+      myLifeExportDownload(
+        new Blob([markdown], {type:"text/markdown;charset=utf-8"}),
+        filename + ".md"
+      );
+    }
+
+    else if (format === "txt") {
+      myLifeExportDownload(
+        new Blob(["\uFEFF" + text], {type:"text/plain;charset=utf-8"}),
+        filename + ".txt"
+      );
+    }
+
+    else if (format === "html") {
+      myLifeExportDownload(
+        new Blob(
+          [myLifeExportBuildHTML(record, category)],
+          {type:"text/html;charset=utf-8"}
+        ),
+        filename + ".html"
+      );
+    }
+
+    else if (format === "json") {
+      myLifeExportDownload(
+        new Blob(
+          [JSON.stringify(record, null, 2)],
+          {type:"application/json;charset=utf-8"}
+        ),
+        filename + ".json"
+      );
+    }
+
+    else if (format === "rtf") {
+      myLifeExportDownload(
+        new Blob(
+          [myLifeExportRTF(text)],
+          {type:"application/rtf;charset=utf-8"}
+        ),
+        filename + ".rtf"
+      );
+    }
+
+    else if (format === "docx") {
+      await myLifeExportDOCX(record, category, filename);
+    }
+
+    else if (format === "pdf") {
+      const popup = window.open("", "_blank");
+
+      if (!popup) {
+        alert("팝업이 차단되었어요. 브라우저에서 팝업을 허용해 주세요.");
+        return;
+      }
+
+      popup.document.open();
+      popup.document.write(myLifeExportBuildHTML(record, category));
+      popup.document.close();
+
+      popup.onload = () => {
+        popup.focus();
+        popup.print();
+      };
+    }
+  } catch (error) {
+    console.error("MY LIFE export error:", error);
+    alert("파일을 만드는 중 문제가 생겼어요. 다시 시도해 주세요.");
+  }
+}
+
 function recordHTML(r) {
   const attachments = Array.isArray(r.attachments) ? r.attachments : [];
 
@@ -6835,9 +7296,10 @@ function recordHTML(r) {
         ${attachments.map(attachmentHTML).join("")}
 
         <div class="actions">
-          <button class="secondary" onclick="editRecord('${r.id}')">기록 수정</button>
-          <button class="danger" onclick="deleteRecord('${r.id}')">삭제</button>
-        </div>
+  ${myLifeExportMenu("records", r.id)}
+  <button class="secondary" onclick="editRecord('${r.id}')">기록 수정</button>
+  <button class="danger" onclick="deleteRecord('${r.id}')">삭제</button>
+</div>
       </div>
     </details>
   `;
@@ -7174,10 +7636,11 @@ function renderMeal() {
           <p>${esc(r.memo || "아직 메모가 없어요.")}</p>
 
           <div class="actions">
-            <button class="danger" onclick="deleteRecipe('${r.id}')">
-              레시피 삭제
-            </button>
-          </div>
+  ${myLifeExportMenu("recipes", r.id)}
+  <button class="danger" onclick="deleteRecipe('${r.id}')">
+    레시피 삭제
+  </button>
+</div>
         </div>
       </details>
     `).join("") ||
@@ -7249,7 +7712,12 @@ function saveWork(){
  saveData();renderWriter();
 }
 function renderWriter(){
- document.getElementById("workList").innerHTML=data.works.map(w=>`<div class="item"><div class="item-top"><div><h4>${esc(w.title)}</h4><span class="tag">${esc(w.genre)}</span><span class="tag">${esc(w.status)}</span></div><button class="danger" onclick="deleteWork('${w.id}')">삭제</button></div><p>${esc(w.memo)}</p></div>`).join("")||'<p class="muted small">작품을 추가해 보세요.</p>';
+ document.getElementById("workList").innerHTML=data.works.map(w=>`<div class="item"><div class="item-top"><div><h4>${esc(w.title)}</h4><span class="tag">${esc(w.genre)}</span><span class="tag">${esc(w.status)}</span>
+</div>
+<div class="actions">
+  ${myLifeExportMenu("works", w.id)}
+  <button class="danger" onclick="deleteWork('${w.id}')">삭제</button>
+</div></div><p>${esc(w.memo)}</p></div>`).join("")||'<p class="muted small">작품을 추가해 보세요.</p>';
  document.getElementById("workSelect").innerHTML=data.works.map(w=>`<option value="${w.id}">${esc(w.title)}</option>`).join("");
  renderWorkTasks();
 }
@@ -7267,7 +7735,12 @@ function saveChallenge(){
 function renderChallenges(){
  document.getElementById("challengeList").innerHTML=data.challenges.map(c=>{
  let total=c.days*Math.max(1,c.items.length),done=Object.values(c.checks).filter(Boolean).length,pct=Math.round(done/total*100);
- return `<div class="card"><div class="item-top"><div><h3>${esc(c.name)}</h3><span class="tag">${c.days}일 챌린지</span><span class="small muted">시작일 ${esc(c.start)}</span></div><button class="danger" onclick="deleteChallenge('${c.id}')">삭제</button></div><div class="progress"><span style="width:${pct}%"></span></div><p class="small muted">진행률 ${pct}% · ${done}/${total} 완료</p>${c.items.map((it,i)=>`<div class="checkline"><input type="checkbox" ${c.checks[i]?"checked":""} onchange="toggleChallenge('${c.id}',${i},this.checked)"><label>${esc(it)}</label></div>`).join("")}<label>챌린지 메모</label><textarea onchange="updateChallengeNote('${c.id}',this.value)">${esc(c.notes)}</textarea></div>`;
+ return `<div class="card"><div class="item-top"><div><h3>${esc(c.name)}</h3><span class="tag">${c.days}일 챌린지</span><span class="small muted">시작일 ${esc(c.start)}</span></div>
+<div class="actions">
+  ${myLifeExportMenu("challenges", c.id)}
+  <button class="danger" onclick="deleteChallenge('${c.id}')">삭제</button>
+</div>
+</div><div class="progress"><span style="width:${pct}%"></span></div><p class="small muted">진행률 ${pct}% · ${done}/${total} 완료</p>${c.items.map((it,i)=>`<div class="checkline"><input type="checkbox" ${c.checks[i]?"checked":""} onchange="toggleChallenge('${c.id}',${i},this.checked)"><label>${esc(it)}</label></div>`).join("")}<label>챌린지 메모</label><textarea onchange="updateChallengeNote('${c.id}',this.value)">${esc(c.notes)}</textarea></div>`;
  }).join("")||'<div class="card"><p class="muted">아직 시작한 챌린지가 없어요.</p></div>';
 }
 function toggleChallenge(id,i,v){let c=data.challenges.find(x=>x.id===id);if(c)c.checks[i]=v;saveData();renderChallenges()}
@@ -8424,10 +8897,12 @@ function renderLifeArchiveRecordList(key) {
         ` : ""}
 
         <div class="life-archive-record-actions">
-          <button class="secondary"
-            onclick="openLifeArchiveModule('${key}','${item.id}')">
-            수정
-          </button>
+  ${myLifeExportMenu("lifeArchive." + key, item.id)}
+
+  <button class="secondary"
+    onclick="openLifeArchiveModule('${key}','${item.id}')">
+    수정
+  </button>
 
           <button class="danger"
             onclick="deleteLifeArchiveItem('${key}','${item.id}')">
@@ -13491,10 +13966,12 @@ function innerWorldQuestionDiary() {
                 <h4>${innerWorldQuestionEscape(record.question)}</h4>
                 <p>${innerWorldQuestionEscape(record.answer)}</p>
                 <div class="iw-question-record-actions">
-                  <button class="iw-question-button" onclick="innerWorldQuestionSelect('${record.questionId}')">
-                    답변 수정하기
-                  </button>
-                </div>
+  ${myLifeExportMenu("innerWorld.questionDiary", record.questionId)}
+
+  <button class="iw-question-button" onclick="innerWorldQuestionSelect('${record.questionId}')">
+    답변 수정하기
+  </button>
+</div>
               </div>
             `).join("") : `
               <div class="iw-question-empty">
@@ -14814,10 +15291,12 @@ function innerWorldExtraRecordCard(tab,record) {
       ${photo}
 
       <div class="iw-extra-actions">
-        <button
-          class="iw-extra-button"
-          onclick="innerWorldExtraEdit('${tab}','${record.id}')"
-        >수정</button>
+  ${myLifeExportMenu("innerWorld." + config.array, record.id)}
+
+  <button
+    class="iw-extra-button"
+    onclick="innerWorldExtraEdit('${tab}','${record.id}')"
+  >수정</button>
 
         <button
           class="iw-extra-button danger"
@@ -15525,10 +16004,12 @@ function innerWorldMoodHistory() {
             </div>
 
             <div class="iw-mood-actions">
-              <button
-                class="iw-mood-button"
-                onclick="innerWorldMoodSelectDate('${record.date}')"
-              >열어 보기 / 수정</button>
+  ${myLifeExportMenu("innerWorld.moods", record.id)}
+
+  <button
+    class="iw-mood-button"
+    onclick="innerWorldMoodSelectDate('${record.date}')"
+  >열어 보기 / 수정</button>
 
               <button
                 class="iw-mood-button iw-mood-danger"
@@ -16370,7 +16851,8 @@ function bgCardRender(item) {
       ` : ""}
 
       <div class="bg-item-actions">
-        <button onclick="bgEditItem('${item.id}')">수정</button>
+  ${myLifeExportMenu("beyondGrowth." + bgCurrentTab, item.id)}
+  <button onclick="bgEditItem('${item.id}')">수정</button>
         <button onclick="bgDeleteItem('${item.id}')">삭제</button>
         <button onclick="bgPromptCreate('${item.id}')">AI 분석</button>
       </div>
@@ -17123,7 +17605,8 @@ function mtListRender() {
         ` : ""}
 
         <div class="mt-item-actions">
-          <button onclick="mtEditItem('${item.id}')">수정</button>
+  ${myLifeExportMenu("travelUniverse." + mtCurrentTab, item.id)}
+  <button onclick="mtEditItem('${item.id}')">수정</button>
           <button onclick="mtDeleteItem('${item.id}')">삭제</button>
         </div>
       </article>
@@ -18245,7 +18728,7 @@ function exYoutubeRenderItem(item) {
         ` : ""}
 
         <div class="ex-video-actions">
-
+${myLifeExportMenu("expansion.youtube", item.id)}
           ${videoId ? `
             <button onclick="exYoutubeToggleEmbed('${item.id}')">
               ${isOpen ? "영상 닫기" : "▶ 영상 재생"}
