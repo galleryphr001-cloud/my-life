@@ -4621,6 +4621,85 @@ select:focus {
   }
 }
 
+/* ========================================
+   LIFE EXPANSION INTERNAL NAVIGATION
+======================================== */
+
+.ex-expansion-nav {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 9px;
+  padding: 12px;
+  margin: 20px 0 25px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  scrollbar-width: thin;
+}
+
+.ex-expansion-tab {
+  flex: 1 0 145px;
+  min-width: 0;
+  padding: 15px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .4px;
+  transition: background .2s, color .2s, border-color .2s;
+}
+
+.ex-expansion-tab span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.ex-expansion-tab:hover {
+  background: var(--soft);
+  border-color: var(--accent);
+}
+
+.ex-expansion-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+.ex-expansion-tab.active span {
+  color: rgba(255,255,255,.75);
+}
+
+/* 내부 메뉴 화면 전환 */
+.ex-expansion-panel {
+  display: none;
+}
+
+.ex-expansion-panel.active {
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .ex-expansion-nav {
+    gap: 7px;
+    padding: 9px;
+  }
+
+  .ex-expansion-tab {
+    flex-basis: 125px;
+    padding: 13px 10px;
+    font-size: 10px;
+  }
+}
+
+
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://unpkg.com/docx@9/dist/index.iife.js"></script>
@@ -5450,9 +5529,39 @@ select:focus {
     <p>나의 관심사와 목표, 그리고 나만의 이야기를 확장하는 공간이에요.</p>
   </div>
 
+<!-- LIFE EXPANSION INTERNAL NAVIGATION -->
+<div class="ex-expansion-nav">
+  <button type="button" class="ex-expansion-tab active"
+    data-expansion-tab="youtube"
+    onclick="exShowExpansionTab('youtube')">
+    <span>01</span> 🎬 YOUTUBE
+  </button>
+  <button type="button" class="ex-expansion-tab"
+    data-expansion-tab="rival"
+    onclick="exShowExpansionTab('rival')">
+    <span>02</span> ✦ MY RIVAL
+  </button>
+  <button type="button" class="ex-expansion-tab"
+    data-expansion-tab="goals"
+    onclick="exShowExpansionTab('goals')">
+    <span>03</span> 🎯 GOALS
+  </button>
+  <button type="button" class="ex-expansion-tab"
+    data-expansion-tab="airesults"
+    onclick="exShowExpansionTab('airesults')">
+    <span>04</span> 🤖 AI RESULTS
+  </button>
+  <button type="button" class="ex-expansion-tab"
+    data-expansion-tab="prompts"
+    onclick="exShowExpansionTab('prompts')">
+    <span>05</span> ✎ PROMPTS
+  </button>
+</div>
+
 
 <!-- YOUTUBE -->
-<div class="ex-section">
+<div class="ex-section ex-expansion-panel active"
+     data-expansion-panel="youtube">
   <div class="ex-section-head">
     <div>
       <span class="ex-eyebrow">01 / CONTENT ARCHIVE</span>
@@ -5531,7 +5640,8 @@ select:focus {
 
 
   <!-- RIVAL -->
-  <div class="ex-section">
+  <div class="ex-section ex-expansion-panel"
+     data-expansion-panel="rival">
     <div class="ex-section-head">
       <div>
         <span class="ex-eyebrow">02 / PERSONAL SIMULATION</span>
@@ -5625,7 +5735,8 @@ select:focus {
   </div>
 
   <!-- EXECUTION -->
-  <div class="ex-section">
+  <div class="ex-section ex-expansion-panel"
+     data-expansion-panel="goals">
     <div class="ex-section-head">
       <div>
         <span class="ex-eyebrow">03 / ACTION & COMMITMENT</span>
@@ -5691,22 +5802,43 @@ select:focus {
       <div id="exGoalList"></div>
     </div>
 
-    <div class="ex-card">
-      <h3>AI RESULT ARCHIVE</h3>
-      <p>AI에게 받은 답변이나 계획을 이곳에 저장해 둘 수 있어요.</p>
-      <label>제목
-        <input id="exAIResultTitle" placeholder="예: 나의 4주 공부 계획">
-      </label>
-      <label>내용
-        <textarea id="exAIResultContent" rows="6" placeholder="AI가 만들어 준 답변을 붙여 넣어 주세요."></textarea>
-      </label>
-      <button class="ex-primary" onclick="exSaveAIResult()">AI 결과 저장</button>
-      <div id="exAIResultList"></div>
+
+<!-- AI RESULT ARCHIVE -->
+<div class="ex-section ex-expansion-panel"
+     data-expansion-panel="airesults">
+
+  <div class="ex-section-head">
+    <div>
+      <span class="ex-eyebrow">04 / AI COLLECTION</span>
+      <h2>AI RESULT ARCHIVE</h2>
+      <p>AI와 함께 만든 계획과 답변을 나만의 자료로 보관해요.</p>
     </div>
   </div>
 
+  <div class="ex-card">
+    <h3>SAVE AI RESULT</h3>
+    <p>AI에게 받은 답변이나 계획을 이곳에 저장해 둘 수 있어요.</p>
+
+    <label>제목
+      <input id="exAIResultTitle"
+        placeholder="예: 나의 4주 공부 계획">
+    </label>
+
+    <label>내용
+      <textarea id="exAIResultContent" rows="6"
+        placeholder="AI가 만들어 준 답변을 붙여 넣어 주세요."></textarea>
+    </label>
+
+    <button class="ex-primary"
+      onclick="exSaveAIResult()">AI 결과 저장</button>
+
+    <div id="exAIResultList"></div>
+  </div>
+</div>
+
   <!-- PROMPT LIBRARY -->
-  <div class="ex-section">
+ <div class="ex-section ex-expansion-panel"
+     data-expansion-panel="prompts">
     <div class="ex-section-head">
       <div>
         <span class="ex-eyebrow">04 / AI ASSISTANT</span>
@@ -16912,7 +17044,6 @@ function exSafeUrl(value) {
    YOUTUBE ARCHIVE
 ======================================== */
 
-let exYoutubeSelectedDate = today();
 
 
 /* ========================================
@@ -18573,6 +18704,34 @@ function exRenderAIResults() {
 
 
 /* ========================================
+   LIFE EXPANSION INTERNAL TAB SYSTEM
+======================================== */
+
+function exShowExpansionTab(name) {
+  const panels = document.querySelectorAll(
+    "#page-expansion [data-expansion-panel]"
+  );
+
+  const buttons = document.querySelectorAll(
+    "#page-expansion [data-expansion-tab]"
+  );
+
+  panels.forEach(panel => {
+    panel.classList.toggle(
+      "active",
+      panel.dataset.expansionPanel === name
+    );
+  });
+
+  buttons.forEach(button => {
+    const active = button.dataset.expansionTab === name;
+
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+}
+
+/* ========================================
    MAIN RENDER
 ======================================== */
 
@@ -18588,7 +18747,9 @@ function renderExpansion() {
   exRenderPrompts();
   exRenderAIResults();
 
-  exSetRivalType(exRivalDraftType);
+    exSetRivalType(exRivalDraftType);
+
+  exShowExpansionTab("youtube");
 }
 
 /* 새 페이지 데이터 초기화 */
