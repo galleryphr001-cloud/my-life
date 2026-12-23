@@ -937,7 +937,207 @@ th{background:#f3f1e9;font-weight:500}
     padding: 9px 11px;
   }
 }
+/* ========================================
+   FIVE YEAR DIARY
+======================================== */
 
+.iw-diary-wrap {
+  display:grid;
+  gap:16px;
+  width:100%;
+}
+
+.iw-diary-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.iw-diary-heading h2 {
+  margin:0 0 7px;
+  font-size:22px;
+}
+
+.iw-diary-heading p {
+  margin:0;
+  color:var(--muted,#858b83);
+  font-size:12px;
+  line-height:1.7;
+}
+
+.iw-diary-datebox {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  padding:15px;
+  border:1px solid var(--border,#e5e7e3);
+  border-radius:13px;
+  background:var(--card,#fff);
+}
+
+.iw-diary-datebox label {
+  font-size:12px;
+  font-weight:600;
+}
+
+.iw-diary-datebox input {
+  max-width:180px;
+  border:1px solid var(--border,#e5e7e3);
+  border-radius:9px;
+  padding:9px;
+  background:var(--card,#fff);
+  color:inherit;
+  font:inherit;
+}
+
+.iw-diary-years {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+
+.iw-diary-year {
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  min-width:0;
+  padding:17px;
+  border:1px solid var(--border,#e5e7e3);
+  border-radius:14px;
+  background:var(--card,#fff);
+}
+
+.iw-diary-year-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+
+.iw-diary-year-top strong {
+  font-size:20px;
+}
+
+.iw-diary-year-top span {
+  color:var(--muted,#858b83);
+  font-size:11px;
+}
+
+.iw-diary-year textarea {
+  width:100%;
+  min-height:150px;
+  box-sizing:border-box;
+  resize:vertical;
+  padding:12px;
+  border:1px solid var(--border,#e5e7e3);
+  border-radius:10px;
+  background:var(--card,#fff);
+  color:inherit;
+  font:inherit;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.iw-diary-year textarea:focus {
+  outline:2px solid var(--accent,#687c69);
+  outline-offset:1px;
+}
+
+.iw-diary-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+}
+
+.iw-diary-actions button {
+  border:1px solid var(--border,#e5e7e3);
+  border-radius:9px;
+  padding:9px 12px;
+  background:var(--card,#fff);
+  color:inherit;
+  font:inherit;
+  font-size:12px;
+  cursor:pointer;
+}
+
+.iw-diary-actions button.primary {
+  background:var(--accent,#687c69);
+  color:white;
+  border-color:var(--accent,#687c69);
+}
+
+.iw-diary-actions button.danger {
+  color:#b45c5c;
+}
+
+.iw-diary-note {
+  color:var(--muted,#858b83);
+  font-size:11px;
+  line-height:1.7;
+}
+
+.iw-diary-print-area {
+  display:grid;
+  gap:12px;
+}
+
+.iw-diary-print-entry {
+  padding:15px;
+  border:1px solid var(--border,#e5e7e3);
+  border-radius:11px;
+  background:var(--card,#fff);
+}
+
+.iw-diary-print-entry h3 {
+  margin:0 0 8px;
+}
+
+.iw-diary-print-entry p {
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  line-height:1.8;
+}
+
+@media (max-width:700px) {
+  .iw-diary-years {
+    grid-template-columns:1fr;
+  }
+
+  .iw-diary-year {
+    padding:14px;
+  }
+}
+
+@media print {
+  body.iw-printing * {
+    visibility:hidden !important;
+  }
+
+  body.iw-printing #iwDiaryPrint,
+  body.iw-printing #iwDiaryPrint * {
+    visibility:visible !important;
+  }
+
+  body.iw-printing #iwDiaryPrint {
+    position:absolute;
+    left:0;
+    top:0;
+    width:100%;
+    padding:20px;
+    box-sizing:border-box;
+    color:#222;
+    background:white;
+  }
+
+  body.iw-printing #iwDiaryPrint .iw-diary-print-entry {
+    break-inside:avoid;
+    border:1px solid #ddd;
+    margin-bottom:12px;
+  }
+}
 </style>
 </head>
 <body>
@@ -5734,6 +5934,10 @@ function innerWorldRenderTab() {
     return innerWorldDashboard();
   }
 
+  if (innerWorldCurrentTab === "fiveYear") {
+    return innerWorldFiveYearDiary();
+  }
+
   const selected = innerWorldTabs.find(x => x[0] === innerWorldCurrentTab);
 
   return `
@@ -5822,6 +6026,280 @@ function innerWorldDashboard() {
       </p>
     </div>
   `;
+}
+
+/* ========================================
+   FIVE YEAR DIARY FUNCTIONS
+======================================== */
+
+let innerWorldDiarySelectedDate = today();
+
+const innerWorldDiaryYears = [2026, 2027, 2028, 2029, 2030];
+
+function innerWorldDiaryEscape(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+function innerWorldDiaryMonthDay() {
+  const parts = innerWorldDiarySelectedDate.split("-");
+  return `${parts[1]}-${parts[2]}`;
+}
+
+function innerWorldDiaryFind(year) {
+  const date = `${year}-${innerWorldDiaryMonthDay()}`;
+
+  return data.innerWorld.fiveYearDiary.find(
+    item => item.date === date
+  );
+}
+
+function innerWorldFiveYearDiary() {
+  const monthDay = innerWorldDiaryMonthDay();
+  const [month, day] = monthDay.split("-");
+
+  return `
+    <div class="iw-diary-wrap">
+
+      <div class="inner-world-card">
+        <div class="iw-diary-heading">
+          <div>
+            <h2>FIVE YEAR DIARY ♡</h2>
+            <p>
+              같은 날짜의 나를 5년 동안 기록해 보세요.
+              시간이 흐른 뒤 다시 읽으면 새로운 이야기가 될 거예요.
+            </p>
+          </div>
+          <span class="inner-world-muted">2026 — 2030</span>
+        </div>
+      </div>
+
+      <div class="iw-diary-datebox">
+        <label for="iwDiaryDate">기록할 날짜</label>
+        <input
+          type="date"
+          id="iwDiaryDate"
+          value="${innerWorldDiaryEscape(innerWorldDiarySelectedDate)}"
+          onchange="innerWorldDiaryChangeDate(this.value)"
+        >
+        <span class="inner-world-muted">
+          선택한 날짜의 5년 기록을 모아 봅니다.
+        </span>
+      </div>
+
+      <div class="iw-diary-actions">
+        <button onclick="innerWorldDiaryPrintSelected()">
+          선택한 날짜 인쇄 / PDF
+        </button>
+        <button onclick="innerWorldDiaryPrintAll()">
+          전체 일기 인쇄 / PDF
+        </button>
+      </div>
+
+      <div class="iw-diary-years">
+        ${innerWorldDiaryYears.map(year => {
+          const record = innerWorldDiaryFind(year);
+          const content = record ? record.content : "";
+
+          return `
+            <div class="iw-diary-year">
+              <div class="iw-diary-year-top">
+                <strong>${year}</strong>
+                <span>${month}월 ${day}일</span>
+              </div>
+
+              <textarea
+                id="iwDiaryText${year}"
+                placeholder="${year}년 ${month}월 ${day}일의 나에게 무슨 일이 있었나요?&#10;&#10;오늘의 생각과 기억을 자유롭게 적어 보세요."
+              >${innerWorldDiaryEscape(content)}</textarea>
+
+              <div class="iw-diary-actions">
+                <button
+                  class="primary"
+                  onclick="innerWorldDiarySave(${year})"
+                >
+                  ${record ? "수정 내용 저장" : "일기 저장"}
+                </button>
+
+                ${
+                  record
+                    ? `<button
+                        class="danger"
+                        onclick="innerWorldDiaryDelete(${year})"
+                      >삭제</button>`
+                    : ""
+                }
+              </div>
+
+              <div class="iw-diary-note">
+                ${
+                  record
+                    ? "저장된 기록이 있어요."
+                    : "아직 작성한 기록이 없어요."
+                }
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+
+      <div class="inner-world-card">
+        <h3>MY FIVE YEAR MEMORY</h3>
+        <p class="inner-world-muted">
+          같은 날짜에 작성한 기록을 연도별로 모아 볼 수 있어요.
+          작성하지 않은 해는 비워 두어도 괜찮아요.
+        </p>
+      </div>
+
+      <div id="iwDiaryPrint" style="display:none;"></div>
+
+    </div>
+  `;
+}
+
+function innerWorldDiaryChangeDate(value) {
+  if (!value) return;
+
+  innerWorldDiarySelectedDate = value;
+  renderInnerWorld();
+}
+
+function innerWorldDiarySave(year) {
+  const textarea = document.getElementById(`iwDiaryText${year}`);
+
+  if (!textarea) {
+    alert("일기 입력창을 찾지 못했어요. 화면을 새로 열어 주세요.");
+    return;
+  }
+
+  const content = textarea.value.trim();
+  const date = `${year}-${innerWorldDiaryMonthDay()}`;
+
+  if (!content) {
+    alert("일기 내용을 먼저 적어 주세요.");
+    textarea.focus();
+    return;
+  }
+
+  const existing = data.innerWorld.fiveYearDiary.find(
+    item => item.date === date
+  );
+
+  if (existing) {
+    existing.content = content;
+    existing.updatedAt = new Date().toISOString();
+  } else {
+    data.innerWorld.fiveYearDiary.push({
+      id: uid(),
+      date: date,
+      year: year,
+      content: content,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    });
+  }
+
+  data.innerWorld.fiveYearDiary.sort(
+    (a, b) => a.date.localeCompare(b.date)
+  );
+
+  saveData();
+  renderInnerWorld();
+
+  alert(`${year}년 ${innerWorldDiaryMonthDay()} 일기를 저장했어요.`);
+}
+
+function innerWorldDiaryDelete(year) {
+  const date = `${year}-${innerWorldDiaryMonthDay()}`;
+
+  const record = data.innerWorld.fiveYearDiary.find(
+    item => item.date === date
+  );
+
+  if (!record) return;
+
+  const confirmed = confirm(
+    `${year}년 ${innerWorldDiaryMonthDay()} 일기를 삭제할까요?`
+  );
+
+  if (!confirmed) return;
+
+  data.innerWorld.fiveYearDiary =
+    data.innerWorld.fiveYearDiary.filter(
+      item => item.date !== date
+    );
+
+  saveData();
+  renderInnerWorld();
+}
+
+function innerWorldDiaryPrintSelected() {
+  const monthDay = innerWorldDiaryMonthDay();
+  const records = data.innerWorld.fiveYearDiary
+    .filter(item => item.date.endsWith(monthDay))
+    .sort((a, b) => a.date.localeCompare(b.date));
+
+  innerWorldDiaryOpenPrint(
+    `${monthDay} FIVE YEAR DIARY`,
+    records
+  );
+}
+
+function innerWorldDiaryPrintAll() {
+  const records = [...data.innerWorld.fiveYearDiary]
+    .sort((a, b) => a.date.localeCompare(b.date));
+
+  innerWorldDiaryOpenPrint(
+    "MY FIVE YEAR DIARY · 2026—2030",
+    records
+  );
+}
+
+function innerWorldDiaryOpenPrint(title, records) {
+  const printArea = document.getElementById("iwDiaryPrint");
+
+  if (!printArea) {
+    alert("인쇄 영역을 찾지 못했어요. 5년 일기 화면을 다시 열어 주세요.");
+    return;
+  }
+
+  if (!records.length) {
+    alert("인쇄할 일기가 아직 없어요.");
+    return;
+  }
+
+  printArea.innerHTML = `
+    <div style="text-align:center; margin-bottom:25px;">
+      <h1>${innerWorldDiaryEscape(title)}</h1>
+      <p>MY INNER WORLD</p>
+    </div>
+
+    ${records.map(record => `
+      <div class="iw-diary-print-entry">
+        <h3>${innerWorldDiaryEscape(record.date)}</h3>
+        <p>${innerWorldDiaryEscape(record.content)}</p>
+      </div>
+    `).join("")}
+  `;
+
+  printArea.style.display = "block";
+  document.body.classList.add("iw-printing");
+
+  const cleanPrint = () => {
+    document.body.classList.remove("iw-printing");
+    printArea.style.display = "none";
+    window.removeEventListener("afterprint", cleanPrint);
+  };
+
+  window.addEventListener("afterprint", cleanPrint);
+
+  window.print();
+
+  setTimeout(cleanPrint, 1500);
 }
 
 /* 처음 화면을 열 때 데이터 표시 */
