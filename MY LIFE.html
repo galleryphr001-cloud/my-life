@@ -4049,6 +4049,390 @@ select:focus {
   }
 
 }
+
+/* ========================================
+   MY LIFE EXPANSION — DESIGN
+======================================== */
+
+.ex-intro {
+  padding: 30px;
+  margin-bottom: 25px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.ex-intro h2 {
+  margin: 10px 0;
+  font: normal 30px var(--serif);
+}
+
+.ex-intro p,
+.ex-section-head p,
+.ex-card > p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.ex-eyebrow {
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.ex-section {
+  margin: 35px 0;
+}
+
+.ex-section-head {
+  margin-bottom: 16px;
+}
+
+.ex-section-head h2 {
+  margin: 8px 0;
+  font: normal 25px var(--serif);
+}
+
+.ex-card {
+  padding: 21px;
+  margin: 14px 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  min-width: 0;
+}
+
+.ex-card h3 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  letter-spacing: .5px;
+}
+
+.ex-card label {
+  display: block;
+  margin: 12px 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ex-card input,
+.ex-card select,
+.ex-card textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 7px;
+  padding: 11px 12px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font: inherit;
+}
+
+.ex-card textarea {
+  min-height: 95px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.ex-card button {
+  padding: 10px 14px;
+  margin: 5px 5px 5px 0;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.ex-card button:hover {
+  background: var(--soft);
+}
+
+.ex-card .ex-primary {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.ex-card .ex-primary:hover {
+  opacity: .88;
+}
+
+.ex-help,
+.ex-note,
+.ex-status {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.ex-status {
+  margin-top: 10px;
+}
+
+.ex-note {
+  padding: 13px;
+  margin-top: 14px;
+  background: var(--soft);
+  border-radius: 8px;
+}
+
+.ex-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.ex-stat {
+  padding: 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+.ex-stat span {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.ex-stat strong {
+  display: block;
+  margin-top: 8px;
+  font: normal 26px var(--serif);
+}
+
+.ex-card-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ex-card-title-row input {
+  max-width: 250px;
+}
+
+.ex-calendar {
+  display: grid;
+  grid-template-columns: repeat(7,minmax(0,1fr));
+  gap: 5px;
+  margin-top: 15px;
+}
+
+.ex-calendar-day {
+  min-height: 58px;
+  padding: 6px 2px !important;
+  margin: 0 !important;
+  text-align: center;
+  border: 1px solid var(--line) !important;
+  background: white !important;
+}
+
+.ex-calendar-day.has-video {
+  background: var(--soft) !important;
+  border-color: var(--accent) !important;
+}
+
+.ex-calendar-day.selected {
+  color: white !important;
+  background: var(--accent) !important;
+}
+
+.ex-calendar-day small {
+  display: block;
+  font-size: 9px;
+  margin-top: 3px;
+}
+
+.ex-day-list {
+  padding-top: 15px;
+}
+
+.ex-video-item,
+.ex-rival-item,
+.ex-goal-item,
+.ex-prompt-item,
+.ex-result-item {
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+}
+
+.ex-video-item h4,
+.ex-rival-item h4,
+.ex-goal-item h4,
+.ex-prompt-item h4,
+.ex-result-item h4 {
+  margin: 0 0 7px;
+  font-size: 14px;
+}
+
+.ex-meta {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.ex-video-item a {
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+
+.ex-video-note {
+  min-height: 65px !important;
+}
+
+.ex-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 0 15px;
+}
+
+.ex-full {
+  grid-column: 1 / -1;
+}
+
+.ex-rival-types {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px;
+}
+
+.ex-type-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  min-height: 100px;
+  padding: 15px !important;
+  text-align: left;
+}
+
+.ex-type-card span {
+  color: var(--accent);
+  font-size: 10px;
+}
+
+.ex-type-card strong {
+  font-size: 12px;
+}
+
+.ex-type-card small {
+  color: var(--muted);
+}
+
+.ex-pill {
+  padding: 6px 10px;
+  color: var(--accent);
+  background: var(--soft);
+  border-radius: 20px;
+  font-size: 10px;
+}
+
+.ex-rival-actions {
+  margin: 15px 0;
+}
+
+.ex-daily {
+  padding: 16px;
+  margin-top: 12px;
+  background: var(--soft);
+  border-radius: 9px;
+  line-height: 1.8;
+}
+
+.ex-footnote {
+  padding: 25px 10px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.ex-empty {
+  padding: 20px 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.ex-progress {
+  height: 7px;
+  margin: 10px 0;
+  overflow: hidden;
+  background: var(--line);
+  border-radius: 10px;
+}
+
+.ex-progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+@media(max-width:600px) {
+  .ex-intro {
+    padding: 20px;
+  }
+
+  .ex-intro h2 {
+    font-size: 25px;
+  }
+
+  .ex-card {
+    padding: 15px;
+  }
+
+  .ex-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ex-full {
+    grid-column: auto;
+  }
+
+  .ex-stats-grid {
+    gap: 6px;
+  }
+
+  .ex-stat {
+    padding: 11px 8px;
+  }
+
+  .ex-stat span {
+    font-size: 8px;
+  }
+
+  .ex-stat strong {
+    font-size: 21px;
+  }
+
+  .ex-rival-types {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ex-calendar {
+    gap: 3px;
+  }
+
+  .ex-calendar-day {
+    min-height: 49px;
+    font-size: 11px !important;
+  }
+
+  .ex-card-title-row input {
+    max-width: none;
+  }
+}
+
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://unpkg.com/docx@9/dist/index.iife.js"></script>
@@ -4104,6 +4488,11 @@ select:focus {
 <div class="nav-label">MY TRAVEL UNIVERSE</div>
 <div class="nav-wrap">
   <button class="nav-btn" data-page="traveluniverse">✈　MY TRAVEL UNIVERSE</button>
+</div>
+
+<div class="nav-label">MY LIFE EXPANSION</div>
+<div class="nav-wrap">
+  <button class="nav-btn" data-page="expansion">✧　MY LIFE EXPANSION</button>
 </div>
 
   <div class="nav-label">TOOLS</div>
@@ -4854,6 +5243,295 @@ select:focus {
  </div>
 </section>
 
+<!-- ========================================
+     MY LIFE EXPANSION
+======================================== -->
+<section id="page-expansion" class="page hidden">
+
+  <div class="page-head">
+    <div>
+      <h1>MY LIFE EXPANSION</h1>
+      <p>내가 보고, 상상하고, 도전하고, 실행하는 모든 것.</p>
+    </div>
+    <span class="muted small">A WORLD OF MY OWN</span>
+  </div>
+
+  <div class="ex-intro">
+    <span class="ex-eyebrow">PERSONAL LIFE EXPANSION</span>
+    <h2>Make your own world.</h2>
+    <p>나의 관심사와 목표, 그리고 나만의 이야기를 확장하는 공간이에요.</p>
+  </div>
+
+  <!-- YOUTUBE -->
+  <div class="ex-section">
+    <div class="ex-section-head">
+      <div>
+        <span class="ex-eyebrow">01 / CONTENT ARCHIVE</span>
+        <h2>MY YOUTUBE ARCHIVE</h2>
+        <p>내가 본 영상과 그 영상에서 얻은 생각을 보관해요.</p>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <h3>IMPORT WATCH HISTORY</h3>
+      <p>Google Takeout에서 내보낸 YouTube 시청 기록 파일을 선택해 주세요. HTML 또는 JSON 파일을 지원해요.</p>
+      <input type="file" id="exYoutubeFile" accept=".html,.htm,.json,application/json,text/html">
+      <button class="ex-primary" onclick="exImportYoutube()">시청 기록 가져오기</button>
+      <div id="exYoutubeImportStatus" class="ex-status"></div>
+      <p class="ex-help">파일은 이 브라우저 안에서 읽으며, Google 계정 비밀번호나 로그인 정보는 필요하지 않아요.</p>
+    </div>
+
+    <div class="ex-stats-grid">
+      <div class="ex-stat">
+        <span>TOTAL VIDEOS</span>
+        <strong id="exYoutubeTotal">0</strong>
+      </div>
+      <div class="ex-stat">
+        <span>THIS MONTH</span>
+        <strong id="exYoutubeMonth">0</strong>
+      </div>
+      <div class="ex-stat">
+        <span>MY NOTES</span>
+        <strong id="exYoutubeNotes">0</strong>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-card-title-row">
+        <div>
+          <h3>WATCH CALENDAR</h3>
+          <p>날짜별로 내가 본 영상을 확인해요.</p>
+        </div>
+        <input type="month" id="exYoutubeMonthPicker" onchange="exRenderYoutube()">
+      </div>
+      <div id="exYoutubeCalendar" class="ex-calendar"></div>
+      <div id="exYoutubeDayList" class="ex-day-list"></div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-card-title-row">
+        <div>
+          <h3>MY VIDEO COLLECTION</h3>
+          <p>영상 검색과 메모를 관리해요.</p>
+        </div>
+        <input id="exYoutubeSearch" placeholder="영상 제목 또는 채널 검색" oninput="exRenderYoutube()">
+      </div>
+      <div id="exYoutubeList"></div>
+    </div>
+  </div>
+
+  <!-- RIVAL -->
+  <div class="ex-section">
+    <div class="ex-section-head">
+      <div>
+        <span class="ex-eyebrow">02 / PERSONAL SIMULATION</span>
+        <h2>MY RIVAL</h2>
+        <p>내가 원하는 관계와 목적에 맞는 가상 인물을 만들어 봐요.</p>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <h3>CHOOSE YOUR RIVAL MODE</h3>
+      <div class="ex-rival-types">
+        <button onclick="exSetRivalType('realistic')" class="ex-type-card">
+          <span>01</span>
+          <strong>REALISTIC RIVAL</strong>
+          <small>현실적인 친구</small>
+        </button>
+        <button onclick="exSetRivalType('ideal')" class="ex-type-card">
+          <span>02</span>
+          <strong>IDEAL RIVAL</strong>
+          <small>목표를 향해 달리는 경쟁상대</small>
+        </button>
+        <button onclick="exSetRivalType('living')" class="ex-type-card">
+          <span>03</span>
+          <strong>LIVING RIVAL</strong>
+          <small>독자적인 일상을 사는 인물</small>
+        </button>
+        <button onclick="exSetRivalType('custom')" class="ex-type-card">
+          <span>04</span>
+          <strong>CUSTOM</strong>
+          <small>내가 직접 만드는 인물</small>
+        </button>
+      </div>
+      <div id="exRivalTypeDescription" class="ex-note">
+        원하는 유형을 선택하면 설명이 표시돼요.
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <h3>CREATE A CHARACTER</h3>
+      <div class="ex-form-grid">
+        <label>이름
+          <input id="exRivalName" placeholder="예: 서윤">
+        </label>
+        <label>나이대
+          <input id="exRivalAge" placeholder="예: 나와 비슷한 나이">
+        </label>
+        <label>성격 특성
+          <input id="exRivalPersonality" placeholder="예: 성실함, 즉흥적, 호기심 많음">
+        </label>
+        <label>관심사
+          <input id="exRivalInterests" placeholder="예: 문학, 음악, 외국어">
+        </label>
+        <label>가치관
+          <input id="exRivalValues" placeholder="예: 자유, 경험, 성취">
+        </label>
+        <label>생활 패턴
+          <input id="exRivalLifestyle" placeholder="예: 저녁형, 계획적인 편">
+        </label>
+        <label class="ex-full">장점과 단점
+          <textarea id="exRivalStrengths" placeholder="장점과 단점을 자유롭게 적어 주세요."></textarea>
+        </label>
+        <label class="ex-full">나와의 관계 및 추가 설정
+          <textarea id="exRivalBackground" placeholder="어떤 관계인지, 어떤 배경을 가진 인물인지 적어 주세요."></textarea>
+        </label>
+      </div>
+      <button class="ex-primary" onclick="exCreateRival()">캐릭터 생성하기</button>
+    </div>
+
+    <div class="ex-card">
+      <h3>MY RIVALS</h3>
+      <p>여러 캐릭터를 만들어 보관하고, 원하는 상대를 활성화할 수 있어요.</p>
+      <div id="exRivalList"></div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-card-title-row">
+        <div>
+          <span class="ex-eyebrow">ACTIVE CHARACTER</span>
+          <h3 id="exActiveRivalName">아직 선택된 경쟁상대가 없어요.</h3>
+        </div>
+        <span id="exActiveRivalType" class="ex-pill">NO RIVAL</span>
+      </div>
+      <div id="exRivalProfile"></div>
+      <div class="ex-rival-actions">
+        <button onclick="exSimulateRival()">오늘의 일상 생성</button>
+        <button onclick="exRivalRandomEvent()">예상 밖의 사건 발생</button>
+      </div>
+      <div id="exRivalDaily" class="ex-daily"></div>
+      <div id="exRivalHistory"></div>
+    </div>
+  </div>
+
+  <!-- EXECUTION -->
+  <div class="ex-section">
+    <div class="ex-section-head">
+      <div>
+        <span class="ex-eyebrow">03 / ACTION & COMMITMENT</span>
+        <h2>EXECUTION SYSTEM</h2>
+        <p>생각을 행동으로 바꾸고, 실행한 흔적을 남겨요.</p>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <h3>CREATE A GOAL</h3>
+      <div class="ex-form-grid">
+        <label>목표 이름
+          <input id="exGoalTitle" placeholder="예: 소설 1화 완성">
+        </label>
+        <label>분야
+          <select id="exGoalCategory">
+            <option>공부</option>
+            <option>창작</option>
+            <option>독서</option>
+            <option>운동</option>
+            <option>취미</option>
+            <option>생활 습관</option>
+            <option>기타</option>
+          </select>
+        </label>
+        <label>마감일
+          <input type="date" id="exGoalDeadline">
+        </label>
+        <label>중요도
+          <select id="exGoalPriority">
+            <option>보통</option>
+            <option>높음</option>
+            <option>매우 높음</option>
+          </select>
+        </label>
+        <label class="ex-full">목표를 세운 이유
+          <textarea id="exGoalReason" placeholder="왜 이 목표를 이루고 싶나요?"></textarea>
+        </label>
+        <label class="ex-full">완료 기준
+          <textarea id="exGoalCriteria" placeholder="무엇을 해야 완료했다고 할 수 있을까요?"></textarea>
+        </label>
+      </div>
+      <button class="ex-primary" onclick="exCreateGoal()">목표 등록하기</button>
+    </div>
+
+    <div class="ex-stats-grid">
+      <div class="ex-stat">
+        <span>ACTIVE GOALS</span>
+        <strong id="exGoalActive">0</strong>
+      </div>
+      <div class="ex-stat">
+        <span>COMPLETED</span>
+        <strong id="exGoalCompleted">0</strong>
+      </div>
+      <div class="ex-stat">
+        <span>ACTION LOGS</span>
+        <strong id="exGoalLogs">0</strong>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <h3>MY COMMITMENTS</h3>
+      <div id="exGoalList"></div>
+    </div>
+
+    <div class="ex-card">
+      <h3>AI RESULT ARCHIVE</h3>
+      <p>AI에게 받은 답변이나 계획을 이곳에 저장해 둘 수 있어요.</p>
+      <label>제목
+        <input id="exAIResultTitle" placeholder="예: 나의 4주 공부 계획">
+      </label>
+      <label>내용
+        <textarea id="exAIResultContent" rows="6" placeholder="AI가 만들어 준 답변을 붙여 넣어 주세요."></textarea>
+      </label>
+      <button class="ex-primary" onclick="exSaveAIResult()">AI 결과 저장</button>
+      <div id="exAIResultList"></div>
+    </div>
+  </div>
+
+  <!-- PROMPT LIBRARY -->
+  <div class="ex-section">
+    <div class="ex-section-head">
+      <div>
+        <span class="ex-eyebrow">04 / AI ASSISTANT</span>
+        <h2>AI PROMPT LIBRARY</h2>
+        <p>아이디어가 떠오르지 않을 때 프롬프트를 복사해 AI의 도움을 받아요.</p>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <h3>READY-TO-USE PROMPTS</h3>
+      <p>아래 프롬프트는 기본으로 제공되는 템플릿이에요. 복사해서 ChatGPT 등에 붙여 넣으면 돼요.</p>
+      <div id="exPromptPresets"></div>
+    </div>
+
+    <div class="ex-card">
+      <h3>MY CUSTOM PROMPT</h3>
+      <label>프롬프트 제목
+        <input id="exPromptTitle" placeholder="예: 나만의 독서 계획 만들기">
+      </label>
+      <label>사용 목적
+        <input id="exPromptPurpose" placeholder="어떤 상황에서 사용할 프롬프트인가요?">
+      </label>
+      <label>프롬프트 내용
+        <textarea id="exPromptContent" rows="7" placeholder="나만의 프롬프트를 작성해 주세요."></textarea>
+      </label>
+      <button class="ex-primary" onclick="exSavePrompt()">프롬프트 저장</button>
+      <div id="exCustomPromptList"></div>
+    </div>
+  </div>
+
+  <div class="ex-footnote">
+    MY LIFE EXPANSION · YOUR IDEAS, YOUR ACTIONS, YOUR STORY.
+  </div>
+</section>
+
 <div class="footer">MY LIFE · A PERSONAL SPACE FOR EVERY DAY</div>
 </main>
 </div>
@@ -5158,6 +5836,7 @@ function showPage(name) {
   if(name==="innerworld")renderInnerWorld();
   if(name==="beyondgrowth")renderBeyondGrowth();
   if(name==="traveluniverse")renderTravelUniverse();
+  if(name==="expansion")renderExpansion();
 }
 /* 메뉴 버튼 클릭 이벤트 */
 document.querySelectorAll(".nav-btn").forEach(button => {
@@ -15945,6 +16624,1164 @@ function renderTravelUniverse() {
   document.getElementById("mtWorkspace").innerHTML = workspace;
 }
 /* 처음 화면을 열 때 데이터 표시 */
+
+/* ========================================
+   MY LIFE EXPANSION — DATA
+======================================== */
+
+function exInitData() {
+  if (!data.expansion || typeof data.expansion !== "object") {
+    data.expansion = {};
+  }
+
+  const defaults = {
+    youtube: [],
+    selectedYoutubeDate: today(),
+    rivals: [],
+    activeRivalId: "",
+    rivalType: "living",
+    goals: [],
+    prompts: [],
+    aiResults: []
+  };
+
+  Object.keys(defaults).forEach(key => {
+    if (data.expansion[key] === undefined) {
+      data.expansion[key] = defaults[key];
+    }
+  });
+
+  ["youtube","rivals","goals","prompts","aiResults"].forEach(key => {
+    if (!Array.isArray(data.expansion[key])) {
+      data.expansion[key] = [];
+    }
+  });
+
+  saveData();
+}
+
+function exSave() {
+  saveData();
+}
+
+function exGetToday() {
+  return today();
+}
+
+function exRandom(list) {
+  return list[Math.floor(Math.random() * list.length)];
+}
+
+function exDate(value) {
+  if (!value) return today();
+
+  const d = new Date(value);
+
+  if (Number.isNaN(d.getTime())) return today();
+
+  return [
+    d.getFullYear(),
+    String(d.getMonth() + 1).padStart(2,"0"),
+    String(d.getDate()).padStart(2,"0")
+  ].join("-");
+}
+
+function exSafeUrl(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol === "https:" || url.protocol === "http:") {
+      return url.href;
+    }
+  } catch (error) {}
+
+  return "";
+}
+
+
+/* ========================================
+   YOUTUBE ARCHIVE
+======================================== */
+
+let exYoutubeSelectedDate = today();
+
+function exParseYoutubeJSON(items) {
+  const result = [];
+
+  if (!Array.isArray(items)) return result;
+
+  items.forEach(item => {
+    const title = item.title || item.videoTitle || "";
+
+    const link =
+      item.titleUrl ||
+      item.url ||
+      item.videoUrl ||
+      "";
+
+    const channel =
+      item.subtitles && item.subtitles[0]
+        ? item.subtitles[0].name || ""
+        : item.channel || "";
+
+    if (!title || !link) return;
+
+    const safeLink = exSafeUrl(link);
+    if (!safeLink) return;
+
+    result.push({
+      title: String(title).replace(/^Watched\s+/i,""),
+      link: safeLink,
+      channel: String(channel),
+      date: exDate(item.time || item.date),
+      note: "",
+      category: "미분류",
+      favorite: false,
+      importedAt: today()
+    });
+  });
+
+  return result;
+}
+
+function exParseYoutubeHTML(source) {
+  const result = [];
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(source,"text/html");
+  const anchors = doc.querySelectorAll("a[href]");
+
+  anchors.forEach(anchor => {
+    const link = exSafeUrl(anchor.href);
+
+    if (!link || !/youtube\.com\/watch|youtu\.be\//i.test(link)) {
+      return;
+    }
+
+    let title = (anchor.textContent || "").trim();
+
+    if (!title) title = "제목을 확인할 수 없는 영상";
+
+    const parent = anchor.parentElement
+      ? anchor.parentElement.parentElement || anchor.parentElement
+      : anchor;
+
+    const context = parent.textContent || "";
+
+    let date = today();
+
+    const koreanDate = context.match(
+      /(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일/
+    );
+
+    const isoDate = context.match(
+      /(\d{4})-(\d{1,2})-(\d{1,2})/
+    );
+
+    if (koreanDate) {
+      date = [
+        koreanDate[1],
+        String(koreanDate[2]).padStart(2,"0"),
+        String(koreanDate[3]).padStart(2,"0")
+      ].join("-");
+    } else if (isoDate) {
+      date = [
+        isoDate[1],
+        String(isoDate[2]).padStart(2,"0"),
+        String(isoDate[3]).padStart(2,"0")
+      ].join("-");
+    } else {
+      const parsed = Date.parse(context);
+      if (!Number.isNaN(parsed)) {
+        date = exDate(parsed);
+      }
+    }
+
+    result.push({
+      title,
+      link,
+      channel: "",
+      date,
+      note: "",
+      category: "미분류",
+      favorite: false,
+      importedAt: today()
+    });
+  });
+
+  return result;
+}
+
+async function exImportYoutube() {
+  const input = document.getElementById("exYoutubeFile");
+  const status = document.getElementById("exYoutubeImportStatus");
+
+  if (!input.files || !input.files[0]) {
+    alert("먼저 Google Takeout 파일을 선택해 주세요.");
+    return;
+  }
+
+  const file = input.files[0];
+
+  try {
+    const source = await file.text();
+    let imported = [];
+
+    if (file.name.toLowerCase().endsWith(".json")) {
+      const parsed = JSON.parse(source);
+      imported = exParseYoutubeJSON(parsed);
+    } else {
+      imported = exParseYoutubeHTML(source);
+    }
+
+    if (!imported.length) {
+      status.textContent =
+        "영상 기록을 찾지 못했어요. Google Takeout의 YouTube 시청 기록 파일인지 확인해 주세요.";
+      return;
+    }
+
+    const existing = data.expansion.youtube;
+    const keys = new Set(
+      existing.map(item => item.link + "|" + item.date)
+    );
+
+    let added = 0;
+
+    imported.forEach(item => {
+      const key = item.link + "|" + item.date;
+
+      if (!keys.has(key)) {
+        existing.push({
+          id: uid(),
+          ...item
+        });
+        keys.add(key);
+        added++;
+      }
+    });
+
+    existing.sort((a,b) =>
+      String(b.date).localeCompare(String(a.date))
+    );
+
+    exSave();
+    exRenderYoutube();
+
+    status.textContent =
+      `파일에서 ${imported.length}개를 확인했고, ${added}개의 새 영상을 추가했어요.`;
+
+  } catch (error) {
+    console.error(error);
+    status.textContent =
+      "파일을 읽지 못했어요. 파일 형식과 내용을 확인해 주세요.";
+  }
+}
+
+function exRenderYoutube() {
+  const list = data.expansion.youtube;
+  const picker = document.getElementById("exYoutubeMonthPicker");
+  const search = document.getElementById("exYoutubeSearch");
+
+  if (!picker) return;
+
+  if (!picker.value) {
+    picker.value = today().slice(0,7);
+  }
+
+  const month = picker.value;
+  const keyword = search ? search.value.trim().toLowerCase() : "";
+
+  const monthItems = list.filter(item =>
+    String(item.date || "").startsWith(month)
+  );
+
+  document.getElementById("exYoutubeTotal").textContent = list.length;
+  document.getElementById("exYoutubeMonth").textContent = monthItems.length;
+  document.getElementById("exYoutubeNotes").textContent =
+    list.filter(item => item.note && item.note.trim()).length;
+
+  const calendar = document.getElementById("exYoutubeCalendar");
+  const dayList = document.getElementById("exYoutubeDayList");
+  const first = new Date(month + "-01T12:00:00");
+  const year = first.getFullYear();
+  const monthIndex = first.getMonth();
+  const start = first.getDay();
+  const last = new Date(year,monthIndex + 1,0).getDate();
+
+  let calendarHTML = ["SUN","MON","TUE","WED","THU","FRI","SAT"]
+    .map(day => `<div class="ex-meta" style="text-align:center">${day}</div>`)
+    .join("");
+
+  for (let i=0;i<start;i++) {
+    calendarHTML += "<div></div>";
+  }
+
+  for (let day=1;day<=last;day++) {
+    const date = [
+      year,
+      String(monthIndex + 1).padStart(2,"0"),
+      String(day).padStart(2,"0")
+    ].join("-");
+
+    const count = list.filter(item => item.date === date).length;
+    const selected = exYoutubeSelectedDate === date;
+
+    calendarHTML += `
+      <button
+        class="ex-calendar-day ${count ? "has-video" : ""} ${selected ? "selected" : ""}"
+        onclick="exSelectYoutubeDate('${date}')">
+        ${day}
+        ${count ? `<small>${count}개</small>` : ""}
+      </button>
+    `;
+  }
+
+  calendar.innerHTML = calendarHTML;
+
+  const selectedItems = list.filter(item =>
+    item.date === exYoutubeSelectedDate
+  );
+
+  dayList.innerHTML = `
+    <h4>${esc(exYoutubeSelectedDate)} 시청 기록</h4>
+    ${
+      selectedItems.length
+        ? selectedItems.map(item => `
+          <div class="ex-meta">• ${esc(item.title)}</div>
+        `).join("")
+        : `<div class="ex-empty">이 날짜에는 저장된 영상이 없어요.</div>`
+    }
+  `;
+
+  const filtered = list.filter(item => {
+    const text = [
+      item.title,
+      item.channel,
+      item.note,
+      item.category
+    ].join(" ").toLowerCase();
+
+    return !keyword || text.includes(keyword);
+  });
+
+  const container = document.getElementById("exYoutubeList");
+
+  if (!filtered.length) {
+    container.innerHTML =
+      `<div class="ex-empty">아직 영상이 없거나 검색 결과가 없어요.</div>`;
+    return;
+  }
+
+  container.innerHTML = filtered.slice(0,150).map(item => `
+    <article class="ex-video-item">
+      <h4>${esc(item.title)}</h4>
+      <div class="ex-meta">
+        ${esc(item.date)} · ${esc(item.channel || "채널 정보 없음")}
+      </div>
+
+      <a href="${esc(item.link)}" target="_blank" rel="noopener noreferrer">
+        유튜브 영상 열기 ↗
+      </a>
+
+      <label>
+        나의 카테고리
+        <select id="exYtCategory_${item.id}">
+          ${["미분류","공부","자기계발","음악","브이로그","취미","엔터테인먼트","기타"]
+            .map(category => `
+              <option ${item.category === category ? "selected" : ""}>
+                ${category}
+              </option>
+            `).join("")}
+        </select>
+      </label>
+
+      <label>
+        나의 메모
+        <textarea
+          class="ex-video-note"
+          id="exYtNote_${item.id}"
+          placeholder="이 영상에서 기억하고 싶은 내용, 감상, 배운 점...">${esc(item.note || "")}</textarea>
+      </label>
+
+      <button onclick="exSaveYoutubeNote('${item.id}')">메모 저장</button>
+      <button onclick="exToggleYoutubeFavorite('${item.id}')">
+        ${item.favorite ? "★ 즐겨찾기 해제" : "☆ 즐겨찾기"}
+      </button>
+      <button onclick="exDeleteYoutube('${item.id}')">삭제</button>
+    </article>
+  `).join("");
+}
+
+function exSelectYoutubeDate(date) {
+  exYoutubeSelectedDate = date;
+  data.expansion.selectedYoutubeDate = date;
+  exSave();
+  exRenderYoutube();
+}
+
+function exSaveYoutubeNote(id) {
+  const item = data.expansion.youtube.find(x => x.id === id);
+  if (!item) return;
+
+  const note = document.getElementById("exYtNote_" + id);
+  const category = document.getElementById("exYtCategory_" + id);
+
+  item.note = note ? note.value : "";
+  item.category = category ? category.value : "미분류";
+
+  exSave();
+  exRenderYoutube();
+  alert("영상 메모를 저장했어요.");
+}
+
+function exToggleYoutubeFavorite(id) {
+  const item = data.expansion.youtube.find(x => x.id === id);
+  if (!item) return;
+
+  item.favorite = !item.favorite;
+  exSave();
+  exRenderYoutube();
+}
+
+function exDeleteYoutube(id) {
+  if (!confirm("이 영상 기록을 삭제할까요?")) return;
+
+  data.expansion.youtube =
+    data.expansion.youtube.filter(x => x.id !== id);
+
+  exSave();
+  exRenderYoutube();
+}
+
+
+/* ========================================
+   RIVAL SYSTEM
+======================================== */
+
+let exRivalDraftType = "living";
+
+const exRivalDescriptions = {
+  realistic:
+    "현실적인 친구 유형이에요. 일상과 관심사를 나누고 서로 다른 성격을 가진 친구처럼 설정해요.",
+  ideal:
+    "목표 달성을 위한 경쟁상대예요. 목표와 활동량을 비교하고 서로에게 동기를 주는 방향이에요.",
+  living:
+    "독자적인 일상을 가진 인물이에요. 성격과 관심사에 따라 매번 다른 일상과 사건을 생성해요.",
+  custom:
+    "모든 설정을 직접 정하는 자유 캐릭터예요. 나만의 인물과 관계를 만들어 보세요."
+};
+
+const exRivalEvents = [
+  "새로운 취미에 관심을 갖기 시작했다.",
+  "예전부터 미뤄 둔 목표를 다시 꺼내 들었다.",
+  "생각하지 못했던 분야에서 흥미로운 것을 발견했다.",
+  "오늘은 계획을 조금 바꾸고 쉬어 가기로 했다.",
+  "새로운 책이나 콘텐츠를 접하고 생각이 많아졌다.",
+  "작은 성취를 하나 이루었다.",
+  "다음 달에 해 보고 싶은 일을 새롭게 정했다.",
+  "친구와 이야기를 나누다가 새로운 아이디어를 얻었다.",
+  "최근 관심 있던 분야를 조금 더 깊게 알아보기 시작했다.",
+  "하던 일에서 예상치 못한 어려움을 만났지만 다른 방법을 찾아보기로 했다."
+];
+
+function exSetRivalType(type) {
+  exRivalDraftType = type;
+
+  const description =
+    document.getElementById("exRivalTypeDescription");
+
+  if (description) {
+    description.textContent = exRivalDescriptions[type];
+  }
+
+  document.querySelectorAll(".ex-type-card").forEach(button => {
+    button.style.borderColor = "var(--line)";
+  });
+
+  const index = {
+    realistic:0,
+    ideal:1,
+    living:2,
+    custom:3
+  }[type];
+
+  const buttons = document.querySelectorAll(".ex-type-card");
+
+  if (buttons[index]) {
+    buttons[index].style.borderColor = "var(--accent)";
+  }
+}
+
+function exCreateRival() {
+  const name = document.getElementById("exRivalName").value.trim();
+
+  if (!name) {
+    alert("캐릭터 이름을 입력해 주세요.");
+    return;
+  }
+
+  const rival = {
+    id: uid(),
+    name,
+    age: document.getElementById("exRivalAge").value.trim(),
+    type: exRivalDraftType,
+    personality: document.getElementById("exRivalPersonality").value.trim(),
+    interests: document.getElementById("exRivalInterests").value.trim(),
+    values: document.getElementById("exRivalValues").value.trim(),
+    lifestyle: document.getElementById("exRivalLifestyle").value.trim(),
+    strengths: document.getElementById("exRivalStrengths").value.trim(),
+    background: document.getElementById("exRivalBackground").value.trim(),
+    logs: [],
+    createdAt: today(),
+    relationship: "처음 만난 사이"
+  };
+
+  data.expansion.rivals.unshift(rival);
+  data.expansion.activeRivalId = rival.id;
+
+  exSave();
+  exRenderRival();
+
+  [
+    "exRivalName",
+    "exRivalAge",
+    "exRivalPersonality",
+    "exRivalInterests",
+    "exRivalValues",
+    "exRivalLifestyle",
+    "exRivalStrengths",
+    "exRivalBackground"
+  ].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+
+  alert("새로운 경쟁상대를 만들었어요!");
+}
+
+function exGetActiveRival() {
+  return data.expansion.rivals.find(
+    rival => rival.id === data.expansion.activeRivalId
+  );
+}
+
+function exSelectRival(id) {
+  data.expansion.activeRivalId = id;
+  exSave();
+  exRenderRival();
+}
+
+function exDeleteRival(id) {
+  if (!confirm("이 캐릭터와 저장된 일상을 삭제할까요?")) return;
+
+  data.expansion.rivals =
+    data.expansion.rivals.filter(rival => rival.id !== id);
+
+  if (data.expansion.activeRivalId === id) {
+    data.expansion.activeRivalId =
+      data.expansion.rivals.length
+        ? data.expansion.rivals[0].id
+        : "";
+  }
+
+  exSave();
+  exRenderRival();
+}
+
+function exSimulateRival() {
+  const rival = exGetActiveRival();
+
+  if (!rival) {
+    alert("먼저 경쟁상대를 만들어 주세요.");
+    return;
+  }
+
+  const activities = [
+    "관심 있는 분야를 공부했다.",
+    "새로운 책을 읽기 시작했다.",
+    "취미 활동에 시간을 보냈다.",
+    "하루 계획을 세우고 몇 가지 일을 실천했다.",
+    "친구와 이야기를 나누며 새로운 생각을 얻었다.",
+    "잠시 쉬면서 다음 목표를 생각했다.",
+    "최근 관심이 생긴 주제를 찾아봤다.",
+    "미뤄 두었던 작은 일을 마무리했다."
+  ];
+
+  const personality = (rival.personality || "").toLowerCase();
+  let activity = exRandom(activities);
+
+  if (/호기심|curious|탐구/.test(personality)) {
+    activity = exRandom([
+      "새로운 분야를 발견하고 관련 정보를 찾아보기 시작했다.",
+      "궁금했던 주제를 깊게 탐색했다.",
+      "새로운 취미를 시도해 보기로 했다."
+    ]);
+  }
+
+  if (/계획|성실|꼼꼼/.test(personality) && Math.random() < 0.6) {
+    activity = "세워 둔 계획을 확인하고 오늘 할 일을 차근차근 진행했다.";
+  }
+
+  if (/즉흥|자유|모험/.test(personality) && Math.random() < 0.6) {
+    activity = "원래 계획에 없던 새로운 활동을 해 보기로 했다.";
+  }
+
+  if (/승부욕|경쟁/.test(personality) && Math.random() < 0.6) {
+    activity = "자신이 세운 목표를 확인하고 한 단계 더 도전했다.";
+  }
+
+  const mood = exRandom([
+    "오늘은 꽤 의욕이 생기는 날이었다.",
+    "조금 느긋하게 보내고 싶은 하루였다.",
+    "새로운 것을 시도하고 싶은 기분이었다.",
+    "평소보다 집중이 잘되는 날이었다.",
+    "생각이 많았지만 나름대로 시간을 보냈다."
+  ]);
+
+  const log = {
+    id: uid(),
+    date: today(),
+    kind: "daily",
+    title: "오늘의 일상",
+    content: activity + " " + mood
+  };
+
+  rival.logs.unshift(log);
+  exSave();
+  exRenderRival();
+}
+
+function exRivalRandomEvent() {
+  const rival = exGetActiveRival();
+
+  if (!rival) {
+    alert("먼저 경쟁상대를 만들어 주세요.");
+    return;
+  }
+
+  const event = exRandom(exRivalEvents);
+
+  rival.logs.unshift({
+    id: uid(),
+    date: today(),
+    kind: "event",
+    title: "예상 밖의 사건",
+    content: event
+  });
+
+  exSave();
+  exRenderRival();
+}
+
+function exRenderRival() {
+  const list = document.getElementById("exRivalList");
+  if (!list) return;
+
+  const rivals = data.expansion.rivals;
+  const active = exGetActiveRival();
+
+  list.innerHTML = rivals.length
+    ? rivals.map(rival => `
+      <div class="ex-rival-item">
+        <h4>${esc(rival.name)}</h4>
+        <div class="ex-meta">
+          ${esc(rival.type.toUpperCase())} · 생성일 ${esc(rival.createdAt)}
+        </div>
+        <button onclick="exSelectRival('${rival.id}')">
+          ${active && active.id === rival.id ? "선택된 캐릭터" : "이 캐릭터 선택"}
+        </button>
+        <button onclick="exDeleteRival('${rival.id}')">삭제</button>
+      </div>
+    `).join("")
+    : `<div class="ex-empty">아직 만든 캐릭터가 없어요. 첫 번째 경쟁상대를 만들어 보세요.</div>`;
+
+  const name = document.getElementById("exActiveRivalName");
+  const type = document.getElementById("exActiveRivalType");
+  const profile = document.getElementById("exRivalProfile");
+  const daily = document.getElementById("exRivalDaily");
+  const history = document.getElementById("exRivalHistory");
+
+  if (!active) {
+    name.textContent = "아직 선택된 경쟁상대가 없어요.";
+    type.textContent = "NO RIVAL";
+    profile.innerHTML =
+      `<div class="ex-empty">캐릭터를 생성하거나 목록에서 선택해 주세요.</div>`;
+    daily.innerHTML = "";
+    history.innerHTML = "";
+    return;
+  }
+
+  name.textContent = active.name;
+  type.textContent = active.type.toUpperCase();
+
+  profile.innerHTML = `
+    <p><strong>나이대</strong> · ${esc(active.age || "미설정")}</p>
+    <p><strong>성격</strong> · ${esc(active.personality || "미설정")}</p>
+    <p><strong>관심사</strong> · ${esc(active.interests || "미설정")}</p>
+    <p><strong>가치관</strong> · ${esc(active.values || "미설정")}</p>
+    <p><strong>생활 패턴</strong> · ${esc(active.lifestyle || "미설정")}</p>
+    <p><strong>장점과 단점</strong> · ${esc(active.strengths || "미설정")}</p>
+    <p><strong>배경과 관계</strong> · ${esc(active.background || "미설정")}</p>
+    <p><strong>현재 관계</strong> · ${esc(active.relationship)}</p>
+  `;
+
+  const latest = active.logs[0];
+
+  daily.innerHTML = latest
+    ? `
+      <span class="ex-eyebrow">${esc(latest.date)} · ${esc(latest.title)}</span>
+      <p>${esc(latest.content)}</p>
+    `
+    : "아직 생성된 일상이 없어요. 오늘의 일상 버튼을 눌러 보세요.";
+
+  history.innerHTML = `
+    <h4>CHARACTER HISTORY</h4>
+    ${
+      active.logs.length
+        ? active.logs.slice(0,20).map(log => `
+          <div class="ex-video-item">
+            <strong>${esc(log.title)}</strong>
+            <div class="ex-meta">${esc(log.date)}</div>
+            <p>${esc(log.content)}</p>
+          </div>
+        `).join("")
+        : `<div class="ex-empty">캐릭터의 이야기가 이곳에 쌓여요.</div>`
+    }
+  `;
+}
+
+
+/* ========================================
+   EXECUTION SYSTEM
+======================================== */
+
+function exCreateGoal() {
+  const title = document.getElementById("exGoalTitle").value.trim();
+
+  if (!title) {
+    alert("목표 이름을 입력해 주세요.");
+    return;
+  }
+
+  const goal = {
+    id: uid(),
+    title,
+    category: document.getElementById("exGoalCategory").value,
+    deadline: document.getElementById("exGoalDeadline").value,
+    priority: document.getElementById("exGoalPriority").value,
+    reason: document.getElementById("exGoalReason").value.trim(),
+    criteria: document.getElementById("exGoalCriteria").value.trim(),
+    logs: [],
+    status: "active",
+    createdAt: today()
+  };
+
+  data.expansion.goals.unshift(goal);
+  exSave();
+  exRenderGoals();
+
+  [
+    "exGoalTitle",
+    "exGoalDeadline",
+    "exGoalReason",
+    "exGoalCriteria"
+  ].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+
+  alert("목표를 등록했어요!");
+}
+
+function exAddGoalLog(id) {
+  const goal = data.expansion.goals.find(x => x.id === id);
+  if (!goal) return;
+
+  const field = document.getElementById("exGoalLog_" + id);
+  const content = field ? field.value.trim() : "";
+
+  if (!content) {
+    alert("실행한 내용이나 증거를 입력해 주세요.");
+    return;
+  }
+
+  goal.logs.unshift({
+    id: uid(),
+    date: today(),
+    content
+  });
+
+  exSave();
+  exRenderGoals();
+}
+
+function exCompleteGoal(id) {
+  const goal = data.expansion.goals.find(x => x.id === id);
+  if (!goal) return;
+
+  if (!confirm("이 목표를 완료 처리할까요?")) return;
+
+  goal.status = "completed";
+  goal.completedAt = today();
+
+  exSave();
+  exRenderGoals();
+}
+
+function exDeleteGoal(id) {
+  if (!confirm("이 목표와 실행 기록을 삭제할까요?")) return;
+
+  data.expansion.goals =
+    data.expansion.goals.filter(x => x.id !== id);
+
+  exSave();
+  exRenderGoals();
+}
+
+function exRenderGoals() {
+  const goals = data.expansion.goals;
+  const active = goals.filter(x => x.status === "active");
+  const completed = goals.filter(x => x.status === "completed");
+  const logs = goals.reduce((sum,x) => sum + x.logs.length,0);
+
+  document.getElementById("exGoalActive").textContent = active.length;
+  document.getElementById("exGoalCompleted").textContent = completed.length;
+  document.getElementById("exGoalLogs").textContent = logs;
+
+  const container = document.getElementById("exGoalList");
+
+  if (!goals.length) {
+    container.innerHTML =
+      `<div class="ex-empty">첫 번째 목표를 등록해 보세요.</div>`;
+    return;
+  }
+
+  container.innerHTML = goals.map(goal => {
+    const progress = goal.status === "completed" ? 100 : 0;
+    const remaining = goal.deadline
+      ? Math.ceil(
+          (new Date(goal.deadline + "T23:59:59") - new Date()) /
+          86400000
+        )
+      : null;
+
+    return `
+      <article class="ex-goal-item">
+        <h4>${esc(goal.title)}</h4>
+        <div class="ex-meta">
+          ${esc(goal.category)} · 중요도 ${esc(goal.priority)}
+          · 등록일 ${esc(goal.createdAt)}
+        </div>
+
+        <p><strong>이유:</strong> ${esc(goal.reason || "미입력")}</p>
+        <p><strong>완료 기준:</strong> ${esc(goal.criteria || "미입력")}</p>
+        <p><strong>마감일:</strong> ${esc(goal.deadline || "미설정")}</p>
+
+        ${
+          remaining !== null && goal.status === "active"
+            ? `<p class="ex-meta">${remaining >= 0 ? `마감까지 ${remaining}일` : `마감일이 ${Math.abs(remaining)}일 지났어요.`}</p>`
+            : ""
+        }
+
+        <div class="ex-progress"><span style="width:${progress}%"></span></div>
+        <div class="ex-meta">
+          ${goal.status === "completed" ? "완료 · " + esc(goal.completedAt) : "진행 중"}
+          · 실행 기록 ${goal.logs.length}개
+        </div>
+
+        ${
+          goal.status === "active"
+            ? `
+              <label>
+                오늘 실행한 내용 / 증거
+                <textarea id="exGoalLog_${goal.id}" placeholder="무엇을 실행했는지, 어떤 결과가 있었는지 적어 주세요."></textarea>
+              </label>
+              <button onclick="exAddGoalLog('${goal.id}')">실행 기록 저장</button>
+              <button onclick="exCompleteGoal('${goal.id}')">목표 완료</button>
+            `
+            : ""
+        }
+
+        ${
+          goal.logs.length
+            ? goal.logs.map(log => `
+              <div class="ex-note">
+                <strong>${esc(log.date)}</strong>
+                <p>${esc(log.content)}</p>
+              </div>
+            `).join("")
+            : ""
+        }
+
+        <button onclick="exDeleteGoal('${goal.id}')">목표 삭제</button>
+      </article>
+    `;
+  }).join("");
+}
+
+
+/* ========================================
+   PROMPT LIBRARY
+======================================== */
+
+const exPromptPresets = [
+  {
+    id:"discover",
+    title:"AI GOAL DISCOVERY",
+    purpose:"목표를 정하지 못했을 때",
+    content:`너는 나의 목표 설계 파트너야.
+
+나는 무언가를 이루고 싶지만 아직 구체적인 목표를 정하지 못했어.
+
+먼저 나에게 한 번에 질문을 너무 많이 하지 말고, 한 가지씩 질문하면서 내가 관심 있는 분야와 원하는 변화를 파악해 줘.
+
+그다음 다음 내용을 함께 정리해 줘.
+
+1. 내가 관심을 가질 만한 목표 후보 5개
+2. 각 목표를 선택했을 때 얻을 수 있는 경험
+3. 현재 내 생활에서 실행 가능한 정도
+4. 목표별 첫 번째 행동
+5. 현실적인 마감일과 단계별 계획
+
+내가 직접 선택하도록 도와주고, 내가 선택하지 않은 목표를 강요하지 마.
+
+먼저 나에게 질문해 줘.`
+  },
+  {
+    id:"planner",
+    title:"AI ACTION PLANNER",
+    purpose:"목표는 있지만 계획이 없을 때",
+    content:`너는 나의 실행 계획 설계자야.
+
+목표: [목표 입력]
+마감일: [날짜 입력]
+현재 상황: [현재 상황 입력]
+사용 가능한 시간: [시간 입력]
+
+이 목표를 실제로 실행할 수 있도록 계획을 만들어 줘.
+
+1. 목표를 작은 작업으로 나누기
+2. 작업별 예상 소요 시간
+3. 가장 먼저 실행할 행동
+4. 하루 및 주간 실행 계획
+5. 완료 여부를 확인할 기준
+6. 예상되는 방해 요소와 대처 방법
+7. 계획을 지키지 못했을 때 수정하는 방법
+
+추상적인 응원보다는 실제 행동 중심으로 작성해 줘.
+
+마지막에는 오늘 바로 시작할 수 있는 가장 작은 행동을 하나 정해 줘.`
+  },
+  {
+    id:"problem",
+    title:"AI PROBLEM SOLVER",
+    purpose:"목표를 실행하다 막혔을 때",
+    content:`너는 나의 실행 문제 해결 파트너야.
+
+현재 목표: [목표]
+진행 상황: [진행 상황]
+막힌 부분: [어려움]
+남은 기간: [기간]
+
+현재 문제를 분석하고 해결 방법을 제안해 줘.
+
+1. 실행이 막힌 원인 후보
+2. 내가 통제할 수 있는 부분
+3. 목표를 더 작은 행동으로 나누는 방법
+4. 오늘 다시 시작할 수 있는 행동
+5. 같은 문제가 반복되지 않도록 하는 방법
+
+나를 비난하거나 무조건 격려하지 말고 현실적이고 구체적인 방법을 제안해 줘.`
+  },
+  {
+    id:"review",
+    title:"WEEKLY REVIEW",
+    purpose:"일주일의 실행을 돌아볼 때",
+    content:`너는 나의 주간 실행 기록 분석 파트너야.
+
+이번 주 목표: [목표]
+실제로 실행한 일: [실행 내용]
+실행하지 못한 일: [미실행 내용]
+이번 주에 느낀 점: [느낀 점]
+
+다음 항목을 정리해 줘.
+
+1. 이번 주에 실제로 해낸 일
+2. 잘 작동했던 실행 방식
+3. 실행을 방해한 요인
+4. 다음 주에 유지할 습관
+5. 다음 주에 바꿔 볼 방법
+6. 다음 주의 가장 중요한 행동 3개
+
+기록에 없는 성과를 만들어 내지 말고, 내가 적은 내용을 바탕으로 분석해 줘.`
+  }
+];
+
+async function exCopyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    alert("복사했어요! 원하는 AI 채팅창에 붙여 넣어 주세요.");
+  } catch (error) {
+    const box = document.createElement("textarea");
+    box.value = text;
+    box.style.position = "fixed";
+    box.style.left = "-9999px";
+    document.body.appendChild(box);
+    box.select();
+    document.execCommand("copy");
+    box.remove();
+    alert("복사했어요!");
+  }
+}
+
+function exCopyPreset(id) {
+  const prompt = exPromptPresets.find(x => x.id === id);
+  if (prompt) exCopyText(prompt.content);
+}
+
+function exSavePrompt() {
+  const title = document.getElementById("exPromptTitle").value.trim();
+  const content = document.getElementById("exPromptContent").value.trim();
+
+  if (!title || !content) {
+    alert("제목과 프롬프트 내용을 입력해 주세요.");
+    return;
+  }
+
+  data.expansion.prompts.unshift({
+    id: uid(),
+    title,
+    purpose: document.getElementById("exPromptPurpose").value.trim(),
+    content,
+    createdAt: today()
+  });
+
+  exSave();
+  exRenderPrompts();
+
+  document.getElementById("exPromptTitle").value = "";
+  document.getElementById("exPromptPurpose").value = "";
+  document.getElementById("exPromptContent").value = "";
+
+  alert("나만의 프롬프트를 저장했어요!");
+}
+
+function exCopyCustomPrompt(id) {
+  const prompt = data.expansion.prompts.find(x => x.id === id);
+  if (prompt) exCopyText(prompt.content);
+}
+
+function exDeletePrompt(id) {
+  if (!confirm("이 프롬프트를 삭제할까요?")) return;
+
+  data.expansion.prompts =
+    data.expansion.prompts.filter(x => x.id !== id);
+
+  exSave();
+  exRenderPrompts();
+}
+
+function exRenderPrompts() {
+  const presetContainer = document.getElementById("exPromptPresets");
+  const customContainer = document.getElementById("exCustomPromptList");
+
+  presetContainer.innerHTML = exPromptPresets.map(prompt => `
+    <div class="ex-prompt-item">
+      <h4>${esc(prompt.title)}</h4>
+      <div class="ex-meta">${esc(prompt.purpose)}</div>
+      <button onclick="exCopyPreset('${prompt.id}')">프롬프트 복사</button>
+    </div>
+  `).join("");
+
+  customContainer.innerHTML = data.expansion.prompts.length
+    ? data.expansion.prompts.map(prompt => `
+      <div class="ex-prompt-item">
+        <h4>${esc(prompt.title)}</h4>
+        <div class="ex-meta">
+          ${esc(prompt.purpose || "나만의 프롬프트")} · ${esc(prompt.createdAt)}
+        </div>
+        <p>${esc(prompt.content.slice(0,180))}${prompt.content.length > 180 ? "..." : ""}</p>
+        <button onclick="exCopyCustomPrompt('${prompt.id}')">복사</button>
+        <button onclick="exDeletePrompt('${prompt.id}')">삭제</button>
+      </div>
+    `).join("")
+    : `<div class="ex-empty">아직 저장한 프롬프트가 없어요.</div>`;
+}
+
+
+/* ========================================
+   AI RESULT ARCHIVE
+======================================== */
+
+function exSaveAIResult() {
+  const title = document.getElementById("exAIResultTitle").value.trim();
+  const content = document.getElementById("exAIResultContent").value.trim();
+
+  if (!title || !content) {
+    alert("제목과 내용을 입력해 주세요.");
+    return;
+  }
+
+  data.expansion.aiResults.unshift({
+    id: uid(),
+    title,
+    content,
+    createdAt: today()
+  });
+
+  exSave();
+  exRenderAIResults();
+
+  document.getElementById("exAIResultTitle").value = "";
+  document.getElementById("exAIResultContent").value = "";
+
+  alert("AI 결과를 저장했어요!");
+}
+
+function exDeleteAIResult(id) {
+  if (!confirm("이 AI 결과를 삭제할까요?")) return;
+
+  data.expansion.aiResults =
+    data.expansion.aiResults.filter(x => x.id !== id);
+
+  exSave();
+  exRenderAIResults();
+}
+
+function exRenderAIResults() {
+  const container = document.getElementById("exAIResultList");
+
+  container.innerHTML = data.expansion.aiResults.length
+    ? data.expansion.aiResults.map(item => `
+      <article class="ex-result-item">
+        <h4>${esc(item.title)}</h4>
+        <div class="ex-meta">${esc(item.createdAt)}</div>
+        <p>${esc(item.content.slice(0,500))}${item.content.length > 500 ? "..." : ""}</p>
+        <button onclick="exDeleteAIResult('${item.id}')">삭제</button>
+      </article>
+    `).join("")
+    : `<div class="ex-empty">저장된 AI 결과가 아직 없어요.</div>`;
+}
+
+
+/* ========================================
+   MAIN RENDER
+======================================== */
+
+function renderExpansion() {
+  exInitData();
+
+  exYoutubeSelectedDate =
+    data.expansion.selectedYoutubeDate || today();
+
+  exRenderYoutube();
+  exRenderRival();
+  exRenderGoals();
+  exRenderPrompts();
+  exRenderAIResults();
+
+  exSetRivalType(exRivalDraftType);
+}
+
+/* 새 페이지 데이터 초기화 */
+exInitData();
+
 gRender();
 </script>
 </body>
