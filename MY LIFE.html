@@ -4257,6 +4257,38 @@ select:focus {
   padding-top: 15px;
 }
 
+/* 날짜별 영상 카드 보관 영역 */
+.ex-day-list-head {
+  margin-bottom: 18px;
+}
+
+.ex-day-list-head h4 {
+  margin: 8px 0 5px;
+}
+
+.ex-day-list-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.ex-day-video-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  width: 100%;
+}
+
+.ex-day-video-grid .ex-video-item {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 760px) {
+  .ex-day-video-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 .ex-video-item,
 .ex-rival-item,
 .ex-goal-item,
@@ -18077,17 +18109,28 @@ function exRenderYoutubeCalendar(month, list) {
       String(b.watchedAt || "").localeCompare(String(a.watchedAt || ""))
     );
 
-  dayList.innerHTML = `
-    <h4>${esc(exYoutubeSelectedDate)} 시청 기록</h4>
-    ${
-      selectedItems.length
-        ? selectedItems.map(item => `
-          <div class="ex-meta">
-            • ${esc(item.watchedAt || item.date)} · ${esc(item.title)}
-          </div>
-        `).join("")
-        : `<div class="ex-empty">이 날짜에는 저장된 영상이 없어요.</div>`
-    }
+   dayList.innerHTML = `
+    <div class="ex-day-list-head">
+      <div>
+        <span class="ex-eyebrow">DAILY WATCH ARCHIVE</span>
+        <h4>${esc(exYoutubeSelectedDate)} 영상 기록</h4>
+        <p>이날 시청한 영상 ${selectedItems.length}개</p>
+      </div>
+    </div>
+
+    <div class="ex-day-video-grid">
+      ${
+        selectedItems.length
+          ? selectedItems.map(item =>
+              exYoutubeRenderItem(item)
+            ).join("")
+          : `
+            <div class="ex-empty">
+              이 날짜에는 저장된 영상이 없어요.
+            </div>
+          `
+      }
+    </div>
   `;
 }
 
