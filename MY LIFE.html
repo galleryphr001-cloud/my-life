@@ -19325,6 +19325,8 @@ let exYoutubeSelectedDate = today();
 let exYoutubePage = 0;
 let exYoutubePageSize = 50;
 let exYoutubeSelectedIds = new Set();
+let exYoutubeDayCategoryFilter = "all";
+let exYoutubeDayNotesOnly = false;
 let exYoutubeOpenEmbedId = "";
 
 /* 펼쳐진 영상 카드 ID 저장 */
@@ -19924,6 +19926,46 @@ status.textContent =
 }
 
 /* 날짜별 달력 */
+
+/* 날짜별 영상 필터 */
+
+function exYoutubeGetDateFilteredItems() {
+  const dayItems = data.expansion.youtube.filter(
+    item => item.date === exYoutubeSelectedDate
+  );
+
+  return dayItems.filter(item => {
+    const category = String(item.category || "미분류");
+    const hasNote = Boolean(item.note && item.note.trim());
+
+    const matchesCategory =
+      exYoutubeDayCategoryFilter === "all" ||
+      category === exYoutubeDayCategoryFilter;
+
+    const matchesNotes =
+      !exYoutubeDayNotesOnly || hasNote;
+
+    return matchesCategory && matchesNotes;
+  });
+}
+
+
+/* 날짜별 카테고리 필터 변경 */
+
+function exYoutubeSetDateCategory(value) {
+  exYoutubeDayCategoryFilter = value;
+  exRenderYoutube();
+}
+
+
+/* 날짜별 메모 필터 변경 */
+
+function exYoutubeSetDateNotesOnly(checked) {
+  exYoutubeDayNotesOnly = checked;
+  exRenderYoutube();
+}
+
+
 function exRenderYoutubeCalendar(month, list) {
   const calendar = document.getElementById("exYoutubeCalendar");
   const dayList = document.getElementById("exYoutubeDayList");
@@ -19968,31 +20010,87 @@ function exRenderYoutubeCalendar(month, list) {
 
   calendar.innerHTML = html;
 
-  const selectedItems = list
-    .filter(item => item.date === exYoutubeSelectedDate)
+  /* 현재 날짜의 전체 영상과 필터 결과 */
+
+  const allDayItems = list.filter(
+    item => item.date === exYoutubeSelectedDate
+  );
+
+  const selectedItems = exYoutubeGetDateFilteredItems()
     .sort((a, b) =>
       String(b.watchedAt || "").localeCompare(String(a.watchedAt || ""))
     );
 
-   dayList.innerHTML = `
+  /* 실제 저장된 카테고리 목록 */
+
+  const categories = Array.from(
+    new Set(
+      list.map(item => String(item.category || "미분류"))
+    )
+  ).sort((a, b) => a.localeCompare(b, "ko"));
+
+  const categoryOptions = [
+    `<option value="all">전체 카테고리</option>`,
+    ...categories.map(category => `
+      <option
+        value="${esc(category)}"
+        ${exYoutubeDayCategoryFilter === category ? "selected" : ""}>
+        ${esc(category)}
+      </option>
+    `)
+  ].join("");
+
+  const noVideos = allDayItems.length === 0;
+  const noResults = allDayItems.length > 0 && selectedItems.length === 0;
+
+  dayList.innerHTML = `
     <div class="ex-day-list-head">
       <div>
         <span class="ex-eyebrow">DAILY WATCH ARCHIVE</span>
         <h4>${esc(exYoutubeSelectedDate)} 영상 기록</h4>
-        <p>이날 시청한 영상 ${selectedItems.length}개</p>
+
+        <p>
+          필터 결과 ${selectedItems.length}개
+          · 이날 전체 ${allDayItems.length}개
+        </p>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+
+          <label style="display:flex;flex-direction:column;gap:5px">
+            <span class="small muted">카테고리 필터</span>
+
+            <select
+              onchange="exYoutubeSetDateCategory(this.value)"
+              style="min-width:160px">
+              ${categoryOptions}
+            </select>
+          </label>
+
+          <label style="display:flex;align-items:center;gap:7px;margin-top:20px">
+            <input
+              type="checkbox"
+              ${exYoutubeDayNotesOnly ? "checked" : ""}
+              onchange="exYoutubeSetDateNotesOnly(this.checked)"
+              style="width:18px;height:18px">
+
+            메모 있는 영상만
+          </label>
+
+        </div>
+
         <div class="ex-youtube-toolbar" style="margin-top:12px">
 
-  <button type="button"
-    onclick="exYoutubeToggleSelectedDate(true)">
-    이 날짜 영상 전체 선택
-  </button>
+          <button type="button"
+            onclick="exYoutubeToggleSelectedDate(true)">
+            필터 결과 전체 선택
+          </button>
 
-  <button type="button"
-    onclick="exYoutubeToggleSelectedDate(false)">
-    이 날짜 영상 선택 해제
-  </button>
+          <button type="button"
+            onclick="exYoutubeToggleSelectedDate(false)">
+            필터 결과 선택 해제
+          </button>
 
-</div>
+        </div>
       </div>
     </div>
 
@@ -20004,13 +20102,20 @@ function exRenderYoutubeCalendar(month, list) {
             ).join("")
           : `
             <div class="ex-empty">
-              이 날짜에는 저장된 영상이 없어요.
+              ${
+                noVideos
+                  ? "이 날짜에는 저장된 영상이 없어요."
+                  : noResults
+                    ? "현재 필터에 해당하는 영상이 없어요. 필터를 변경해 보세요."
+                    : "표시할 영상이 없어요."
+              }
             </div>
           `
       }
     </div>
   `;
 }
+
 
 /* 영상 한 개의 카드 만들기 */
 
@@ -20378,13 +20483,14 @@ function exSelectYoutubeDate(date) {
 
 /* 선택한 날짜의 영상 전체 선택 / 선택 해제 */
 
+
+/* 날짜별 필터 결과 전체 선택 / 선택 해제 */
+
 function exYoutubeToggleSelectedDate(checked) {
-  const targets = data.expansion.youtube.filter(
-    item => item.date === exYoutubeSelectedDate
-  );
+  const targets = exYoutubeGetDateFilteredItems();
 
   if (!targets.length) {
-    alert("선택한 날짜에는 영상 기록이 없어요.");
+    alert("현재 필터에 해당하는 영상이 없어요.");
     return;
   }
 
@@ -20398,6 +20504,7 @@ function exYoutubeToggleSelectedDate(checked) {
 
   exRenderYoutube();
 }
+
 
 /* 영상 선택 */
 function exYoutubeToggleOne(id, checked) {
