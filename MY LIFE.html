@@ -2081,6 +2081,261 @@ th{background:#f3f1e9;font-weight:500}
   }
 }
 
+/* =========================================
+   MY INNER WORLD — EXTRA FEATURES
+========================================= */
+
+.iw-extra {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.iw-extra-hero,
+.iw-extra-form,
+.iw-extra-card,
+.iw-extra-stat {
+  min-width: 0;
+  padding: 19px;
+  border: 1px solid var(--border, #e5e7e3);
+  border-radius: 14px;
+  background: var(--card, #fff);
+}
+
+.iw-extra-hero h2 {
+  margin: 0 0 8px;
+  font-size: 21px;
+}
+
+.iw-extra-hero p {
+  margin: 0;
+  color: var(--muted, #858b83);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.iw-extra-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 10px;
+}
+
+.iw-extra-stat span {
+  display: block;
+  color: var(--muted, #858b83);
+  font-size: 11px;
+}
+
+.iw-extra-stat strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 23px;
+}
+
+.iw-extra-form {
+  display: grid;
+  gap: 10px;
+}
+
+.iw-extra-form h3,
+.iw-extra-card h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.iw-extra-form label {
+  margin: 5px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.iw-extra-form input,
+.iw-extra-form textarea,
+.iw-extra-form select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid var(--border, #e5e7e3);
+  border-radius: 9px;
+  background: var(--bg, #fff);
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+}
+
+.iw-extra-form textarea {
+  min-height: 105px;
+  resize: vertical;
+  line-height: 1.8;
+}
+
+.iw-extra-form input:focus,
+.iw-extra-form textarea:focus,
+.iw-extra-form select:focus {
+  outline: 2px solid var(--accent, #687c69);
+  outline-offset: 1px;
+}
+
+.iw-extra-button {
+  padding: 9px 13px;
+  border: 1px solid var(--border, #e5e7e3);
+  border-radius: 9px;
+  background: var(--card, #fff);
+  color: inherit;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.iw-extra-button.primary {
+  background: var(--accent, #687c69);
+  color: white;
+  border-color: var(--accent, #687c69);
+}
+
+.iw-extra-button.danger {
+  color: #b45d5d;
+}
+
+.iw-extra-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.iw-extra-list {
+  display: grid;
+  gap: 10px;
+}
+
+.iw-extra-record {
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid var(--border, #e5e7e3);
+  border-radius: 11px;
+  background: var(--card, #fff);
+}
+
+.iw-extra-record h4 {
+  margin: 0 0 7px;
+  font-size: 14px;
+}
+
+.iw-extra-record p {
+  margin: 7px 0;
+  font-size: 12px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.iw-extra-meta {
+  color: var(--muted, #858b83);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.iw-extra-empty {
+  padding: 23px;
+  border: 1px dashed var(--border, #e5e7e3);
+  border-radius: 11px;
+  color: var(--muted, #858b83);
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.iw-extra-tag {
+  display: inline-block;
+  margin: 3px 4px 3px 0;
+  padding: 5px 8px;
+  border-radius: 20px;
+  background: var(--bg, #f1f3ed);
+  color: var(--accent, #687c69);
+  font-size: 10px;
+}
+
+.iw-extra-locked {
+  border-left: 3px solid #b9a57a;
+}
+
+.iw-extra-open {
+  border-left: 3px solid var(--accent, #687c69);
+}
+
+.iw-extra-memory {
+  padding: 24px;
+  border-radius: 13px;
+  background: var(--bg, #f1f3ed);
+  line-height: 1.9;
+}
+
+.iw-extra-memory h3 {
+  margin-top: 0;
+  font-size: 18px;
+}
+
+.iw-extra-memory p {
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.iw-extra-compare {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+}
+
+.iw-extra-compare > div {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--border, #e5e7e3);
+  border-radius: 10px;
+  background: var(--card, #fff);
+}
+
+.iw-extra-compare p {
+  font-size: 12px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.iw-extra-image {
+  display: block;
+  width: 100%;
+  max-height: 260px;
+  object-fit: cover;
+  border-radius: 9px;
+  margin-top: 10px;
+}
+
+.iw-extra-note {
+  color: var(--muted, #858b83);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+@media(max-width:700px) {
+  .iw-extra-stats {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .iw-extra-compare {
+    grid-template-columns: 1fr;
+  }
+
+  .iw-extra-hero,
+  .iw-extra-form,
+  .iw-extra-card,
+  .iw-extra-stat {
+    padding: 14px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -2767,9 +3022,10 @@ function initializeInnerWorldData() {
     interests: [],
     futureLetters: [],
     monthlyReflections: [],
-    timeline: [],
-    wordCollection: [],
-    personalityNotes: []
+	timeline: [],
+	wordCollection: [],
+	personalityNotes: [],
+	thenNow: []
   };
 
   if (!data.innerWorld || typeof data.innerWorld !== "object") {
@@ -6838,7 +7094,11 @@ const innerWorldTabs = [
   ["interests", "✧ 관심 지도"],
   ["letters", "💌 미래의 나"],
   ["monthly", "☾ 월간 회고"],
-  ["timeline", "⌛ 타임라인"]
+  ["timeline", "⌛ 타임라인"],
+  ["thenNow", "↔ THEN & NOW"],
+  ["randomMemory", "✨ 랜덤 추억"],
+  ["words", "✎ 단어 수집"],
+  ["personality", "♡ 나의 성격 노트"]
 ];
 
 function renderInnerWorld() {
@@ -6868,8 +7128,6 @@ function renderInnerWorld() {
   `;
 }
 
-
-
 function innerWorldRenderTab() {
   if (innerWorldCurrentTab === "dashboard") {
     return innerWorldDashboard();
@@ -6891,17 +7149,33 @@ function innerWorldRenderTab() {
     return innerWorldMoodDiary();
   }
 
-  const selected = innerWorldTabs.find(x => x[0] === innerWorldCurrentTab);
+  if ([
+    "interests",
+    "letters",
+    "monthly",
+    "timeline",
+    "thenNow",
+    "randomMemory",
+    "words",
+    "personality"
+  ].includes(innerWorldCurrentTab)) {
+    return innerWorldExtraRender(innerWorldCurrentTab);
+  }
+
+  const selected = innerWorldTabs.find(
+    x => x[0] === innerWorldCurrentTab
+  );
 
   return `
     <div class="inner-world-card">
       <h2>${selected ? selected[1] : "MY INNER WORLD"}</h2>
       <div class="inner-world-empty">
-        이 공간은 다음 제작 단계에서 완성할 예정이에요.
+        준비 중인 공간이에요.
       </div>
     </div>
   `;
 }
+
 
 function innerWorldDashboard() {
   const diaryCount = data.innerWorld.fiveYearDiary.length;
@@ -8479,6 +8753,838 @@ function innerWorldHabitToggleCheck(habitId, dateString) {
   saveData();
   renderInnerWorld();
 }
+
+/* =========================================
+   MY INNER WORLD — EXTRA FEATURES
+   INTEREST / LETTER / MONTHLY / TIMELINE
+   THEN & NOW / MEMORY / WORDS / PERSONALITY
+========================================= */
+
+let innerWorldExtraEditId = "";
+let innerWorldExtraMemory = null;
+let innerWorldExtraThenNowQuestion = "";
+
+/* 공통 안전 처리 */
+
+function innerWorldExtraEscape(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[char]));
+}
+
+function innerWorldExtraValue(id) {
+  const element = document.getElementById(id);
+  return element ? element.value.trim() : "";
+}
+
+function innerWorldExtraArray(tab) {
+  const map = {
+    interests:"interests",
+    letters:"futureLetters",
+    monthly:"monthlyReflections",
+    timeline:"timeline",
+    words:"wordCollection",
+    personality:"personalityNotes",
+    thenNow:"thenNow"
+  };
+
+  const key = map[tab];
+  if (!key) return [];
+
+  if (!Array.isArray(data.innerWorld[key])) {
+    data.innerWorld[key] = [];
+  }
+
+  return data.innerWorld[key];
+}
+
+function innerWorldExtraDateAdd(dateString, months) {
+  const date = new Date(dateString + "T12:00:00");
+  const originalDay = date.getDate();
+
+  date.setDate(1);
+  date.setMonth(date.getMonth() + months);
+
+  const lastDay = new Date(
+    date.getFullYear(),
+    date.getMonth() + 1,
+    0
+  ).getDate();
+
+  date.setDate(Math.min(originalDay,lastDay));
+
+  return [
+    date.getFullYear(),
+    String(date.getMonth()+1).padStart(2,"0"),
+    String(date.getDate()).padStart(2,"0")
+  ].join("-");
+}
+
+function innerWorldExtraMonthOptions() {
+  const now = new Date();
+  const result = [];
+
+  for (let i=0; i<24; i++) {
+    const date = new Date(
+      now.getFullYear(),
+      now.getMonth()-i,
+      1
+    );
+
+    result.push(
+      `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}`
+    );
+  }
+
+  return result;
+}
+
+/* 기능별 입력 항목 */
+
+const innerWorldExtraConfigs = {
+  interests: {
+    title:"INTEREST MAP ✧",
+    subtitle:"내가 좋아하는 것과 궁금한 것들을 모아 나만의 관심 지도를 만들어 보세요.",
+    array:"interests",
+    fields:[
+      {key:"title",label:"관심 분야 또는 주제",placeholder:"예: 심리학, 그림, 역사, 영화"},
+      {key:"category",label:"분류",type:"select",options:["예술·창작","과학·기술","인문·사회","문학·언어","음악·영상","생활·문화","자연·환경","기타"]},
+      {key:"reason",label:"이 분야에 관심을 갖게 된 이유",type:"textarea",placeholder:"어떤 계기로 좋아하게 되었나요?"},
+      {key:"known",label:"현재 알고 있는 것",type:"textarea",placeholder:"이미 알고 있거나 경험해 본 내용을 적어 보세요."},
+      {key:"next",label:"앞으로 더 알아보고 싶은 것",type:"textarea",placeholder:"다음에 탐구하고 싶은 주제"},
+      {key:"resources",label:"관련 자료와 활동",type:"textarea",placeholder:"책, 영상, 사이트, 전시, 활동 등"},
+      {key:"strength",label:"현재 관심 정도",type:"select",options:["가볍게 관심 있음","조금씩 알아가는 중","꾸준히 탐구 중","아주 좋아하는 분야"]}
+    ]
+  },
+
+  letters: {
+    title:"LETTER TO FUTURE ME 💌",
+    subtitle:"미래의 나에게 지금의 생각과 응원을 보내 보세요. 도착 날짜가 되면 편지를 열어볼 수 있어요.",
+    array:"futureLetters",
+    fields:[
+      {key:"title",label:"편지 제목",placeholder:"예: 1년 뒤의 나에게"},
+      {key:"revealDate",label:"편지를 열어볼 날짜",type:"date"},
+      {key:"message",label:"미래의 나에게 보내는 편지",type:"textarea",placeholder:"지금의 나의 일상, 생각, 바람, 응원을 자유롭게 적어 보세요."}
+    ]
+  },
+
+  monthly: {
+    title:"MONTHLY REFLECTION ☾",
+    subtitle:"한 달의 순간을 돌아보고, 다음 달에 가져가고 싶은 생각을 기록해요.",
+    array:"monthlyReflections",
+    fields:[
+      {key:"month",label:"회고할 달",type:"select",options:innerWorldExtraMonthOptions()},
+      {key:"highlight",label:"이번 달 가장 기억에 남는 순간",type:"textarea"},
+      {key:"thanks",label:"고마웠던 일과 사람",type:"textarea"},
+      {key:"learned",label:"이번 달 새롭게 알게 된 것",type:"textarea"},
+      {key:"difficult",label:"조금 어려웠거나 아쉬웠던 일",type:"textarea"},
+      {key:"proud",label:"이번 달의 나에게 칭찬해 주고 싶은 점",type:"textarea"},
+      {key:"next",label:"다음 달의 나에게 남기는 말",type:"textarea"}
+    ]
+  },
+
+  timeline: {
+    title:"MY LIFE TIMELINE ⌛",
+    subtitle:"기억하고 싶은 사건과 경험을 날짜순으로 모아 나만의 인생 연표를 만들어 보세요.",
+    array:"timeline",
+    fields:[
+      {key:"date",label:"날짜",type:"date"},
+      {key:"title",label:"기억의 제목",placeholder:"예: 새로운 취미를 시작한 날"},
+      {key:"category",label:"분류",type:"select",options:["학교·공부","가족","친구","여행","취미","창작","도전·경험","일상","기타"]},
+      {key:"story",label:"그날의 이야기",type:"textarea",placeholder:"무슨 일이 있었는지, 무엇을 기억하고 싶은지 적어 보세요."},
+      {key:"photo",label:"사진 주소 (선택)",type:"url",placeholder:"https://..."}
+    ]
+  },
+
+  words: {
+    title:"MY WORD COLLECTION ✎",
+    subtitle:"마음에 남은 단어와 문장, 표현을 모아 나만의 언어 서랍을 만들어 보세요.",
+    array:"wordCollection",
+    fields:[
+      {key:"word",label:"단어 또는 문장",type:"textarea",placeholder:"마음에 남은 표현을 적어 보세요."},
+      {key:"meaning",label:"뜻 또는 해석",type:"textarea"},
+      {key:"source",label:"어디에서 발견했나요?",placeholder:"책, 영화, 대화, 일상 등"},
+      {key:"reason",label:"이 표현이 마음에 든 이유",type:"textarea"}
+    ]
+  },
+
+  personality: {
+    title:"MY PERSONALITY NOTES ♡",
+    subtitle:"나에 대해 새롭게 발견한 점과 나만의 특징을 차곡차곡 기록해요.",
+    array:"personalityNotes",
+    fields:[
+      {key:"title",label:"발견한 나의 특징",placeholder:"예: 혼자 생각을 정리하는 시간을 좋아한다"},
+      {key:"category",label:"분류",type:"select",options:["성격","가치관","취향","강점","관심사","관계","생활 방식","새로운 발견","기타"]},
+      {key:"description",label:"자세한 내용",type:"textarea",placeholder:"이 특징에 대해 조금 더 자세히 적어 보세요."},
+      {key:"example",label:"이렇게 느꼈던 경험",type:"textarea",placeholder:"실제 경험이나 작은 사례를 적어 보세요."}
+    ]
+  }
+};
+
+/* 입력 폼 생성 */
+
+function innerWorldExtraForm(tab) {
+  const config = innerWorldExtraConfigs[tab];
+  const list = innerWorldExtraArray(tab);
+  const editing = list.find(item => item.id === innerWorldExtraEditId);
+
+  const fields = config.fields.map(field => {
+    const value = editing ? editing[field.key] || "" : "";
+
+    let input = "";
+
+    if (field.type === "textarea") {
+      input = `
+        <textarea
+          id="iwx_${field.key}"
+          maxlength="10000"
+          placeholder="${innerWorldExtraEscape(field.placeholder || "")}"
+        >${innerWorldExtraEscape(value)}</textarea>
+      `;
+    } else if (field.type === "select") {
+      input = `
+        <select id="iwx_${field.key}">
+          ${field.options.map(option => `
+            <option
+              value="${innerWorldExtraEscape(option)}"
+              ${value === option ? "selected" : ""}
+            >${innerWorldExtraEscape(option)}</option>
+          `).join("")}
+        </select>
+      `;
+    } else {
+      let defaultValue = value;
+
+      if (!editing && field.type === "date") {
+        defaultValue = today();
+      }
+
+      if (!editing && field.key === "month") {
+        defaultValue = today().slice(0,7);
+      }
+
+      input = `
+        <input
+          id="iwx_${field.key}"
+          type="${field.type || "text"}"
+          value="${innerWorldExtraEscape(defaultValue)}"
+          placeholder="${innerWorldExtraEscape(field.placeholder || "")}"
+          ${field.type === "date" ? "" : ""}
+        >
+      `;
+    }
+
+    return `
+      <label for="iwx_${field.key}">
+        ${innerWorldExtraEscape(field.label)}
+      </label>
+      ${input}
+    `;
+  }).join("");
+
+  return `
+    <div class="iw-extra-form">
+      <h3>${editing ? "기록 수정하기" : "새로운 기록 작성하기"}</h3>
+
+      ${fields}
+
+      <div class="iw-extra-actions">
+        <button
+          class="iw-extra-button primary"
+          onclick="innerWorldExtraSave('${tab}')"
+        >${editing ? "수정 내용 저장" : "기록 저장하기"}</button>
+
+        ${editing ? `
+          <button
+            class="iw-extra-button"
+            onclick="innerWorldExtraCancel('${tab}')"
+          >수정 취소</button>
+        ` : ""}
+      </div>
+    </div>
+  `;
+}
+
+/* 기록 저장 */
+
+function innerWorldExtraSave(tab) {
+  const config = innerWorldExtraConfigs[tab];
+  if (!config) return;
+
+  const list = innerWorldExtraArray(tab);
+  const editing = list.find(item => item.id === innerWorldExtraEditId);
+
+  const record = {
+    id:editing ? editing.id : uid(),
+    createdAt:editing ? editing.createdAt : today(),
+    updatedAt:today()
+  };
+
+  config.fields.forEach(field => {
+    record[field.key] = innerWorldExtraValue("iwx_" + field.key);
+  });
+
+  const required = {
+    interests:["title"],
+    letters:["title","revealDate","message"],
+    monthly:["month"],
+    timeline:["date","title","story"],
+    words:["word"],
+    personality:["title","description"]
+  };
+
+  const requiredKeys = required[tab] || [];
+
+  if (requiredKeys.some(key => !record[key])) {
+    alert("필수 항목을 입력해 주세요.");
+    return;
+  }
+
+  if (tab === "letters" && record.revealDate < today()) {
+    alert("편지를 열어볼 날짜는 오늘 이후로 설정해 주세요.");
+    return;
+  }
+
+  if (tab === "timeline" && record.date > today()) {
+    alert("타임라인에는 오늘까지의 기록을 저장해 주세요.");
+    return;
+  }
+
+  if (tab === "timeline" && record.photo) {
+    if (!/^https?:\/\//i.test(record.photo)) {
+      alert("사진 주소는 http:// 또는 https://로 시작해야 해요.");
+      return;
+    }
+  }
+
+  if (tab === "monthly") {
+    const duplicate = list.find(item =>
+      item.month === record.month && item.id !== record.id
+    );
+
+    if (duplicate) {
+      alert("해당 월의 회고가 이미 있어요. 기존 기록을 수정해 주세요.");
+      return;
+    }
+  }
+
+  if (editing) {
+    Object.assign(editing,record);
+  } else {
+    list.unshift(record);
+  }
+
+  innerWorldExtraEditId = "";
+  saveData();
+  renderInnerWorld();
+
+  alert("기록을 저장했어요. ♡");
+}
+
+/* 수정과 삭제 */
+
+function innerWorldExtraEdit(tab,id) {
+  innerWorldExtraEditId = id;
+  renderInnerWorld();
+
+  setTimeout(() => {
+    const form = document.querySelector(".iw-extra-form");
+    if (form) form.scrollIntoView({behavior:"smooth",block:"start"});
+  },0);
+}
+
+function innerWorldExtraCancel(tab) {
+  innerWorldExtraEditId = "";
+  renderInnerWorld();
+}
+
+function innerWorldExtraDelete(tab,id) {
+  const list = innerWorldExtraArray(tab);
+  const record = list.find(item => item.id === id);
+
+  if (!record) return;
+
+  if (!confirm("이 기록을 삭제할까요? 삭제한 내용은 되돌릴 수 없어요.")) {
+    return;
+  }
+
+  const index = list.findIndex(item => item.id === id);
+  if (index >= 0) list.splice(index,1);
+
+  if (innerWorldExtraEditId === id) {
+    innerWorldExtraEditId = "";
+  }
+
+  saveData();
+  renderInnerWorld();
+}
+
+/* 공통 기록 카드 */
+
+function innerWorldExtraRecordCard(tab,record) {
+  const config = innerWorldExtraConfigs[tab];
+
+  const titleKey = {
+    interests:"title",
+    letters:"title",
+    monthly:"month",
+    timeline:"title",
+    words:"word",
+    personality:"title"
+  }[tab];
+
+  const title = record[titleKey] || "제목 없는 기록";
+
+  const excluded = [
+    "id","createdAt","updatedAt","photo",
+    "message","story","reason","description",
+    "known","next","resources","meaning",
+    "example","highlight","thanks","learned",
+    "difficult","proud"
+  ];
+
+  const details = config.fields
+    .filter(field => !excluded.includes(field.key))
+    .map(field => record[field.key] ? `
+      <span class="iw-extra-tag">
+        ${innerWorldExtraEscape(record[field.key])}
+      </span>
+    ` : "")
+    .join("");
+
+  const textKeys = config.fields
+    .filter(field => [
+      "reason","known","next","resources","message",
+      "story","meaning","description","example",
+      "highlight","thanks","learned","difficult","proud"
+    ].includes(field.key));
+
+  const body = textKeys
+    .filter(field => record[field.key])
+    .map(field => `
+      <p><strong>${innerWorldExtraEscape(field.label)}</strong><br>
+      ${innerWorldExtraEscape(record[field.key])}</p>
+    `).join("");
+
+  const photo = tab === "timeline" && record.photo
+    ? `<a href="${innerWorldExtraEscape(record.photo)}" target="_blank" rel="noopener noreferrer">사진 링크 열기 ↗</a>`
+    : "";
+
+  return `
+    <div class="iw-extra-record">
+      <h4>${innerWorldExtraEscape(title)}</h4>
+
+      <div class="iw-extra-meta">
+        ${innerWorldExtraEscape(record.date || record.revealDate || record.createdAt || "")}
+      </div>
+
+      ${details}
+      ${body}
+      ${photo}
+
+      <div class="iw-extra-actions">
+        <button
+          class="iw-extra-button"
+          onclick="innerWorldExtraEdit('${tab}','${record.id}')"
+        >수정</button>
+
+        <button
+          class="iw-extra-button danger"
+          onclick="innerWorldExtraDelete('${tab}','${record.id}')"
+        >삭제</button>
+      </div>
+    </div>
+  `;
+}
+
+/* 각 메뉴의 기록 목록 */
+
+function innerWorldExtraList(tab) {
+  const list = innerWorldExtraArray(tab).slice();
+
+  if (tab === "timeline") {
+    list.sort((a,b) => (b.date || "").localeCompare(a.date || ""));
+  } else if (tab === "monthly") {
+    list.sort((a,b) => (b.month || "").localeCompare(a.month || ""));
+  } else {
+    list.sort((a,b) =>
+      (b.createdAt || "").localeCompare(a.createdAt || "")
+    );
+  }
+
+  if (!list.length) {
+    return `
+      <div class="iw-extra-empty">
+        아직 저장한 기록이 없어요.<br>
+        첫 번째 기록을 남겨 보세요. ♡
+      </div>
+    `;
+  }
+
+  if (tab === "letters") {
+    const opened = list.filter(item => item.revealDate <= today());
+    const locked = list.filter(item => item.revealDate > today());
+
+    return `
+      <h3>도착한 편지 · ${opened.length}</h3>
+
+      ${opened.length ? opened.map(item => `
+        <div class="iw-extra-record iw-extra-open">
+          <h4>💌 ${innerWorldExtraEscape(item.title)}</h4>
+          <div class="iw-extra-meta">
+            도착 날짜: ${innerWorldExtraEscape(item.revealDate)}
+          </div>
+          <p>${innerWorldExtraEscape(item.message)}</p>
+
+          <div class="iw-extra-actions">
+            <button class="iw-extra-button"
+              onclick="innerWorldExtraEdit('letters','${item.id}')">수정</button>
+            <button class="iw-extra-button danger"
+              onclick="innerWorldExtraDelete('letters','${item.id}')">삭제</button>
+          </div>
+        </div>
+      `).join("") : `
+        <div class="iw-extra-empty">
+          아직 도착한 편지가 없어요.
+        </div>
+      `}
+
+      <h3 style="margin-top:20px">미래에 열어볼 편지 · ${locked.length}</h3>
+
+      ${locked.length ? locked.map(item => `
+        <div class="iw-extra-record iw-extra-locked">
+          <h4>🔒 ${innerWorldExtraEscape(item.title)}</h4>
+          <div class="iw-extra-meta">
+            열어볼 날짜: ${innerWorldExtraEscape(item.revealDate)}
+          </div>
+          <p>아직 도착하지 않은 편지예요. 설정한 날짜가 되면 내용을 확인할 수 있어요.</p>
+
+          <div class="iw-extra-actions">
+            <button class="iw-extra-button"
+              onclick="innerWorldExtraEdit('letters','${item.id}')">수정</button>
+            <button class="iw-extra-button danger"
+              onclick="innerWorldExtraDelete('letters','${item.id}')">삭제</button>
+          </div>
+        </div>
+      `).join("") : `
+        <div class="iw-extra-empty">
+          기다리고 있는 편지가 없어요.
+        </div>
+      `}
+    `;
+  }
+
+  return `
+    <div class="iw-extra-list">
+      ${list.map(item => innerWorldExtraRecordCard(tab,item)).join("")}
+    </div>
+  `;
+}
+
+/* THEN & NOW */
+
+function innerWorldExtraThenNow() {
+  const answered = data.innerWorld.questionDiary || [];
+  const records = innerWorldExtraArray("thenNow");
+
+  const selected = answered.find(
+    item => item.questionId === innerWorldExtraThenNowQuestion
+  );
+
+  return `
+    <div class="iw-extra-hero">
+      <h2>THEN & NOW ↔</h2>
+      <p>예전에 답했던 질문에 다시 답해 보세요. 과거의 생각과 지금의 생각을 나란히 살펴볼 수 있어요.</p>
+    </div>
+
+    ${answered.length ? `
+      <div class="iw-extra-form">
+        <label>다시 답해 볼 질문</label>
+
+        <select
+          id="iwx_thenQuestion"
+          onchange="innerWorldExtraSelectThenNow(this.value)"
+        >
+          <option value="">질문을 선택해 주세요.</option>
+          ${answered.map(item => `
+            <option
+              value="${innerWorldExtraEscape(item.questionId)}"
+              ${innerWorldExtraThenNowQuestion === item.questionId ? "selected" : ""}
+            >
+              ${innerWorldExtraEscape(item.question)}
+            </option>
+          `).join("")}
+        </select>
+
+        ${selected ? `
+          <div class="iw-extra-compare">
+            <div>
+              <strong>THEN · 과거의 답변</strong>
+              <p>${innerWorldExtraEscape(selected.answer)}</p>
+              <span class="iw-extra-meta">${innerWorldExtraEscape(selected.date)}</span>
+            </div>
+
+            <div>
+              <strong>NOW · 지금의 답변</strong>
+              <textarea id="iwx_thenAnswer" placeholder="지금의 나는 이 질문에 어떻게 답할까요?"></textarea>
+            </div>
+          </div>
+
+          <button
+            class="iw-extra-button primary"
+            onclick="innerWorldExtraSaveThenNow('${innerWorldExtraEscape(selected.questionId)}')"
+          >현재 답변 저장하기</button>
+        ` : `
+          <p class="iw-extra-note">질문을 선택하면 예전 답변을 확인할 수 있어요.</p>
+        `}
+      </div>
+    ` : `
+      <div class="iw-extra-empty">
+        QUESTION DIARY에 답변한 질문이 생기면 이곳에서 과거와 현재를 비교할 수 있어요.
+      </div>
+    `}
+
+    <div class="iw-extra-card">
+      <h3>MY THEN & NOW ARCHIVE</h3>
+      ${records.length ? records.slice().reverse().map(item => `
+        <div class="iw-extra-record">
+          <h4>${innerWorldExtraEscape(item.question)}</h4>
+          <div class="iw-extra-compare">
+            <div>
+              <strong>THEN</strong>
+              <p>${innerWorldExtraEscape(item.oldAnswer)}</p>
+            </div>
+            <div>
+              <strong>NOW</strong>
+              <p>${innerWorldExtraEscape(item.newAnswer)}</p>
+            </div>
+          </div>
+          <div class="iw-extra-meta">${innerWorldExtraEscape(item.date)}</div>
+          <button class="iw-extra-button danger"
+            onclick="innerWorldExtraDelete('thenNow','${item.id}')">삭제</button>
+        </div>
+      `).join("") : `
+        <div class="iw-extra-empty">아직 비교 기록이 없어요.</div>
+      `}
+    </div>
+  `;
+}
+
+function innerWorldExtraSelectThenNow(id) {
+  innerWorldExtraThenNowQuestion = id;
+  renderInnerWorld();
+}
+
+function innerWorldExtraSaveThenNow(questionId) {
+  const old = data.innerWorld.questionDiary.find(
+    item => item.questionId === questionId
+  );
+
+  const input = document.getElementById("iwx_thenAnswer");
+  if (!old || !input) return;
+
+  const answer = input.value.trim();
+
+  if (!answer) {
+    alert("지금의 답변을 먼저 작성해 주세요.");
+    return;
+  }
+
+  const list = innerWorldExtraArray("thenNow");
+
+  list.push({
+    id:uid(),
+    questionId,
+    question:old.question,
+    oldAnswer:old.answer,
+    newAnswer:answer,
+    oldDate:old.date,
+    date:today()
+  });
+
+  saveData();
+  renderInnerWorld();
+  alert("과거와 현재의 답변을 저장했어요. ♡");
+}
+
+/* RANDOM MEMORY */
+
+function innerWorldExtraRandomMemory() {
+  const memories = [];
+
+  (data.innerWorld.fiveYearDiary || []).forEach(item => {
+    memories.push({
+      type:"FIVE YEAR DIARY",
+      date:item.date,
+      title:"5년 일기",
+      content:item.content || item.text || ""
+    });
+  });
+
+  (data.innerWorld.questionDiary || []).forEach(item => {
+    memories.push({
+      type:"QUESTION DIARY",
+      date:item.date,
+      title:item.question,
+      content:item.answer
+    });
+  });
+
+  (data.innerWorld.moods || []).forEach(item => {
+    memories.push({
+      type:"MOOD DIARY",
+      date:item.date,
+      title:"그날의 감정",
+      content:item.note || item.goodMoment || item.tomorrow || ""
+    });
+  });
+
+  (data.innerWorld.timeline || []).forEach(item => {
+    memories.push({
+      type:"LIFE TIMELINE",
+      date:item.date,
+      title:item.title,
+      content:item.story
+    });
+  });
+
+  (data.innerWorld.monthlyReflections || []).forEach(item => {
+    memories.push({
+      type:"MONTHLY REFLECTION",
+      date:item.month,
+      title:"월간 회고",
+      content:item.highlight || item.proud || item.next || ""
+    });
+  });
+
+  return memories.filter(item => item.content || item.title);
+}
+
+function innerWorldExtraDrawMemory() {
+  const memories = innerWorldExtraRandomMemory();
+
+  if (!memories.length) {
+    alert("아직 꺼내 볼 기록이 없어요. 먼저 일기를 작성해 주세요.");
+    return;
+  }
+
+  const previous = innerWorldExtraMemory;
+  let pool = memories;
+
+  if (memories.length > 1 && previous) {
+    pool = memories.filter(item =>
+      !(item.type === previous.type &&
+        item.date === previous.date &&
+        item.title === previous.title)
+    );
+  }
+
+  innerWorldExtraMemory = pool[
+    Math.floor(Math.random() * pool.length)
+  ];
+
+  renderInnerWorld();
+}
+
+/* 전체 화면 */
+
+function innerWorldExtraRender(tab) {
+  if (tab === "thenNow") {
+    return `
+      <div class="iw-extra">
+        ${innerWorldExtraThenNow()}
+      </div>
+    `;
+  }
+
+  if (tab === "randomMemory") {
+    const memory = innerWorldExtraMemory;
+
+    return `
+      <div class="iw-extra">
+        <div class="iw-extra-hero">
+          <h2>RANDOM MEMORY ✨</h2>
+          <p>내가 남긴 기록 중 하나를 무작위로 꺼내 보는 작은 기억 상자예요.</p>
+        </div>
+
+        <div class="iw-extra-card">
+          ${memory ? `
+            <div class="iw-extra-memory">
+              <div class="iw-extra-meta">
+                ${innerWorldExtraEscape(memory.type)} ·
+                ${innerWorldExtraEscape(memory.date)}
+              </div>
+              <h3>${innerWorldExtraEscape(memory.title)}</h3>
+              <p>${innerWorldExtraEscape(memory.content)}</p>
+            </div>
+          ` : `
+            <div class="iw-extra-empty">
+              버튼을 눌러 나의 기억 하나를 꺼내 보세요. ♡
+            </div>
+          `}
+
+          <div class="iw-extra-actions">
+            <button class="iw-extra-button primary"
+              onclick="innerWorldExtraDrawMemory()">
+              ${memory ? "다른 기억 꺼내기" : "랜덤 기억 열어보기"}
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  const config = innerWorldExtraConfigs[tab];
+  if (!config) return "";
+
+  const list = innerWorldExtraArray(tab);
+
+  return `
+    <div class="iw-extra">
+
+      <div class="iw-extra-hero">
+        <h2>${config.title}</h2>
+        <p>${config.subtitle}</p>
+      </div>
+
+      <div class="iw-extra-stats">
+        <div class="iw-extra-stat">
+          <span>MY RECORDS</span>
+          <strong>${list.length}</strong>
+        </div>
+
+        <div class="iw-extra-stat">
+          <span>CREATED</span>
+          <strong>${list.filter(item => item.createdAt).length}</strong>
+        </div>
+
+        <div class="iw-extra-stat">
+          <span>TODAY</span>
+          <strong>${today().slice(5)}</strong>
+        </div>
+      </div>
+
+      ${innerWorldExtraForm(tab)}
+
+      <div class="iw-extra-card">
+        <h3>MY ARCHIVE · ${list.length}</h3>
+        ${innerWorldExtraList(tab)}
+      </div>
+
+    </div>
+  `;
+}
+
+/* 초기 데이터 안전 확인 */
+
+if (!Array.isArray(data.innerWorld.thenNow)) {
+  data.innerWorld.thenNow = [];
+}
+
 
 /* ========================================
    MY INNER WORLD — MOOD & EMOTION DIARY
