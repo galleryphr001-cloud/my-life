@@ -3909,11 +3909,27 @@ select:focus {
 
   /* 하단 메뉴 */
   .mobile-bottom-nav {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 1002;
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    z-index: 9999 !important;
+
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+
+    padding: 8px 7px calc(8px + env(safe-area-inset-bottom));
+
+    background: rgba(255, 254, 250, 0.97);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -4px 18px rgba(40, 40, 30, 0.06);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    pointer-events: auto;
+    touch-action: manipulation;
 
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -3940,6 +3956,9 @@ select:focus {
     width: 100%;
     min-width: 0;
     min-height: 48px;
+    
+    pointer-events: auto;
+    touch-action: manipulation;
 
     padding: 5px 2px;
     margin: 0;
@@ -5140,16 +5159,33 @@ function showPage(name) {
   if(name==="beyondgrowth")renderBeyondGrowth();
   if(name==="traveluniverse")renderTravelUniverse();
 }
-document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
-function addRecord(category,title,content,extra={}){
+/* 메뉴 버튼 클릭 이벤트 */
+document.querySelectorAll(".nav-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    showPage(button.dataset.page);
+  });
+});
+
 /* ESC 키로 모바일 메뉴 닫기 */
 document.addEventListener("keydown", function(event) {
   if (event.key === "Escape") {
     closeMobileMenu();
   }
 });
- data.records.unshift({id:uid(),category,title,date:today(),content,created:new Date().toISOString(),...extra});
- saveData();refresh();
+
+/* 기록 추가 */
+function addRecord(category,title,content,extra={}){
+  data.records.unshift({
+    id:uid(),
+    category,
+    title,
+    date:today(),
+    content,
+    created:new Date().toISOString(),
+    ...extra
+  });
+  saveData();
+  refresh();
 }
 function deleteRecord(id){if(confirm("이 기록을 삭제할까요?")){data.records=data.records.filter(x=>x.id!==id);saveData();refresh();}}
 
