@@ -6438,6 +6438,12 @@ const defaultData={
  works:[],challenges:[],prompts:[],media:[],categories:["식단","운동","피부 관리","공부","작가노트","챌린지","일상"],
  memo:"",displayName:"MY LIFE",accent:"#687c69",pom:{sessions:0,minutes:0}
 };
+
+if (typeof window.structuredClone !== "function") {
+  window.structuredClone = value =>
+    JSON.parse(JSON.stringify(value));
+}
+
 let data=loadData();
 
 /* ========================================
