@@ -1,0 +1,2389 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY LIFE — Personal Life Archive</title>
+<style>
+:root{
+  --bg:#f5f3ed;--paper:#fffefa;--ink:#292923;--muted:#88877e;
+  --line:#dedbd1;--accent:#687c69;--soft:#e9ede6;--danger:#a45e54;
+  --serif:Georgia,"Noto Serif KR",serif;
+  --sans:"Pretendard","Noto Sans KR",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:1500px;margin:auto;padding:24px}
+.topbar{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--ink);padding:8px 0 20px;gap:20px}
+.brand{font: bold 34px var(--serif);letter-spacing:-1.5px}
+.brand small{display:block;font:10px var(--sans);letter-spacing:3px;color:var(--muted);margin-top:5px}
+.top-date{color:var(--muted);text-align:right;font-size:12px;line-height:1.8}
+.layout{display:grid;grid-template-columns:215px minmax(0,1fr);gap:28px;margin-top:24px}
+.sidebar{border-right:1px solid var(--line);padding-right:20px}
+.nav-label{font-size:10px;letter-spacing:2px;color:var(--muted);margin:18px 0 9px}
+.nav-btn{display:block;width:100%;border:0;background:transparent;text-align:left;padding:10px 12px;color:#55554e;border-radius:4px;margin:2px 0}
+.nav-btn:hover,.nav-btn.active{background:var(--soft);color:var(--ink)}
+.main{min-width:0}
+.page-head{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid var(--line);padding:8px 0 18px;margin-bottom:22px;gap:12px}
+.page-head h1{font:30px var(--serif);font-weight:normal;margin:0}
+.page-head p{margin:7px 0 0;color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--paper);border:1px solid var(--line);padding:18px;min-width:0}
+.card h3{font:18px var(--serif);font-weight:normal;margin:0 0 13px}
+.card p{line-height:1.7}
+.muted{color:var(--muted)}
+.small{font-size:11px}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+label{display:block;font-size:12px;color:#68685f;margin:10px 0 6px}
+input,textarea,select{width:100%;border:1px solid var(--line);background:#fff;padding:10px;color:var(--ink);border-radius:3px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+textarea{min-height:95px;resize:vertical;line-height:1.6}
+button.primary,.primary{background:var(--ink);color:white;border:1px solid var(--ink);padding:10px 15px;border-radius:3px}
+button.secondary{background:transparent;border:1px solid var(--line);padding:9px 13px;color:var(--ink);border-radius:3px}
+button.danger{background:transparent;border:1px solid #d7b9b3;color:var(--danger);padding:8px 11px;border-radius:3px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.row{display:flex;gap:10px;align-items:center}
+.row>*{flex:1;min-width:0}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{border:1px solid var(--line);padding:12px;background:#fff}
+.item-top{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.item h4{margin:0 0 5px;font-size:14px}
+.item p{white-space:pre-wrap;line-height:1.65;margin:8px 0 0}
+.tag{display:inline-block;background:var(--soft);padding:4px 7px;font-size:10px;margin:2px;color:#536451}
+.stat{font:26px var(--serif);margin:8px 0}
+.progress{height:6px;background:#e9e7df;margin:9px 0}
+.progress span{display:block;height:100%;background:var(--accent);width:0}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{border:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}
+th{background:#f3f1e9;font-weight:500}
+.day-cell{min-height:65px}
+.prompt-box{background:#f7f6f0;border:1px solid var(--line);padding:14px;white-space:pre-wrap;line-height:1.7;font-size:12px;max-height:360px;overflow:auto}
+.hidden{display:none!important}
+.notice{background:#f2f0e8;border-left:3px solid var(--accent);padding:11px 13px;line-height:1.7;font-size:12px;margin:12px 0}
+.checkline{display:flex;gap:9px;align-items:center;margin:9px 0}
+.checkline input{width:auto}
+.checkline label{margin:0}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.calendar-day{background:#fff;border:1px solid var(--line);min-height:90px;padding:7px;font-size:11px}
+.calendar-day strong{display:block;margin-bottom:5px}
+.calendar-day.today{border:1px solid var(--accent);background:var(--soft)}
+.timer{font:56px var(--serif);text-align:center;margin:20px 0}
+.timer-mode{text-align:center;color:var(--muted);letter-spacing:2px;font-size:11px}
+.media-preview{max-width:100%;max-height:320px;display:block;margin-top:12px}
+.footer{border-top:1px solid var(--line);margin-top:35px;padding:16px 0;color:var(--muted);font-size:10px;letter-spacing:1px}
+@media(max-width:850px){
+ .app{padding:14px}.layout{grid-template-columns:1fr;gap:14px}
+ .sidebar{border-right:0;border-bottom:1px solid var(--line);padding:0 0 12px}
+ .nav-wrap{display:flex;overflow-x:auto;gap:4px}
+ .nav-label{display:none}.nav-btn{white-space:nowrap;width:auto;padding:9px}
+ .grid,.grid.three{grid-template-columns:1fr}
+ .brand{font-size:28px}.page-head h1{font-size:25px}
+}
+
+/* Recipe Book Accordion */
+.recipe-accordion {
+  border: 1px solid var(--line);
+  background: #fffefa;
+  margin-bottom: 9px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.recipe-accordion summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.recipe-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.recipe-accordion summary:hover {
+  background: #f5f4ed;
+}
+
+.recipe-number {
+  font: 10px var(--serif);
+  letter-spacing: 1.5px;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 5px;
+}
+
+.recipe-title {
+  font: 17px var(--serif);
+}
+
+.recipe-arrow {
+  color: var(--muted);
+  transition: transform .2s;
+}
+
+.recipe-accordion[open] .recipe-arrow {
+  transform: rotate(180deg);
+}
+
+.recipe-content {
+  padding: 0 14px 15px;
+  border-top: 1px solid var(--line);
+  line-height: 1.8;
+}
+
+.recipe-content h4 {
+  font-size: 12px;
+  font-weight: 600;
+  margin: 14px 0 5px;
+}
+
+.recipe-content p {
+  white-space: pre-wrap;
+  margin: 0;
+  font-size: 12px;
+  color: #66665e;
+}
+
+.growth-card{margin-top:18px}
+.growth-card h2{font:20px var(--serif);margin:0 0 7px}
+.growth-card label{display:block;margin:14px 0 6px;font-size:12px;color:var(--muted)}
+.growth-card textarea{min-height:75px}
+.growth-card .actions{margin-top:12px}
+.growth-stat{background:var(--soft);padding:17px;border-radius:4px;display:flex;flex-direction:column;gap:9px}
+.growth-stat span{font-size:11px;color:var(--muted)}
+.growth-stat strong{font:22px var(--serif);color:var(--accent)}
+.growth-mission-box{background:var(--soft);padding:24px;text-align:center;margin-top:14px;border-radius:4px}
+.growth-mission-box h3{font:20px var(--serif);margin:15px 0}
+.growth-table-wrap{overflow-x:auto;margin-top:14px}
+.growth-table{border-collapse:collapse;width:100%;min-width:600px;font-size:11px}
+.growth-table th,.growth-table td{border:1px solid var(--line);padding:7px;text-align:center}
+.growth-table th{background:var(--soft);font-weight:600}
+.growth-table td button{border:0;background:transparent;color:var(--accent);padding:5px}
+.growth-table td button.checked{background:var(--accent);color:white;border-radius:3px}
+.growth-item{padding:13px 0;border-bottom:1px solid var(--line)}
+.growth-item:last-child{border-bottom:0}
+.growth-item-title{font-weight:600;margin-bottom:5px}
+.growth-item-meta{font-size:11px;color:var(--muted);margin-bottom:7px}
+.growth-item-content{font-size:12px;line-height:1.7;white-space:pre-wrap;color:#66665e}
+.growth-item-actions{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.growth-item-actions button{font-size:11px;padding:5px 9px}
+.growth-progress{height:7px;background:var(--line);border-radius:10px;overflow:hidden;margin:9px 0}
+.growth-progress span{display:block;height:100%;background:var(--accent)}
+.growth-step{display:flex;align-items:center;gap:7px;margin:7px 0;font-size:12px}
+.growth-step input{width:auto}
+.growth-empty{font-size:12px;color:var(--muted);padding:15px 0}
+@media(max-width:700px){
+ .growth-card{padding:15px}
+ .growth-stat{padding:12px}
+ .growth-stat strong{font-size:18px}
+ .growth-mission-box{padding:17px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand">MY LIFE<small>PERSONAL LIFE ARCHIVE · EST. 2026</small></div>
+  <div class="top-date" id="todayLabel"></div>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+  <div class="nav-label">MAIN</div>
+  <div class="nav-wrap">
+    <button class="nav-btn active" data-page="home">⌂　HOME</button>
+    <button class="nav-btn" data-page="calendar">▦　CALENDAR</button>
+    <button class="nav-btn" data-page="records">▤　ALL RECORDS</button>
+  </div>
+  <div class="nav-label">MY ROUTINE</div>
+  <div class="nav-wrap">
+    <button class="nav-btn" data-page="meal">01　MEAL</button>
+    <button class="nav-btn" data-page="fitness">02　FITNESS & SKIN</button>
+    <button class="nav-btn" data-page="study">03　STUDY</button>
+    <button class="nav-btn" data-page="writer">04　WRITER'S NOTE</button>
+    <button class="nav-btn" data-page="challenge">05　CHALLENGE</button>
+  </div>
+  <div class="nav-label">MY GROWTH</div>
+<div class="nav-wrap">
+  <button class="nav-btn" data-page="growth">✦　GROWTH ARCHIVE</button>
+</div>
+<div class="nav-label">MY LIFE ARCHIVE</div>
+<div class="nav-wrap">
+  <button class="nav-btn" data-page="lifearchive">✧　LIFE ARCHIVE</button>
+</div>
+  <div class="nav-label">TOOLS</div>
+  <div class="nav-wrap">
+    <button class="nav-btn" data-page="pomodoro">◷　POMODORO</button>
+    <button class="nav-btn" data-page="camera">◎　CAMERA & ALBUM</button>
+    <button class="nav-btn" data-page="prompts">✳　AI STUDIO</button>
+    <button class="nav-btn" data-page="settings">⚙　SETTINGS</button>
+  </div>
+</aside>
+
+<main class="main">
+<section id="page-home" class="page">
+ <div class="page-head"><div><h1>My Dashboard</h1><p>오늘의 기록과 나의 일상을 한눈에.</p></div><span class="muted small">YOUR DAILY ARCHIVE</span></div>
+ <div class="grid three">
+  <div class="card"><span class="muted small">TOTAL RECORDS</span><div class="stat" id="statRecords">0</div><span class="small muted">저장된 전체 기록</span></div>
+  <div class="card"><span class="muted small">STUDY TIME</span><div class="stat" id="statStudy">0분</div><span class="small muted">누적 공부 시간</span></div>
+  <div class="card"><span class="muted small">CHALLENGES</span><div class="stat" id="statChallenges">0</div><span class="small muted">진행 중인 챌린지</span></div>
+ </div>
+ <div class="grid" style="margin-top:16px">
+  <div class="card"><h3>Today's Checklist</h3>
+   <div class="row"><input id="quickTask" placeholder="오늘 할 일 추가하기"><button class="primary" onclick="addTask()">추가</button></div>
+   <div id="taskList" class="list" style="margin-top:12px"></div>
+  </div>
+  <div class="card"><h3>Quick Memo</h3>
+   <textarea id="quickMemo" placeholder="오늘의 생각, 기억하고 싶은 것..."></textarea>
+   <div class="actions"><button class="primary" onclick="saveQuickMemo()">메모 저장</button></div>
+   <p class="small muted" id="memoSaved"></p>
+  </div>
+  <div class="card"><h3>Recent Records</h3><div id="recentRecords" class="list"></div></div>
+  <div class="card"><h3>Weekly Overview</h3><p class="muted small">이번 주에 쌓인 기록을 확인해 보세요.</p><div id="weeklyOverview"></div></div>
+ </div>
+</section>
+
+<section id="page-calendar" class="page hidden">
+ <div class="page-head"><div><h1>Calendar</h1><p>일정과 기록을 날짜별로 정리해요.</p></div></div>
+ <div class="card">
+  <div class="row"><button class="secondary" onclick="changeMonth(-1)">← 이전</button><h3 id="calendarTitle" style="text-align:center;margin:0"></h3><button class="secondary" onclick="changeMonth(1)">다음 →</button></div>
+  <div id="calendarGrid" class="calendar-grid" style="margin-top:15px"></div>
+<div id="calendarSelected" class="card" style="margin-top:14px;background:#f7f6f0">
+  <h3 id="calendarSelectedTitle">날짜를 선택해 주세요.</h3>
+  <div id="calendarSelectedRecords" class="list">
+    <p class="small muted">달력에서 날짜를 누르면 해당 날짜의 기록이 표시됩니다.</p>
+  </div>
+</div>
+
+ </div>
+ <div class="card" style="margin-top:16px">
+  <h3>일정 추가</h3>
+  <div class="row"><div><label>날짜</label><input type="date" id="eventDate"></div><div><label>일정</label><input id="eventTitle" placeholder="예: 요가 수업"></div></div>
+  <label>메모</label><input id="eventMemo" placeholder="장소, 준비물 등">
+  <button class="primary" onclick="addEvent()">일정 저장</button>
+  <div id="eventList" class="list" style="margin-top:14px"></div>
+ </div>
+</section>
+
+<section id="page-records" class="page hidden">
+ <div class="page-head"><div><h1>All Records</h1><p>모든 기록을 검색하고 관리해요.</p></div></div>
+ <div class="card">
+<div class="row">
+  <input id="recordSearch" placeholder="제목, 내용, 태그 검색..." oninput="renderAllRecords()">
+  <select id="recordFilter" onchange="renderAllRecords()">
+    <option value="">전체 카테고리</option>
+  </select>
+</div>
+<div class="row" style="margin-top:9px">
+  <div>
+    <label>기록 날짜로 검색</label>
+    <input type="date" id="recordDateSearch" onchange="renderAllRecords()">
+  </div>
+  <button class="secondary" style="align-self:end" onclick="document.getElementById('recordDateSearch').value='';renderAllRecords()">날짜 초기화</button>
+</div>
+
+<div id="recordEditPanel" class="card hidden" style="margin-top:16px">
+  <h3>기록 편집</h3>
+  <input type="hidden" id="editRecordId">
+
+  <label>제목</label>
+  <input id="editRecordTitle">
+
+  <label>카테고리</label>
+  <input id="editRecordCategory">
+
+  <label>날짜</label>
+  <input type="date" id="editRecordDate">
+
+  <label>내용</label>
+  <textarea id="editRecordContent"></textarea>
+
+  <hr>
+  <h3>첨부 자료</h3>
+
+  <label>사진 첨부</label>
+  <input type="file" id="editRecordImage" accept="image/*">
+
+  <label>일반 링크</label>
+  <input id="editRecordLink" type="url" placeholder="https://...">
+
+  <label>링크 이름</label>
+  <input id="editRecordLinkName" placeholder="예: 참고 자료">
+
+  <label>유튜브 주소</label>
+  <input id="editRecordYoutube" type="url" placeholder="https://www.youtube.com/watch?v=...">
+
+  <div id="editRecordAttachments" class="list" style="margin-top:12px"></div>
+
+  <div class="actions">
+    <button class="primary" onclick="saveEditedRecord()">수정 내용 저장</button>
+    <button class="secondary" onclick="closeRecordEditor()">취소</button>
+  </div>
+</div>
+
+  <div id="allRecords" class="list" style="margin-top:14px"></div>
+ </div>
+</section>
+<section id="page-growth" class="page hidden">
+  <div class="page-head">
+    <div>
+      <h1>My Growth Archive</h1>
+      <p>조금씩 쌓아 가는 나의 성장 기록.</p>
+    </div>
+    <span class="muted small">BECOMING MYSELF</span>
+  </div>
+
+  <div class="grid three">
+    <div class="card">
+      <span class="small muted">ACTIVE GOALS</span>
+      <div class="stat" id="growthGoalCount">0</div>
+      <span class="small muted">진행 중인 목표</span>
+    </div>
+    <div class="card">
+      <span class="small muted">HABIT CHECKS</span>
+      <div class="stat" id="growthHabitCount">0</div>
+      <span class="small muted">이번 달 습관 실천</span>
+    </div>
+    <div class="card">
+      <span class="small muted">COMPLETED MISSIONS</span>
+      <div class="stat" id="growthMissionCount">0</div>
+      <span class="small muted">완료한 성장 미션</span>
+    </div>
+  </div>
+
+  <!-- 01 목표 관리 -->
+  <div class="card growth-card">
+    <h2>01. Goal Management</h2>
+    <p class="small muted">장기 목표를 작은 실천으로 나누어 관리해요.</p>
+    <div class="grid two">
+      <div>
+        <label>목표 이름</label>
+        <input id="gGoalTitle" placeholder="예: 영어 실력 향상">
+      </div>
+      <div>
+        <label>목표 분야</label>
+        <select id="gGoalCategory">
+          <option>학업</option><option>건강</option><option>취미</option>
+          <option>자기계발</option><option>인간관계</option><option>기타</option>
+        </select>
+      </div>
+      <div>
+        <label>시작일</label>
+        <input id="gGoalStart" type="date">
+      </div>
+      <div>
+        <label>목표일</label>
+        <input id="gGoalEnd" type="date">
+      </div>
+    </div>
+    <label>목표를 세운 이유</label>
+    <textarea id="gGoalReason" placeholder="이 목표를 이루고 싶은 이유를 적어 보세요."></textarea>
+    <label>세부 실천 항목 (줄마다 하나씩)</label>
+    <textarea id="gGoalSteps" placeholder="매일 영어 단어 10개 외우기&#10;일주일에 한 번 영어 글쓰기"></textarea>
+    <div class="actions"><button class="primary" onclick="gAddGoal()">목표 추가</button></div>
+    <div id="gGoalList" class="list"></div>
+  </div>
+
+  <!-- 02 습관 트래커 -->
+  <div class="card growth-card">
+    <h2>02. Habit Tracker</h2>
+    <p class="small muted">매일의 작은 습관을 체크해 보세요. 실천하지 못한 날이 있어도 괜찮아요.</p>
+    <div class="row">
+      <input id="gHabitTitle" placeholder="새로운 습관 (예: 책 읽기)">
+      <button class="primary" onclick="gAddHabit()">습관 추가</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="secondary" onclick="gChangeHabitMonth(-1)">← 이전 달</button>
+      <strong id="gHabitMonth"></strong>
+      <button class="secondary" onclick="gChangeHabitMonth(1)">다음 달 →</button>
+    </div>
+    <div id="gHabitTable" class="growth-table-wrap"></div>
+  </div>
+
+  <!-- 03 회고 -->
+  <div class="card growth-card">
+    <h2>03. Reflection</h2>
+    <p class="small muted">잘한 일과 아쉬웠던 일을 돌아보고 다음을 계획해요.</p>
+    <div class="grid two">
+      <div>
+        <label>회고 종류</label>
+        <select id="gReviewType"><option value="weekly">주간 회고</option><option value="monthly">월간 회고</option></select>
+      </div>
+      <div>
+        <label>회고 날짜</label>
+        <input id="gReviewDate" type="date">
+      </div>
+    </div>
+    <label>이번 기간에 잘한 점</label>
+    <textarea id="gReviewGood" placeholder="작더라도 잘해 낸 일을 적어 보세요."></textarea>
+    <label>아쉬웠던 점과 배운 점</label>
+    <textarea id="gReviewLearn" placeholder="다음에는 어떻게 해 보면 좋을까요?"></textarea>
+    <label>다음 기간에 해 보고 싶은 것</label>
+    <textarea id="gReviewNext" placeholder="다음 주 또는 다음 달의 계획"></textarea>
+    <div class="actions"><button class="primary" onclick="gAddReview()">회고 저장</button></div>
+    <div id="gReviewList" class="list"></div>
+  </div>
+
+  <!-- 04 독서 노트 -->
+  <div class="card growth-card">
+    <h2>04. Reading Notes</h2>
+    <p class="small muted">읽은 책과 기억하고 싶은 문장, 생각을 모아 둬요.</p>
+    <div class="grid two">
+      <div><label>책 제목</label><input id="gBookTitle" placeholder="책 제목"></div>
+      <div><label>작가</label><input id="gBookAuthor" placeholder="작가 이름"></div>
+      <div><label>읽은 날짜</label><input id="gBookDate" type="date"></div>
+      <div><label>읽은 상태</label><select id="gBookStatus"><option>읽는 중</option><option>완독</option><option>읽고 싶은 책</option></select></div>
+    </div>
+    <label>기억하고 싶은 내용</label>
+    <textarea id="gBookQuote" placeholder="책에서 인상 깊었던 내용이나 문장"></textarea>
+    <label>나의 생각</label>
+    <textarea id="gBookThought" placeholder="이 책을 읽고 새롭게 생각하게 된 점"></textarea>
+    <div class="actions"><button class="primary" onclick="gAddBook()">독서 노트 저장</button></div>
+    <div id="gBookList" class="list"></div>
+  </div>
+
+  <!-- 05 지식 아카이브 -->
+  <div class="card growth-card">
+    <h2>05. Knowledge Archive</h2>
+    <p class="small muted">공부하거나 새롭게 알게 된 내용을 나만의 지식으로 정리해요.</p>
+    <div class="grid two">
+      <div><label>제목</label><input id="gKnowledgeTitle" placeholder="정리할 내용의 제목"></div>
+      <div><label>분야</label><input id="gKnowledgeCategory" placeholder="예: 과학, 역사, 심리학"></div>
+    </div>
+    <label>핵심 내용</label>
+    <textarea id="gKnowledgeContent" placeholder="새롭게 알게 된 내용을 정리해 보세요."></textarea>
+    <label>출처 또는 참고 링크 (선택)</label>
+    <input id="gKnowledgeSource" placeholder="https://">
+    <div class="actions"><button class="primary" onclick="gAddKnowledge()">지식 저장</button></div>
+    <div id="gKnowledgeList" class="list"></div>
+  </div>
+
+  <!-- 06 성장 통계 -->
+  <div class="card growth-card">
+    <h2>06. Growth Statistics</h2>
+    <p class="small muted">내가 쌓아 온 활동을 숫자로 확인해요.</p>
+    <div class="grid three">
+      <div class="growth-stat"><span>총 공부 시간</span><strong id="gStatStudy">0분</strong></div>
+      <div class="growth-stat"><span>독서 노트</span><strong id="gStatBooks">0권</strong></div>
+      <div class="growth-stat"><span>완료한 목표</span><strong id="gStatGoals">0개</strong></div>
+      <div class="growth-stat"><span>습관 실천 횟수</span><strong id="gStatHabits">0회</strong></div>
+      <div class="growth-stat"><span>지식 아카이브</span><strong id="gStatKnowledge">0개</strong></div>
+      <div class="growth-stat"><span>완료한 버킷리스트</span><strong id="gStatBucket">0개</strong></div>
+    </div>
+    <p class="small muted" id="gGrowthMessage">기록이 쌓이면 나의 성장 흐름을 확인할 수 있어요.</p>
+  </div>
+
+  <!-- 07 루틴 관리 -->
+  <div class="card growth-card">
+    <h2>07. Routine Manager</h2>
+    <p class="small muted">아침, 저녁, 공부 시간 등 나만의 루틴을 만들어 봐요.</p>
+    <div class="grid two">
+      <div><label>루틴 이름</label><input id="gRoutineTitle" placeholder="예: 아침 루틴"></div>
+      <div><label>루틴 구분</label><select id="gRoutineType"><option>아침</option><option>저녁</option><option>공부</option><option>주말</option><option>기타</option></select></div>
+    </div>
+    <label>실천 순서 (줄마다 하나씩)</label>
+    <textarea id="gRoutineSteps" placeholder="물 마시기&#10;오늘 할 일 확인하기&#10;책 읽기"></textarea>
+    <div class="actions"><button class="primary" onclick="gAddRoutine()">루틴 저장</button></div>
+    <div id="gRoutineList" class="list"></div>
+  </div>
+
+  <!-- 08 버킷리스트 -->
+  <div class="card growth-card">
+    <h2>08. Bucket List</h2>
+    <p class="small muted">언젠가 해 보고 싶은 일과 경험을 기록해요.</p>
+    <div class="row">
+      <input id="gBucketTitle" placeholder="해 보고 싶은 일">
+      <button class="primary" onclick="gAddBucket()">추가</button>
+    </div>
+    <div id="gBucketList" class="list"></div>
+  </div>
+
+  <!-- 09 컨디션 기록 -->
+  <div class="card growth-card">
+    <h2>09. Daily Condition</h2>
+    <p class="small muted">오늘의 기분과 컨디션을 가볍게 기록해요. 좋고 나쁨을 평가할 필요는 없어요.</p>
+    <div class="grid two">
+      <div><label>날짜</label><input id="gMoodDate" type="date"></div>
+      <div><label>오늘의 기분</label>
+        <select id="gMoodFeeling"><option>아주 좋음</option><option>좋음</option><option>보통</option><option>조금 지침</option><option>쉬고 싶음</option></select>
+      </div>
+      <div><label>에너지 상태</label>
+        <select id="gMoodEnergy"><option>여유로움</option><option>평범함</option><option>조금 피곤함</option><option>휴식이 필요함</option></select>
+      </div>
+      <div><label>오늘의 한마디</label><input id="gMoodMemo" placeholder="오늘 나에게 해 주고 싶은 말"></div>
+    </div>
+    <div class="actions"><button class="primary" onclick="gAddMood()">컨디션 저장</button></div>
+    <div id="gMoodList" class="list"></div>
+  </div>
+
+  <!-- 10 랜덤 미션 -->
+  <div class="card growth-card">
+    <h2>10. Random Growth Mission</h2>
+    <p class="small muted">무엇부터 할지 모르겠다면 오늘의 작은 미션을 뽑아 보세요.</p>
+    <div class="growth-mission-box">
+      <div class="small muted">TODAY'S MISSION</div>
+      <h3 id="gMissionText">버튼을 눌러 오늘의 미션을 뽑아 보세요!</h3>
+      <div class="actions">
+        <button class="primary" onclick="gDrawMission()">미션 뽑기</button>
+        <button class="secondary" onclick="gCompleteMission()">미션 완료</button>
+      </div>
+    </div>
+    <div id="gMissionList" class="list"></div>
+  </div>
+</section>
+<section id="page-meal" class="page hidden">
+<section id="page-lifearchive" class="page hidden">
+  <div class="page-head">
+    <div>
+      <h1>My Life Archive</h1>
+      <p>나라는 사람의 취향, 기억, 경험과 시간을 모으는 공간.</p>
+    </div>
+    <span class="muted small">MY PERSONAL STORY</span>
+  </div>
+
+  <div id="lifeArchiveDashboard"></div>
+  <div id="lifeArchiveModules" class="grid"></div>
+  <div id="lifeArchiveRandom"></div>
+</section>
+ <div class="page-head"><div><h1>Meal & Recipe</h1><p>식사 기록, 냉장고 재료, 나만의 레시피북.</p></div></div>
+ <div class="notice">식사 시간을 규칙적으로 관리하고, 다양한 식품을 골고루 먹는 습관을 기록해 보세요. 음식 기록은 섭취를 제한하거나 식사를 거르기 위한 도구가 아니에요.</div>
+ <div class="grid">
+  <div class="card"><h3>식사 기록</h3>
+   <label>식사 구분</label><select id="mealType"><option>아침</option><option>점심</option><option>저녁</option><option>간식</option></select>
+   <label>날짜와 시간</label><input type="datetime-local" id="mealTime">
+   <label>먹은 음식</label><textarea id="mealFood" placeholder="음식과 대략적인 내용을 적어주세요."></textarea>
+   <label>식사 후 컨디션 (선택)</label><input id="mealMood" placeholder="예: 든든함, 편안함">
+   <button class="primary" onclick="saveMeal()">식사 기록 저장</button>
+  </div>
+  <div class="card"><h3>냉장고 재료</h3>
+   <textarea id="fridgeItems" placeholder="예: 두부, 달걀, 우유, 버섯, 양파..."></textarea>
+   <button class="primary" onclick="saveFridge()">재료 저장</button>
+   <p class="small muted">재료가 없으면 비워둬도 돼요.</p>
+   <hr><h3>나의 레시피북</h3><div id="recipeList" class="list"></div>
+  </div>
+  <div class="card"><h3>레시피 저장</h3>
+   <label>레시피 이름</label><input id="recipeName" placeholder="예: 두부 달걀 덮밥">
+   <label>재료</label><textarea id="recipeIngredients" placeholder="재료와 분량"></textarea>
+   <label>조리 순서</label><textarea id="recipeSteps" placeholder="1. ...&#10;2. ..."></textarea>
+   <label>나만의 메모</label><textarea id="recipeMemo" placeholder="다음에 바꿔보고 싶은 점"></textarea>
+   <button class="primary" onclick="saveRecipe()">레시피 저장</button>
+  </div>
+  <div class="card"><h3>이번 주 식단표</h3>
+   <div id="mealWeek"></div>
+   <button class="secondary" onclick="makeMealWeek()">이번 주 식단표 만들기</button>
+  </div>
+ </div>
+ <div class="card" style="margin-top:16px"><h3>식단 AI 프롬프트</h3>
+  <label>먹고 싶은 메뉴</label><input id="pMealMenu" placeholder="예: 참치 주먹밥, 두부 파스타">
+  <label>사용할 재료 / 냉장고 재료</label><textarea id="pMealFridge" placeholder="사용하고 싶은 재료를 입력하세요. 비워둬도 됩니다."></textarea>
+  <label>알레르기·식품 선호·기타 요청</label><input id="pMealEtc" placeholder="예: 매운 음식 제외, 유제품 제외 등">
+  <div class="actions"><button class="primary" onclick="generatePrompt('recipe')">상세 레시피 프롬프트 만들기</button><button class="secondary" onclick="generatePrompt('mealplan')">주간 식단표 프롬프트</button><button class="secondary" onclick="generatePrompt('shopping')">장보기 목록 프롬프트</button></div>
+  <div id="mealPrompt" class="prompt-box hidden" style="margin-top:12px"></div>
+  <div class="actions"><button class="secondary" onclick="copyPrompt('mealPrompt')">프롬프트 복사</button><button class="secondary" onclick="editPrompt('mealPrompt')">직접 수정</button><button class="secondary" onclick="savePromptFrom('mealPrompt')">프롬프트 보관</button></div>
+ </div>
+ <div class="card" style="margin-top:16px"><h3>이번 주 식단 준비 — 일요일 체크</h3>
+  <div id="sundayTasks"></div>
+ </div>
+</section>
+
+<section id="page-fitness" class="page hidden">
+ <div class="page-head"><div><h1>Fitness & Skin</h1><p>운동 루틴과 피부 상태를 기록해요.</p></div></div>
+ <div class="grid">
+  <div class="card"><h3>운동 기록</h3>
+   <label>운동 날짜</label><input type="date" id="exerciseDate">
+   <label>운동 종류</label><select id="exerciseType"><option>요가</option><option>필라테스</option><option>스트레칭</option><option>근력 운동</option><option>유산소</option><option>산책</option><option>기타</option></select>
+   <label>운동 시간 (분)</label><input type="number" id="exerciseMinutes" min="0" placeholder="예: 30">
+   <label>오늘의 컨디션</label><input id="exerciseMood" placeholder="예: 몸이 가벼움, 피곤함">
+   <label>메모</label><textarea id="exerciseMemo"></textarea>
+   <button class="primary" onclick="saveExercise()">운동 기록 저장</button>
+  </div>
+  <div class="card"><h3>피부 관리 일지</h3>
+   <label>날짜</label><input type="date" id="skinDate">
+   <label>관리 항목</label><input id="skinType" placeholder="예: 보습, 자외선 차단, 세안">
+   <label>피부 상태</label><input id="skinCondition" placeholder="예: 건조함, 편안함, 붉어짐">
+   <label>사용한 제품 / 메모</label><textarea id="skinMemo"></textarea>
+   <button class="primary" onclick="saveSkin()">피부 기록 저장</button>
+  </div>
+  <div class="card"><h3>주간 운동 시간표</h3>
+   <div class="row"><input id="scheduleDay" placeholder="요일 (예: 월요일)"><input id="scheduleTime" placeholder="시간 (예: 18:00)"></div>
+   <input id="scheduleClass" placeholder="수업 / 운동 종류 (예: 필라테스)">
+   <button class="primary" onclick="addSchedule()">시간표에 추가</button>
+   <div id="fitnessSchedule" style="margin-top:14px"></div>
+  </div>
+  <div class="card"><h3>운동 AI 시간표 프롬프트</h3>
+   <label>운동 가능한 요일과 시간</label><textarea id="pExerciseTime" placeholder="예: 월·수·금 저녁 7시, 주말 오전"></textarea>
+   <label>선호하는 운동</label><textarea id="pExerciseType" placeholder="예: 요가, 필라테스, 걷기, 가벼운 근력 운동"></textarea>
+   <label>목표와 주의할 점</label><textarea id="pExerciseGoal" placeholder="예: 자세와 유연성, 기초 체력 향상. 운동 경험과 컨디션을 고려해 주세요."></textarea>
+   <button class="primary" onclick="generatePrompt('exercise')">시간표 프롬프트 생성</button>
+   <div id="exercisePrompt" class="prompt-box hidden" style="margin-top:12px"></div>
+   <div class="actions"><button class="secondary" onclick="copyPrompt('exercisePrompt')">복사</button><button class="secondary" onclick="editPrompt('exercisePrompt')">수정</button><button class="secondary" onclick="savePromptFrom('exercisePrompt')">보관</button></div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:16px"><h3>나의 관리 항목</h3>
+  <p class="small muted">건강한 자세, 근력, 유연성, 피부 상태 등 스스로 관리하고 싶은 항목을 추가하세요.</p>
+  <div class="row"><input id="careItem" placeholder="예: 목·어깨 스트레칭"><button class="primary" onclick="addCareItem()">항목 추가</button></div>
+  <div id="careList" class="list" style="margin-top:12px"></div>
+ </div>
+</section>
+
+<section id="page-study" class="page hidden">
+ <div class="page-head"><div><h1>Study Archive</h1><p>공부한 내용을 기록하고 반복 학습을 관리해요.</p></div></div>
+ <div class="grid">
+  <div class="card"><h3>공부 기록</h3>
+   <label>공부 모드</label><select id="studyMode"><option>일반 공부</option><option>임용 공부</option></select>
+   <label>과목</label><input id="studySubject" placeholder="예: 교육학, 영어, 심리학">
+   <label>오늘 공부한 내용</label><textarea id="studyContent" placeholder="오늘 학습한 범위와 핵심 내용을 적어주세요."></textarea>
+   <label>공부 시간 (분)</label><input type="number" id="studyMinutes" min="0" placeholder="예: 60">
+   <button class="primary" onclick="saveStudy()">공부 기록 저장</button>
+  </div>
+  <div class="card"><h3>회독 · 복습 카운터</h3>
+   <label>과목 / 학습 내용</label><input id="reviewName" placeholder="예: 교육학 1장">
+   <div class="grid">
+    <div><label>회독</label><div class="row"><button class="secondary" onclick="changeCounter('round',-1)">−</button><strong id="roundCount">0</strong><button class="secondary" onclick="changeCounter('round',1)">+</button></div></div>
+    <div><label>암기</label><div class="row"><button class="secondary" onclick="changeCounter('memorize',-1)">−</button><strong id="memorizeCount">0</strong><button class="secondary" onclick="changeCounter('memorize',1)">+</button></div></div>
+    <div><label>문제 풀이</label><div class="row"><button class="secondary" onclick="changeCounter('quiz',-1)">−</button><strong id="quizCount">0</strong><button class="secondary" onclick="changeCounter('quiz',1)">+</button></div></div>
+   </div>
+   <button class="primary" onclick="saveReview()">복습 기록 저장</button>
+  </div>
+  <div class="card"><h3>녹음 파일</h3>
+   <label>공부 녹음 파일 첨부</label><input type="file" id="studyAudio" accept="audio/*">
+   <label>녹음 제목</label><input id="audioTitle" placeholder="예: 교육학 개념 정리">
+   <button class="primary" onclick="saveAudio()">파일 기록 저장</button>
+   <p class="small muted">녹음 파일은 기기의 파일 선택 창에서 첨부할 수 있어요.</p>
+  </div>
+  <div class="card"><h3>공부 통계</h3><div class="stat" id="studyTotal">0분</div><p class="small muted">저장된 공부 기록의 누적 시간</p><div id="studyHistory" class="list"></div></div>
+ </div>
+</section>
+
+<section id="page-writer" class="page hidden">
+ <div class="page-head"><div><h1>Writer's Note</h1><p>작품과 아이디어를 모아두는 나만의 서랍.</p></div></div>
+ <div class="grid">
+  <div class="card"><h3>작품 추가</h3>
+   <label>작품 제목</label><input id="workTitle" placeholder="작품 제목">
+   <label>장르 / 상태</label><div class="row"><input id="workGenre" placeholder="장르"><select id="workStatus"><option>구상 중</option><option>집필 중</option><option>수정 중</option><option>완성</option></select></div>
+   <label>작품 소개 / 메모</label><textarea id="workMemo"></textarea>
+   <button class="primary" onclick="saveWork()">작품 저장</button>
+  </div>
+  <div class="card"><h3>작품 체크리스트</h3>
+   <select id="workSelect"></select>
+   <div class="row"><input id="workTask" placeholder="작업할 내용"><button class="primary" onclick="addWorkTask()">추가</button></div>
+   <div id="workTaskList" class="list" style="margin-top:12px"></div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:16px"><h3>My Works</h3><div id="workList" class="list"></div></div>
+</section>
+
+<section id="page-challenge" class="page hidden">
+ <div class="page-head"><div><h1>Challenge</h1><p>나만의 기간과 목표로 작은 도전을 시작해요.</p></div></div>
+ <div class="grid">
+  <div class="card"><h3>새로운 챌린지</h3>
+   <label>챌린지 이름</label><input id="challengeName" placeholder="예: 매일 독서하기">
+   <div class="row"><div><label>시작일</label><input type="date" id="challengeStart"></div><div><label>기간 (일)</label><input type="number" id="challengeDays" value="30" min="1" max="365"></div></div>
+   <label>목표와 세부 항목 (줄마다 하나씩)</label><textarea id="challengeItems" placeholder="매일 20분 독서&#10;읽은 내용 3줄 기록&#10;일주일에 한 번 감상 정리"></textarea>
+   <button class="primary" onclick="saveChallenge()">챌린지 만들기</button>
+  </div>
+  <div class="card"><h3>AI 챌린지 프롬프트</h3>
+   <label>도전하고 싶은 목표</label><input id="pChallengeGoal" placeholder="예: 독서 습관 만들기">
+   <label>기간</label><input id="pChallengeDays" placeholder="예: 30일">
+   <label>현재 상황과 원하는 난이도</label><textarea id="pChallengeEtc" placeholder="예: 초보자, 부담스럽지 않게 시작하고 싶어요."></textarea>
+   <button class="primary" onclick="generatePrompt('challenge')">프롬프트 만들기</button>
+   <div id="challengePrompt" class="prompt-box hidden" style="margin-top:12px"></div>
+   <div class="actions"><button class="secondary" onclick="copyPrompt('challengePrompt')">복사</button><button class="secondary" onclick="editPrompt('challengePrompt')">수정</button><button class="secondary" onclick="savePromptFrom('challengePrompt')">보관</button></div>
+  </div>
+ </div>
+ <div id="challengeList" class="list" style="margin-top:16px"></div>
+</section>
+
+<section id="page-pomodoro" class="page hidden">
+ <div class="page-head"><div><h1>Pomodoro Timer</h1><p>집중과 휴식을 번갈아 이어가요.</p></div></div>
+ <div class="card" style="max-width:650px;margin:auto">
+  <div class="row">
+   <button class="secondary" onclick="setTimerMode('focus')">집중</button>
+   <button class="secondary" onclick="setTimerMode('short')">짧은 휴식</button>
+   <button class="secondary" onclick="setTimerMode('long')">긴 휴식</button>
+  </div>
+  <div class="timer-mode" id="timerModeLabel">FOCUS TIME</div>
+  <div class="timer" id="timerDisplay">25:00</div>
+  <div class="actions" style="justify-content:center">
+   <button class="primary" onclick="startTimer()">시작 / 재개</button>
+   <button class="secondary" onclick="pauseTimer()">일시정지</button>
+   <button class="secondary" onclick="resetTimer()">초기화</button>
+  </div>
+  <hr>
+  <label>현재 작업</label><input id="timerTask" placeholder="예: 교육학 2장 읽기">
+  <div class="row">
+   <div><label>집중 시간 (분)</label><input id="focusLength" type="number" value="25" min="1"></div>
+   <div><label>짧은 휴식 (분)</label><input id="shortLength" type="number" value="5" min="1"></div>
+   <div><label>긴 휴식 (분)</label><input id="longLength" type="number" value="15" min="1"></div>
+  </div>
+  <label>긴 휴식 전 집중 횟수</label><input id="longAfter" type="number" value="4" min="1">
+  <div class="grid" style="margin-top:12px">
+   <div class="card"><span class="muted small">완료한 집중 세션</span><div class="stat" id="pomSessions">0</div></div>
+   <div class="card"><span class="muted small">누적 집중 시간</span><div class="stat" id="pomMinutes">0분</div></div>
+  </div>
+  <p class="small muted" id="timerStatus">집중할 작업을 정하고 시작해 보세요.</p>
+ </div>
+</section>
+
+<section id="page-camera" class="page hidden">
+ <div class="page-head"><div><h1>Camera & Album</h1><p>사진과 동영상으로 나의 하루를 기록해요.</p></div></div>
+ <div class="grid">
+  <div class="card"><h3>카메라</h3>
+   <video id="cameraVideo" autoplay playsinline class="media-preview" style="background:#222;width:100%;min-height:180px"></video>
+   <div class="actions"><button class="primary" onclick="startCamera()">카메라 켜기</button><button class="secondary" onclick="takePhoto()">사진 촬영</button><button class="secondary" onclick="startRecording()">동영상 녹화</button><button class="secondary" onclick="stopRecording()">녹화 종료</button><button class="danger" onclick="stopCamera()">카메라 끄기</button></div>
+   <canvas id="cameraCanvas" class="hidden"></canvas>
+   <p class="small muted" id="cameraStatus">카메라 사용 권한을 허용해 주세요.</p>
+  </div>
+  <div class="card"><h3>파일 첨부</h3>
+   <label>사진 / 영상 / 녹음 파일</label><input type="file" id="mediaFiles" accept="image/*,video/*,audio/*" multiple>
+   <label>기록 설명</label><input id="mediaCaption" placeholder="예: 오늘의 운동 기록">
+   <button class="primary" onclick="saveMediaFiles()">선택한 파일 저장</button>
+   <p class="small muted">파일 크기가 크면 저장 공간이 부족할 수 있어요.</p>
+  </div>
+ </div>
+ <div class="card" style="margin-top:16px"><h3>My Album</h3><div id="mediaAlbum" class="grid"></div></div>
+</section>
+
+<section id="page-prompts" class="page hidden">
+ <div class="page-head"><div><h1>AI Studio</h1><p>자주 사용하는 프롬프트를 모아두고 수정해요.</p></div></div>
+ <div class="notice">AI Studio는 AI에게 보낼 요청문을 만들어 주는 공간이에요. 복사한 프롬프트를 원하는 AI 서비스에 붙여넣어 사용하세요. 실제 AI 답변을 앱 안에서 받으려면 별도의 AI API 연결이 필요해요.</div>
+ <div class="card"><h3>직접 프롬프트 작성</h3>
+  <label>제목</label><input id="customPromptTitle" placeholder="프롬프트 이름">
+  <label>내용</label><textarea id="customPromptText" placeholder="나만의 프롬프트를 작성하세요."></textarea>
+  <button class="primary" onclick="saveCustomPrompt()">저장</button>
+ </div>
+ <div class="card" style="margin-top:16px"><h3>저장된 프롬프트</h3><div id="savedPrompts" class="list"></div></div>
+</section>
+
+<section id="page-settings" class="page hidden">
+ <div class="page-head"><div><h1>Settings & Backup</h1><p>나만의 MY LIFE를 설정하고 데이터를 백업해요.</p></div></div>
+ <div class="grid">
+  <div class="card"><h3>디자인 설정</h3>
+   <label>포인트 컬러</label><input type="color" id="accentColor" value="#687c69">
+   <button class="primary" onclick="setAccent()">색상 적용</button>
+   <label>화면 제목</label><input id="displayName" placeholder="예: MY LIFE">
+   <button class="secondary" onclick="saveDisplayName()">이름 저장</button>
+  </div>
+  <div class="card"><h3>데이터 관리</h3>
+   <p class="small muted">기록을 JSON 파일로 내보내거나 이전 백업을 불러올 수 있어요.</p>
+   <div class="actions"><button class="primary" onclick="exportData()">전체 데이터 백업</button><label class="secondary" style="display:inline-block">백업 불러오기<input type="file" accept=".json,application/json" onchange="importData(event)" style="display:none"></label></div>
+   <hr><button class="danger" onclick="clearData()">전체 데이터 초기화</button>
+  </div>
+  <div class="card"><h3>카테고리 추가</h3>
+   <input id="newCategory" placeholder="새 카테고리 이름">
+   <button class="primary" onclick="addCategory()">카테고리 만들기</button>
+   <div id="categoryList" class="list" style="margin-top:12px"></div>
+  </div>
+  <div class="card"><h3>알림 안내</h3>
+   <p class="small">브라우저 알림을 허용하면 일정 알림을 받을 수 있어요. 브라우저가 닫혀 있거나 기기 설정에 따라 알림이 전달되지 않을 수 있습니다.</p>
+   <button class="secondary" onclick="enableNotifications()">알림 권한 요청</button>
+   <button class="secondary" onclick="testNotification()">알림 테스트</button>
+  </div>
+ </div>
+</section>
+
+<div class="footer">MY LIFE · A PERSONAL SPACE FOR EVERY DAY</div>
+</main>
+</div>
+</div>
+
+<script>
+const KEY="MY_LIFE_DATA_V2";
+const defaultData={
+ records:[],tasks:[],events:[],recipes:[],fridge:"",
+ mealWeek:{},sunday:{},schedule:[],care:[],reviews:[],
+ works:[],challenges:[],prompts:[],media:[],categories:["식단","운동","피부 관리","공부","작가노트","챌린지","일상"],
+ memo:"",displayName:"MY LIFE",accent:"#687c69",pom:{sessions:0,minutes:0}
+};
+let data=loadData();
+function loadData(){
+ try{return {...structuredClone(defaultData),...JSON.parse(localStorage.getItem(KEY)||"{}")}}
+ catch(e){return structuredClone(defaultData)}
+}
+function saveData(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){alert("저장 공간이 부족해요. 사진이나 영상 파일을 줄이고 백업을 확인해 주세요.");}}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function today() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+
+  return `${y}-${m}-${day}`;
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showPage(name){
+ document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+ document.getElementById("page-"+name).classList.remove("hidden");
+ document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+ if(name==="calendar")renderCalendar();
+ if(name==="records")renderAllRecords();
+ if(name==="meal")renderMeal();
+ if(name==="fitness")renderFitness();
+ if(name==="study")renderStudy();
+ if(name==="writer")renderWriter();
+ if(name==="challenge")renderChallenges();
+ if(name==="camera")renderAlbum();
+ if(name==="prompts")renderPrompts();
+ if(name==="settings")renderSettings();
+ if(name==="lifearchive")renderLifeArchive();
+}
+document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function addRecord(category,title,content,extra={}){
+ data.records.unshift({id:uid(),category,title,date:today(),content,created:new Date().toISOString(),...extra});
+ saveData();refresh();
+}
+function deleteRecord(id){if(confirm("이 기록을 삭제할까요?")){data.records=data.records.filter(x=>x.id!==id);saveData();refresh();}}
+
+function editRecord(id) {
+  const r = data.records.find(x => x.id === id);
+  if (!r) return;
+
+  document.getElementById("editRecordId").value = r.id;
+  document.getElementById("editRecordTitle").value = r.title || "";
+  document.getElementById("editRecordCategory").value = r.category || "";
+  document.getElementById("editRecordDate").value = r.date || today();
+  document.getElementById("editRecordContent").value = r.content || "";
+
+  document.getElementById("editRecordImage").value = "";
+  document.getElementById("editRecordLink").value = "";
+  document.getElementById("editRecordLinkName").value = "";
+  document.getElementById("editRecordYoutube").value = "";
+
+  document.getElementById("recordEditPanel").classList.remove("hidden");
+  renderEditAttachments(r);
+  document.getElementById("recordEditPanel").scrollIntoView({behavior:"smooth"});
+}
+
+function renderEditAttachments(r) {
+  const box = document.getElementById("editRecordAttachments");
+  const attachments = Array.isArray(r.attachments) ? r.attachments : [];
+
+  box.innerHTML = attachments.map((a, i) => `
+    <div class="item item-top">
+      <span>${esc(a.name || a.type || "첨부 자료")}</span>
+      <button class="danger" onclick="removeRecordAttachment('${r.id}',${i})">첨부 삭제</button>
+    </div>
+  `).join("") || '<p class="small muted">첨부 자료가 없어요.</p>';
+}
+
+function removeRecordAttachment(id, index) {
+  const r = data.records.find(x => x.id === id);
+  if (!r || !Array.isArray(r.attachments)) return;
+
+  r.attachments.splice(index, 1);
+  saveData();
+  renderEditAttachments(r);
+}
+
+function closeRecordEditor() {
+  document.getElementById("recordEditPanel").classList.add("hidden");
+}
+
+function saveEditedRecord() {
+  const id = document.getElementById("editRecordId").value;
+  const r = data.records.find(x => x.id === id);
+  if (!r) return;
+
+  const title = document.getElementById("editRecordTitle").value.trim();
+  const category = document.getElementById("editRecordCategory").value.trim();
+  const date = document.getElementById("editRecordDate").value;
+  const content = document.getElementById("editRecordContent").value;
+
+  if (!title || !category || !date) {
+    return alert("제목, 카테고리, 날짜를 입력해 주세요.");
+  }
+
+  const linkValue = document.getElementById("editRecordLink").value.trim();
+  const linkName = document.getElementById("editRecordLinkName").value.trim();
+  const youtubeValue = document.getElementById("editRecordYoutube").value.trim();
+  const imageFile = document.getElementById("editRecordImage").files[0];
+
+  const newAttachments = [];
+
+  if (linkValue) {
+    const url = safeWebUrl(linkValue);
+    if (!url) return alert("일반 링크는 http 또는 https 주소를 입력해 주세요.");
+    newAttachments.push({
+      type: "link",
+      name: linkName || url,
+      url
+    });
+  }
+
+  if (youtubeValue) {
+    const embed = getYoutubeEmbed(youtubeValue);
+    if (!embed) return alert("올바른 유튜브 영상 주소를 입력해 주세요.");
+    newAttachments.push({
+      type: "youtube",
+      name: "YouTube 영상",
+      url: youtubeValue
+    });
+  }
+
+  function finishSave(imageAttachment) {
+    r.title = title;
+    r.category = category;
+    r.date = date;
+    r.content = content;
+
+    if (!Array.isArray(r.attachments)) r.attachments = [];
+    r.attachments.push(...newAttachments);
+
+    if (imageAttachment) r.attachments.push(imageAttachment);
+
+    saveData();
+    closeRecordEditor();
+    refresh();
+    renderAllRecords();
+    renderCalendar();
+
+    if (!document.getElementById("page-study").classList.contains("hidden")) {
+      renderStudy();
+    }
+
+    alert("기록을 수정하고 첨부 자료를 저장했어요.");
+  }
+
+  if (imageFile) {
+    if (!imageFile.type.startsWith("image/")) {
+      return alert("사진 파일을 선택해 주세요.");
+    }
+
+    if (imageFile.size > 3 * 1024 * 1024) {
+      return alert("사진은 3MB 이하의 파일을 선택해 주세요.");
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = () => finishSave({
+      type: "image",
+      name: imageFile.name,
+      data: reader.result
+    });
+
+    reader.onerror = () => alert("사진을 읽지 못했어요.");
+    reader.readAsDataURL(imageFile);
+  } else {
+    finishSave(null);
+  }
+}
+
+
+function safeWebUrl(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:" && url.protocol !== "http:") return "";
+    return url.href;
+  } catch {
+    return "";
+  }
+}
+
+function getYoutubeEmbed(value) {
+  try {
+    const url = new URL(value);
+    let id = "";
+
+    if (url.hostname === "youtu.be") {
+      id = url.pathname.slice(1).split("/")[0];
+    } else if (
+      url.hostname === "www.youtube.com" ||
+      url.hostname === "youtube.com" ||
+      url.hostname === "m.youtube.com"
+    ) {
+      if (url.pathname === "/watch") {
+        id = url.searchParams.get("v") || "";
+      } else if (url.pathname.startsWith("/embed/")) {
+        id = url.pathname.split("/")[2] || "";
+      } else if (url.pathname.startsWith("/shorts/")) {
+        id = url.pathname.split("/")[2] || "";
+      }
+    }
+
+    if (!/^[a-zA-Z0-9_-]{11}$/.test(id)) return "";
+    return "https://www.youtube-nocookie.com/embed/" + id;
+  } catch {
+    return "";
+  }
+}
+
+function attachmentHTML(a) {
+  if (!a) return "";
+
+  if (a.type === "image" && a.data) {
+    return `<img class="media-preview" src="${a.data}" alt="${esc(a.name || '첨부 사진')}">`;
+  }
+
+  if (a.type === "youtube" && a.url) {
+    const embed = getYoutubeEmbed(a.url);
+    if (!embed) return "";
+    return `
+      <div style="position:relative;padding-bottom:56.25%;height:0;margin-top:12px">
+        <iframe src="${embed}" title="YouTube video"
+          style="position:absolute;inset:0;width:100%;height:100%;border:0"
+          allowfullscreen loading="lazy"></iframe>
+      </div>
+    `;
+  }
+
+  if (a.type === "link" && a.url) {
+    const url = safeWebUrl(a.url);
+    if (!url) return "";
+    return `<p><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(a.name || url)}</a></p>`;
+  }
+
+  return "";
+}
+
+function recordHTML(r) {
+  const attachments = Array.isArray(r.attachments) ? r.attachments : [];
+
+  return `
+    <details class="recipe-accordion">
+      <summary>
+        <div>
+          <span class="recipe-number">${esc(r.date || "")} · ${esc(r.category)}</span>
+          <span class="recipe-title">${esc(r.title)}</span>
+        </div>
+        <span class="recipe-arrow">⌄</span>
+      </summary>
+
+      <div class="recipe-content">
+        <p>${esc(r.content || "")}</p>
+
+        ${attachments.map(attachmentHTML).join("")}
+
+        <div class="actions">
+          <button class="secondary" onclick="editRecord('${r.id}')">기록 수정</button>
+          <button class="danger" onclick="deleteRecord('${r.id}')">삭제</button>
+        </div>
+      </div>
+    </details>
+  `;
+}
+
+function refresh(){
+ document.getElementById("statRecords").textContent=data.records.length;
+ document.getElementById("statStudy").textContent=data.records.filter(r=>r.category==="공부").reduce((s,r)=>s+(Number(r.minutes)||0),0)+"분";
+ document.getElementById("statChallenges").textContent=data.challenges.filter(c=>!c.finished).length;
+ document.getElementById("recentRecords").innerHTML=data.records.slice(0,5).map(recordHTML).join("")||'<p class="muted small">아직 기록이 없어요.</p>';
+ document.getElementById("taskList").innerHTML=data.tasks.map(t=>`<div class="checkline"><input type="checkbox" ${t.done?"checked":""} onchange="toggleTask('${t.id}')"><label style="${t.done?'text-decoration:line-through;color:#999':''}">${esc(t.text)}</label><button class="danger" onclick="removeTask('${t.id}')">×</button></div>`).join("");
+ document.getElementById("quickMemo").value=data.memo||"";
+ document.getElementById("weeklyOverview").innerHTML=`<div class="stat">${data.records.filter(r=>r.date>=weekStart()).length}</div><span class="small muted">이번 주 기록 수</span>`;
+}
+function addTask(){let v=document.getElementById("quickTask").value.trim();if(!v)return;data.tasks.unshift({id:uid(),text:v,done:false});document.getElementById("quickTask").value="";saveData();refresh()}
+function toggleTask(id){let t=data.tasks.find(x=>x.id===id);if(t)t.done=!t.done;saveData();refresh()}
+function removeTask(id){data.tasks=data.tasks.filter(x=>x.id!==id);saveData();refresh()}
+function saveQuickMemo(){data.memo=document.getElementById("quickMemo").value;saveData();document.getElementById("memoSaved").textContent="저장되었습니다."}
+function weekStart() {
+  const d = new Date();
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+
+  return `${y}-${m}-${day}`;
+}
+function saveMeal(){
+ let type=document.getElementById("mealType").value,food=document.getElementById("mealFood").value.trim();
+ if(!food)return alert("먹은 음식을 입력해 주세요.");
+ addRecord("식단",type+" 식사",food+"\n컨디션: "+document.getElementById("mealMood").value,{date:document.getElementById("mealTime").value.slice(0,10)||today()});
+ document.getElementById("mealFood").value="";alert("식사 기록을 저장했어요.");
+}
+function saveFridge(){data.fridge=document.getElementById("fridgeItems").value;saveData();alert("냉장고 재료를 저장했어요.")}
+function saveRecipe(){
+ let name=document.getElementById("recipeName").value.trim();if(!name)return alert("레시피 이름을 입력해 주세요.");
+ data.recipes.unshift({id:uid(),name,ingredients:document.getElementById("recipeIngredients").value,steps:document.getElementById("recipeSteps").value,memo:document.getElementById("recipeMemo").value});
+ saveData();renderMeal();alert("레시피북에 저장했어요.");
+}
+function renderMeal() {
+  document.getElementById("fridgeItems").value = data.fridge || "";
+
+  document.getElementById("recipeList").innerHTML =
+    data.recipes.map((r, i) => `
+      <details class="recipe-accordion">
+        <summary>
+          <div>
+            <span class="recipe-number">
+              MENU ${String(i + 1).padStart(2, "0")}
+            </span>
+            <span class="recipe-title">${esc(r.name)}</span>
+          </div>
+          <span class="recipe-arrow">⌄</span>
+        </summary>
+
+        <div class="recipe-content">
+          <h4>INGREDIENTS · 재료</h4>
+          <p>${esc(r.ingredients || "등록된 재료가 없어요.")}</p>
+
+          <h4>COOKING · 조리 순서</h4>
+          <p>${esc(r.steps || "등록된 조리 순서가 없어요.")}</p>
+
+          <h4>MY NOTE · 나의 메모</h4>
+          <p>${esc(r.memo || "아직 메모가 없어요.")}</p>
+
+          <div class="actions">
+            <button class="danger" onclick="deleteRecipe('${r.id}')">
+              레시피 삭제
+            </button>
+          </div>
+        </div>
+      </details>
+    `).join("") ||
+    '<p class="muted small">저장된 레시피가 없어요.</p>';
+
+  document.getElementById("mealWeek").innerHTML =
+    Object.entries(data.mealWeek)
+      .map(([d, v]) => `<p><b>${esc(d)}</b>　${esc(v)}</p>`)
+      .join("") ||
+    '<p class="small muted">식단표를 만들어 보세요.</p>';
+
+  document.getElementById("sundayTasks").innerHTML =
+    [
+      "다음 주 식단 계획하기",
+      "냉장고 재료 확인하기",
+      "필요한 레시피 확인하기",
+      "장보기 목록과 예산 살펴보기"
+    ].map((x, i) => `
+      <div class="checkline">
+        <input type="checkbox"
+          ${data.sunday[i] ? "checked" : ""}
+          onchange="data.sunday[${i}]=this.checked;saveData()">
+        <label>${x}</label>
+      </div>
+    `).join("");
+}
+function viewRecipe(id){let r=data.recipes.find(x=>x.id===id);if(r)alert(r.name+"\n\n[재료]\n"+r.ingredients+"\n\n[조리 순서]\n"+r.steps+"\n\n[메모]\n"+r.memo)}
+function deleteRecipe(id){if(confirm("레시피를 삭제할까요?")){data.recipes=data.recipes.filter(r=>r.id!==id);saveData();renderMeal()}}
+function makeMealWeek(){
+ let days=["월요일","화요일","수요일","목요일","금요일","토요일","일요일"];
+ days.forEach(d=>{let v=prompt(d+" 식단을 입력하세요 (비워두면 건너뜀)");if(v!==null&&v.trim())data.mealWeek[d]=v});
+ saveData();renderMeal();
+}
+function saveExercise(){
+ let type=document.getElementById("exerciseType").value,mins=Number(document.getElementById("exerciseMinutes").value)||0;
+ addRecord("운동",type,`운동 시간: ${mins}분\n컨디션: ${document.getElementById("exerciseMood").value}\n${document.getElementById("exerciseMemo").value}`);
+}
+function saveSkin(){addRecord("피부 관리",document.getElementById("skinType").value||"피부 관리 기록","피부 상태: "+document.getElementById("skinCondition").value+"\n"+document.getElementById("skinMemo").value)}
+function addSchedule(){
+ let day=document.getElementById("scheduleDay").value.trim(),time=document.getElementById("scheduleTime").value.trim(),name=document.getElementById("scheduleClass").value.trim();
+ if(!day||!name)return alert("요일과 운동 종류를 입력해 주세요.");
+ data.schedule.push({id:uid(),day,time,name});saveData();renderFitness();
+}
+function renderFitness(){
+ document.getElementById("fitnessSchedule").innerHTML=data.schedule.map(s=>`<div class="item item-top"><div><b>${esc(s.day)} ${esc(s.time)}</b><p>${esc(s.name)}</p></div><button class="danger" onclick="data.schedule=data.schedule.filter(x=>x.id!=='${s.id}');saveData();renderFitness()">삭제</button></div>`).join("")||'<p class="muted small">등록된 수업이 없어요.</p>';
+ document.getElementById("careList").innerHTML=data.care.map(c=>`<div class="item item-top"><span>${esc(c)}</span><button class="danger" onclick="data.care=data.care.filter(x=>x!=='${c}');saveData();renderFitness()">삭제</button></div>`).join("");
+}
+function addCareItem(){let v=document.getElementById("careItem").value.trim();if(!v)return;data.care.push(v);document.getElementById("careItem").value="";saveData();renderFitness()}
+function saveStudy(){
+ let subject=document.getElementById("studySubject").value||"공부",mins=Number(document.getElementById("studyMinutes").value)||0;
+ addRecord("공부",subject,`모드: ${document.getElementById("studyMode").value}\n공부 시간: ${mins}분\n${document.getElementById("studyContent").value}`,{minutes:mins});
+ renderStudy();
+}
+let counters={round:0,memorize:0,quiz:0};
+function changeCounter(k,n){counters[k]=Math.max(0,counters[k]+n);document.getElementById(k+"Count").textContent=counters[k]}
+function saveReview(){let name=document.getElementById("reviewName").value||"학습 내용";data.reviews.unshift({name,...counters,date:today()});addRecord("공부","복습: "+name,`회독 ${counters.round}회 / 암기 ${counters.memorize}회 / 문제 풀이 ${counters.quiz}회`);counters={round:0,memorize:0,quiz:0};["round","memorize","quiz"].forEach(k=>document.getElementById(k+"Count").textContent=0)}
+function saveAudio(){
+ let f=document.getElementById("studyAudio").files[0];if(!f)return alert("녹음 파일을 선택해 주세요.");
+ saveFileRecord(f,document.getElementById("audioTitle").value||f.name,"공부 녹음");
+}
+function renderStudy(){
+ let total=data.records.filter(r=>r.category==="공부").reduce((s,r)=>s+(Number(r.minutes)||0),0);
+ document.getElementById("studyTotal").textContent=total+"분";
+ document.getElementById("studyHistory").innerHTML=data.records.filter(r=>r.category==="공부").slice(0,8).map(recordHTML).join("")||'<p class="small muted">공부 기록이 아직 없어요.</p>';
+}
+function saveWork(){
+ let title=document.getElementById("workTitle").value.trim();if(!title)return alert("작품 제목을 입력해 주세요.");
+ data.works.unshift({id:uid(),title,genre:document.getElementById("workGenre").value,status:document.getElementById("workStatus").value,memo:document.getElementById("workMemo").value,tasks:[]});
+ saveData();renderWriter();
+}
+function renderWriter(){
+ document.getElementById("workList").innerHTML=data.works.map(w=>`<div class="item"><div class="item-top"><div><h4>${esc(w.title)}</h4><span class="tag">${esc(w.genre)}</span><span class="tag">${esc(w.status)}</span></div><button class="danger" onclick="deleteWork('${w.id}')">삭제</button></div><p>${esc(w.memo)}</p></div>`).join("")||'<p class="muted small">작품을 추가해 보세요.</p>';
+ document.getElementById("workSelect").innerHTML=data.works.map(w=>`<option value="${w.id}">${esc(w.title)}</option>`).join("");
+ renderWorkTasks();
+}
+function deleteWork(id){if(confirm("작품을 삭제할까요?")){data.works=data.works.filter(w=>w.id!==id);saveData();renderWriter()}}
+function addWorkTask(){let w=data.works.find(x=>x.id===document.getElementById("workSelect").value),v=document.getElementById("workTask").value.trim();if(!w||!v)return;w.tasks.push({id:uid(),text:v,done:false});document.getElementById("workTask").value="";saveData();renderWorkTasks()}
+function renderWorkTasks(){let w=data.works.find(x=>x.id===document.getElementById("workSelect").value);document.getElementById("workTaskList").innerHTML=w?w.tasks.map(t=>`<div class="checkline"><input type="checkbox" ${t.done?"checked":""} onchange="toggleWorkTask('${w.id}','${t.id}')"><label>${esc(t.text)}</label></div>`).join(""):'<p class="small muted">작품을 먼저 추가해 주세요.</p>'}
+function toggleWorkTask(wid,tid){let w=data.works.find(x=>x.id===wid),t=w?.tasks.find(x=>x.id===tid);if(t)t.done=!t.done;saveData();renderWorkTasks()}
+document.getElementById("workSelect").addEventListener("change",renderWorkTasks);
+function saveChallenge(){
+ let name=document.getElementById("challengeName").value.trim();if(!name)return alert("챌린지 이름을 입력해 주세요.");
+ let days=Math.max(1,Math.min(365,Number(document.getElementById("challengeDays").value)||30));
+ data.challenges.unshift({id:uid(),name,days,start:document.getElementById("challengeStart").value||today(),items:document.getElementById("challengeItems").value.split("\n").map(x=>x.trim()).filter(Boolean),checks:{},notes:"",finished:false});
+ saveData();renderChallenges();
+}
+function renderChallenges(){
+ document.getElementById("challengeList").innerHTML=data.challenges.map(c=>{
+ let total=c.days*Math.max(1,c.items.length),done=Object.values(c.checks).filter(Boolean).length,pct=Math.round(done/total*100);
+ return `<div class="card"><div class="item-top"><div><h3>${esc(c.name)}</h3><span class="tag">${c.days}일 챌린지</span><span class="small muted">시작일 ${esc(c.start)}</span></div><button class="danger" onclick="deleteChallenge('${c.id}')">삭제</button></div><div class="progress"><span style="width:${pct}%"></span></div><p class="small muted">진행률 ${pct}% · ${done}/${total} 완료</p>${c.items.map((it,i)=>`<div class="checkline"><input type="checkbox" ${c.checks[i]?"checked":""} onchange="toggleChallenge('${c.id}',${i},this.checked)"><label>${esc(it)}</label></div>`).join("")}<label>챌린지 메모</label><textarea onchange="updateChallengeNote('${c.id}',this.value)">${esc(c.notes)}</textarea></div>`;
+ }).join("")||'<div class="card"><p class="muted">아직 시작한 챌린지가 없어요.</p></div>';
+}
+function toggleChallenge(id,i,v){let c=data.challenges.find(x=>x.id===id);if(c)c.checks[i]=v;saveData();renderChallenges()}
+function updateChallengeNote(id,v){let c=data.challenges.find(x=>x.id===id);if(c)c.notes=v;saveData()}
+function deleteChallenge(id){if(confirm("챌린지를 삭제할까요?")){data.challenges=data.challenges.filter(x=>x.id!==id);saveData();renderChallenges()}}
+let timer={mode:"focus",remaining:1500,interval:null,running:false};
+function timerDuration(mode){let f=Number(document.getElementById("focusLength").value)||25,s=Number(document.getElementById("shortLength").value)||5,l=Number(document.getElementById("longLength").value)||15;return (mode==="focus"?f:mode==="short"?s:l)*60}
+function setTimerMode(mode){pauseTimer();timer.mode=mode;timer.remaining=timerDuration(mode);renderTimer()}
+function renderTimer(){
+ let m=Math.floor(timer.remaining/60),s=timer.remaining%60;
+ document.getElementById("timerDisplay").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+ document.getElementById("timerModeLabel").textContent=timer.mode==="focus"?"FOCUS TIME":timer.mode==="short"?"SHORT BREAK":"LONG BREAK";
+ document.getElementById("pomSessions").textContent=data.pom.sessions;
+ document.getElementById("pomMinutes").textContent=data.pom.minutes+"분";
+}
+function startTimer(){if(timer.running)return;timer.running=true;timer.interval=setInterval(()=>{timer.remaining--;if(timer.remaining<=0){pauseTimer();finishTimer()}renderTimer()},1000)}
+function pauseTimer(){if(timer.interval)clearInterval(timer.interval);timer.interval=null;timer.running=false}
+function resetTimer(){pauseTimer();timer.remaining=timerDuration(timer.mode);renderTimer()}
+function finishTimer(){
+ if(timer.mode==="focus"){
+  data.pom.sessions++;let mins=Number(document.getElementById("focusLength").value)||25;data.pom.minutes+=mins;
+  addRecord("공부","뽀모도로: "+(document.getElementById("timerTask").value||"집중 세션"),mins+"분 집중 완료",{minutes:mins});
+  document.getElementById("timerStatus").textContent="집중 세션을 완료했어요. 잠깐 쉬어 가세요.";
+  let after=Number(document.getElementById("longAfter").value)||4;
+  setTimerMode(data.pom.sessions%after===0?"long":"short");
+ }else{document.getElementById("timerStatus").textContent="휴식이 끝났어요. 다음 활동을 준비해 보세요.";setTimerMode("focus")}
+ if("Notification" in window&&Notification.permission==="granted")new Notification("MY LIFE",{body:"타이머가 종료되었어요."});
+ saveData();renderTimer();
+}
+function saveFileRecord(file,title,category){
+ let reader=new FileReader();reader.onload=()=>{
+  data.media.unshift({id:uid(),name:title,category,mime:file.type,data:reader.result,date:today()});
+  saveData();renderAlbum();alert("파일을 저장했어요.");
+ };reader.readAsDataURL(file);
+}
+let cameraStream=null,mediaRecorder=null,recordedChunks=[];
+async function startCamera(){
+ try{
+  cameraStream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
+  document.getElementById("cameraVideo").srcObject=cameraStream;
+  document.getElementById("cameraStatus").textContent="카메라가 켜졌어요.";
+ }catch(e){alert("카메라를 사용할 수 없어요. HTTPS 또는 localhost에서 열었는지, 브라우저 권한을 허용했는지 확인해 주세요.");}
+}
+function stopCamera(){if(cameraStream)cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;document.getElementById("cameraVideo").srcObject=null;document.getElementById("cameraStatus").textContent="카메라가 꺼졌어요."}
+function takePhoto(){
+ let video=document.getElementById("cameraVideo");if(!cameraStream)return alert("먼저 카메라를 켜 주세요.");
+ let canvas=document.getElementById("cameraCanvas");canvas.width=video.videoWidth;canvas.height=video.videoHeight;canvas.getContext("2d").drawImage(video,0,0);
+ canvas.toBlob(blob=>{let file=new File([blob],"photo-"+Date.now()+".png",{type:"image/png"});saveFileRecord(file,"사진 기록","카메라 사진")},"image/png");
+}
+function startRecording(){
+ if(!cameraStream)return alert("먼저 카메라를 켜 주세요.");
+ if(!window.MediaRecorder)return alert("이 브라우저는 동영상 녹화를 지원하지 않아요.");
+ recordedChunks=[];mediaRecorder=new MediaRecorder(cameraStream);
+ mediaRecorder.ondataavailable=e=>{if(e.data.size)recordedChunks.push(e.data)};
+ mediaRecorder.onstop=()=>{let blob=new Blob(recordedChunks,{type:mediaRecorder.mimeType||"video/webm"});let file=new File([blob],"video-"+Date.now()+".webm",{type:blob.type});saveFileRecord(file,"카메라 동영상","카메라 영상")};
+ mediaRecorder.start();document.getElementById("cameraStatus").textContent="녹화 중이에요.";
+}
+function stopRecording(){if(mediaRecorder&&mediaRecorder.state!=="inactive"){mediaRecorder.stop();document.getElementById("cameraStatus").textContent="녹화가 종료되었어요."}}
+function saveMediaFiles(){
+ let files=[...document.getElementById("mediaFiles").files];if(!files.length)return alert("파일을 선택해 주세요.");
+ let caption=document.getElementById("mediaCaption").value;
+ files.forEach(f=>saveFileRecord(f,caption||f.name,"앨범"));
+}
+function renderAlbum(){
+ document.getElementById("mediaAlbum").innerHTML=data.media.map(m=>`<div class="item">${m.mime?.startsWith("image/")?`<img class="media-preview" src="${m.data}">`:m.mime?.startsWith("video/")?`<video class="media-preview" controls src="${m.data}"></video>`:`<a href="${m.data}" download="${esc(m.name)}">${esc(m.name)}</a>`}<p>${esc(m.name)} <span class="small muted">${esc(m.date)}</span></p><button class="danger" onclick="deleteMedia('${m.id}')">삭제</button></div>`).join("")||'<p class="muted small">저장된 미디어가 없어요.</p>';
+}
+function deleteMedia(id){if(confirm("파일을 삭제할까요?")){data.media=data.media.filter(m=>m.id!==id);saveData();renderAlbum()}}
+function generatePrompt(type){
+ let fridge=document.getElementById("pMealFridge")?.value||data.fridge||"미입력";
+ let menu=document.getElementById("pMealMenu")?.value||"원하는 메뉴를 제안해 주세요.";
+ let etc=document.getElementById("pMealEtc")?.value||"특별한 요청 없음";
+ let text="";
+ if(type==="recipe")text=`너는 균형 잡힌 가정식 레시피를 설계하는 요리 전문가야.\n\n[요청 메뉴]\n${menu}\n[사용 가능한 재료]\n${fridge}\n[추가 요청]\n${etc}\n\n다음 형식으로 한국어로 자세히 작성해 줘.\n1. 메뉴 소개와 완성 분량\n2. 필요한 재료 전체 목록과 정확한 분량\n3. 대체 가능한 재료\n4. 조리 전 손질 방법\n5. 불 세기와 조리 시간까지 포함한 단계별 조리법\n6. 실패하기 쉬운 부분과 해결 방법\n7. 보관 방법과 재가열 방법\n8. 한 끼를 균형 있게 구성할 수 있는 곁들임 메뉴\n9. 알레르기와 식품 안전 관련 주의사항\n특정 식품만 먹거나 식사를 거르도록 권하지 말고, 다양한 식품군을 포함한 현실적인 레시피를 제안해 줘.`;
+ if(type==="mealplan")text=`너는 가정식 식단 계획 전문가야.\n\n사용 가능한 냉장고 재료: ${fridge}\n먹고 싶은 메뉴: ${menu}\n추가 요청: ${etc}\n\n월요일부터 일요일까지 아침·점심·저녁의 균형 잡힌 식단표를 표로 작성해 줘. 다양한 식품군을 포함하고, 재료를 효율적으로 활용하며, 조리 난이도와 준비 시간을 고려해 줘. 식사를 거르거나 공복을 강요하지 말고 규칙적이고 충분한 식사를 전제로 해 줘. 각 메뉴의 간단한 조리 아이디어와 미리 준비할 일을 덧붙여 줘.`;
+ if(type==="shopping")text=`너는 합리적인 장보기 계획을 세우는 도우미야.\n\n레시피 또는 메뉴: ${menu}\n현재 냉장고 재료: ${fridge}\n추가 요청: ${etc}\n\n다음 내용을 표로 정리해 줘.\n1. 필요한 재료 전체 목록\n2. 재료별 필요한 분량\n3. 이미 가지고 있는 재료와 새로 사야 할 재료 구분\n4. 일반적인 소매 가격을 기준으로 한 대략적인 예상 가격과 가격 변동 가능성\n5. 대체 가능한 저렴한 재료\n6. 신선식품과 상온 보관 식품 구분\n7. 장보기 체크리스트\n실제 매장 가격을 확인한 것이 아니라면 추정 가격이라고 명확히 표시해 줘.`;
+ if(type==="exercise")text=`너는 안전하고 지속 가능한 운동 계획을 설계하는 코치야.\n가능한 요일과 시간: ${document.getElementById("pExerciseTime").value}\n선호 운동: ${document.getElementById("pExerciseType").value}\n목표와 주의사항: ${document.getElementById("pExerciseGoal").value}\n\n주간 운동 시간표를 요일·시간·운동 종류·운동 시간·준비물·강도·휴식으로 나누어 표로 작성해 줘. 초보자도 따라갈 수 있게 무리하지 않는 강도로 구성하고, 휴식일과 회복 시간을 포함해 줘. 특정 신체 부위를 줄이거나 얼굴 형태를 바꾸는 운동을 약속하지 말고, 근력·유연성·자세·심폐 체력 등 건강한 기능을 중심으로 구성해 줘. 통증이 생기면 중단하도록 안내해 줘.`;
+ if(type==="challenge")text=`너는 실천 가능한 습관 챌린지를 설계하는 코치야.\n목표: ${document.getElementById("pChallengeGoal").value}\n기간: ${document.getElementById("pChallengeDays").value}\n현재 상황과 난이도: ${document.getElementById("pChallengeEtc").value}\n\n기간에 맞춰 하루하루 실천할 항목을 표로 만들어 줘. 매일의 작은 목표, 예상 소요 시간, 체크할 기준, 쉬운 대체 행동을 포함해 줘. 실패한 날이 있어도 다시 시작할 수 있도록 유연하게 설계해 줘.`;
+ let target=type==="exercise"?"exercisePrompt":type==="challenge"?"challengePrompt":"mealPrompt";
+ let el=document.getElementById(target);el.textContent=text;el.classList.remove("hidden");
+}
+function copyPrompt(id){let el=document.getElementById(id);if(!el||!el.textContent)return alert("먼저 프롬프트를 만들어 주세요.");navigator.clipboard.writeText(el.textContent).then(()=>alert("프롬프트를 복사했어요.")).catch(()=>alert("복사 권한이 없어요. 프롬프트를 직접 선택해 복사해 주세요."))}
+function editPrompt(id){let el=document.getElementById(id);if(!el)return;let v=prompt("프롬프트를 수정하세요.",el.textContent);if(v!==null)el.textContent=v}
+function savePromptFrom(id){let el=document.getElementById(id);if(!el?.textContent)return;data.prompts.unshift({id:uid(),title:"AI 프롬프트 "+new Date().toLocaleDateString(),text:el.textContent});saveData();alert("AI Studio에 보관했어요.")}
+function saveCustomPrompt(){let title=document.getElementById("customPromptTitle").value.trim(),text=document.getElementById("customPromptText").value.trim();if(!title||!text)return alert("제목과 내용을 입력해 주세요.");data.prompts.unshift({id:uid(),title,text});saveData();renderPrompts();document.getElementById("customPromptTitle").value="";document.getElementById("customPromptText").value=""}
+function renderPrompts(){document.getElementById("savedPrompts").innerHTML=data.prompts.map(p=>`<div class="item"><h4>${esc(p.title)}</h4><p>${esc(p.text)}</p><div class="actions"><button class="secondary" onclick="navigator.clipboard.writeText(${JSON.stringify(p.text)}).then(()=>alert('복사했어요.'))">복사</button><button class="danger" onclick="deletePrompt('${p.id}')">삭제</button></div></div>`).join("")||'<p class="muted small">보관된 프롬프트가 없어요.</p>'}
+function deletePrompt(id){data.prompts=data.prompts.filter(p=>p.id!==id);saveData();renderPrompts()}
+let calendarDate = new Date();
+let selectedCalendarDate = today();
+
+function changeMonth(n) {
+  calendarDate.setDate(1);
+  calendarDate.setMonth(calendarDate.getMonth() + n);
+  renderCalendar();
+}
+
+function selectCalendarDate(date) {
+  selectedCalendarDate = date;
+  renderCalendar();
+  renderCalendarSelected();
+}
+
+function renderCalendarSelected() {
+  const title = document.getElementById("calendarSelectedTitle");
+  const box = document.getElementById("calendarSelectedRecords");
+  if (!title || !box) return;
+
+  title.textContent = selectedCalendarDate + " 기록";
+
+  const records = data.records.filter(r => r.date === selectedCalendarDate);
+  const events = data.events.filter(e => e.date === selectedCalendarDate);
+
+  let html = "";
+
+  if (events.length) {
+    html += events.map(e => `
+      <div class="item">
+        <h4>일정 · ${esc(e.title)}</h4>
+        <p>${esc(e.memo || "")}</p>
+        <button class="danger" onclick="deleteEvent('${e.id}')">일정 삭제</button>
+      </div>
+    `).join("");
+  }
+
+  if (records.length) {
+    html += records.map(recordHTML).join("");
+  }
+
+  box.innerHTML = html ||
+    '<p class="small muted">이 날짜에는 저장된 기록이나 일정이 없어요.</p>';
+}
+
+function renderCalendar() {
+  const y = calendarDate.getFullYear();
+  const m = calendarDate.getMonth();
+  const first = new Date(y, m, 1);
+  const last = new Date(y, m + 1, 0);
+
+  document.getElementById("calendarTitle").textContent =
+    y + "년 " + (m + 1) + "월";
+
+  let html = ["일","월","화","수","목","금","토"]
+    .map(x => `<div class="muted small" style="text-align:center;padding:7px">${x}</div>`)
+    .join("");
+
+  for (let i = 0; i < first.getDay(); i++) {
+    html += "<div></div>";
+  }
+
+  for (let d = 1; d <= last.getDate(); d++) {
+    const date = y + "-" +
+      String(m + 1).padStart(2, "0") + "-" +
+      String(d).padStart(2, "0");
+
+    const ev = data.events.filter(e => e.date === date);
+    const recs = data.records.filter(r => r.date === date);
+    const hasData = ev.length || recs.length;
+    const isToday = date === today();
+    const isSelected = date === selectedCalendarDate;
+
+    html += `
+      <button type="button"
+        class="calendar-day ${isToday ? "today" : ""}"
+        onclick="selectCalendarDate('${date}')"
+        style="text-align:left;width:100%;cursor:pointer;
+        border:${isSelected ? '2px solid var(--accent)' : '1px solid var(--line)'};
+        background:${isSelected ? 'var(--soft)' : '#fff'}">
+
+        <strong>${d}</strong>
+
+        ${hasData ? `<span class="tag">${recs.length + ev.length}개</span>` : ""}
+
+        ${ev.slice(0, 1).map(e =>
+          `<div class="small">${esc(e.title)}</div>`
+        ).join("")}
+
+        ${recs.slice(0, 2).map(r =>
+          `<div class="small">${esc(r.category)}</div>`
+        ).join("")}
+
+      </button>
+    `;
+  }
+
+  document.getElementById("calendarGrid").innerHTML = html;
+
+  document.getElementById("eventList").innerHTML =
+    data.events.slice()
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .map(e => `
+        <div class="item item-top">
+          <div>
+            <b>${esc(e.date)} · ${esc(e.title)}</b>
+            <p>${esc(e.memo)}</p>
+          </div>
+          <button class="danger" onclick="deleteEvent('${e.id}')">삭제</button>
+        </div>
+      `).join("") ||
+    '<p class="small muted">등록된 일정이 없어요.</p>';
+
+  renderCalendarSelected();
+}
+
+function addEvent() {
+  const title = document.getElementById("eventTitle").value.trim();
+  const date = document.getElementById("eventDate").value;
+
+  if (!title || !date) {
+    return alert("날짜와 일정을 입력해 주세요.");
+  }
+
+  data.events.push({
+    id: uid(),
+    date,
+    title,
+    memo: document.getElementById("eventMemo").value
+  });
+
+  saveData();
+  selectedCalendarDate = date;
+  document.getElementById("eventTitle").value = "";
+  document.getElementById("eventMemo").value = "";
+  renderCalendar();
+}
+
+function deleteEvent(id) {
+  data.events = data.events.filter(e => e.id !== id);
+  saveData();
+  renderCalendar();
+}
+function renderAllRecords() {
+  const q = document.getElementById("recordSearch").value.trim().toLowerCase();
+  const f = document.getElementById("recordFilter").value;
+  const date = document.getElementById("recordDateSearch").value;
+
+  const filter = document.getElementById("recordFilter");
+  const previousValue = f;
+
+  filter.innerHTML =
+    '<option value="">전체 카테고리</option>' +
+    data.categories.map(c =>
+      `<option value="${esc(c)}">${esc(c)}</option>`
+    ).join("");
+
+  filter.value = previousValue;
+
+  const results = data.records.filter(r => {
+    const text = [
+      r.title || "",
+      r.content || "",
+      r.category || ""
+    ].join(" ").toLowerCase();
+
+    return (!f || r.category === f) &&
+      (!date || r.date === date) &&
+      (!q || text.includes(q));
+  });
+
+  document.getElementById("allRecords").innerHTML =
+    results.map(recordHTML).join("") ||
+    '<p class="muted small">검색 결과가 없어요.</p>';
+}
+function renderSettings(){
+ document.getElementById("accentColor").value=data.accent||"#687c69";
+ document.getElementById("displayName").value=data.displayName||"MY LIFE";
+ document.getElementById("categoryList").innerHTML=data.categories.map(c=>`<div class="item item-top"><span>${esc(c)}</span><button class="danger" onclick="removeCategory('${c}')">삭제</button></div>`).join("");
+}
+function setAccent(){data.accent=document.getElementById("accentColor").value;document.documentElement.style.setProperty("--accent",data.accent);saveData()}
+function saveDisplayName(){data.displayName=document.getElementById("displayName").value;document.querySelector(".brand").childNodes[0].textContent=data.displayName+" ";saveData()}
+function addCategory(){let v=document.getElementById("newCategory").value.trim();if(!v)return;if(!data.categories.includes(v))data.categories.push(v);document.getElementById("newCategory").value="";saveData();renderSettings()}
+function removeCategory(v){if(confirm(v+" 카테고리를 삭제할까요?")){data.categories=data.categories.filter(x=>x!==v);saveData();renderSettings()}}
+function exportData(){
+ let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="my-life-backup-"+today()+".json";a.click();URL.revokeObjectURL(url);
+}
+function importData(e){
+ let f=e.target.files[0];if(!f)return;let reader=new FileReader();
+ reader.onload=()=>{try{let obj=JSON.parse(reader.result);if(!confirm("현재 데이터를 백업 파일 내용으로 교체할까요?"))return;data={...structuredClone(defaultData),...obj};saveData();location.reload()}catch(err){alert("올바른 백업 파일이 아니에요.")}};
+ reader.readAsText(f);
+}
+function clearData(){if(confirm("정말 모든 데이터를 삭제할까요? 이 작업은 되돌릴 수 없어요.")){if(confirm("삭제 전에 백업했나요?")){localStorage.removeItem(KEY);location.reload()}}}
+async function enableNotifications(){if(!("Notification" in window))return alert("이 브라우저는 알림을 지원하지 않아요.");let p=await Notification.requestPermission();alert("알림 권한: "+p)}
+function testNotification(){if(!("Notification" in window)||Notification.permission!=="granted")return alert("먼저 알림 권한을 허용해 주세요.");new Notification("MY LIFE",{body:"알림 테스트입니다."})}
+
+function init(){
+ document.getElementById("todayLabel").textContent=new Date().toLocaleDateString("ko-KR",{year:"numeric",month:"long",day:"numeric",weekday:"long"});
+ ["mealTime"].forEach(id=>{let el=document.getElementById(id);if(el)el.value=new Date().toISOString().slice(0,16)});
+ ["exerciseDate","skinDate","eventDate","challengeStart"].forEach(id=>{let el=document.getElementById(id);if(el)el.value=today()});
+ if(data.accent)document.documentElement.style.setProperty("--accent",data.accent);
+ if(data.displayName)document.querySelector(".brand").childNodes[0].textContent=data.displayName+" ";
+ renderTimer();refresh();renderMeal();renderFitness();renderStudy();renderWriter();renderChallenges();
+}
+init();
+/* =========================
+   MY LIFE ARCHIVE DATA
+========================= */
+
+if (!data.lifeArchive) {
+  data.lifeArchive = {
+    selfDiscovery: [],
+    favorites: [],
+    capsules: [],
+    dailyQuestions: [],
+    experiences: [],
+    happiness: [],
+    skills: [],
+    monthlyChallenges: [],
+    timeLogs: [],
+    decisions: [],
+    timeline: [],
+    magazines: [],
+    randomMemory: []
+  };
+}
+
+const lifeArchiveQuestions = [
+  "요즘 내가 가장 중요하게 생각하는 것은?",
+  "최근 나를 가장 많이 웃게 한 일은?",
+  "내가 닮고 싶은 사람은 어떤 사람일까?",
+  "어떤 순간에 가장 나다운 모습을 발견할까?",
+  "올해 꼭 경험해 보고 싶은 것은?",
+  "내가 생각하는 좋은 하루란?",
+  "요즘 새롭게 발견한 나의 취향은?",
+  "나에게 용기를 주는 말은?",
+  "앞으로 더 자주 하고 싶은 일은?",
+  "미래의 내가 지금의 나에게 해 주었으면 하는 말은?"
+];
+
+function ensureLifeArchive() {
+  if (!data.lifeArchive) data.lifeArchive = {};
+
+  const defaults = {
+    selfDiscovery: [],
+    favorites: [],
+    capsules: [],
+    dailyQuestions: [],
+    experiences: [],
+    happiness: [],
+    skills: [],
+    monthlyChallenges: [],
+    timeLogs: [],
+    decisions: [],
+    timeline: [],
+    magazines: [],
+    randomMemory: []
+  };
+
+  Object.entries(defaults).forEach(([key, value]) => {
+    if (!Array.isArray(data.lifeArchive[key])) {
+      data.lifeArchive[key] = value;
+    }
+  });
+}
+
+ensureLifeArchive();
+
+function saveLifeArchive() {
+  ensureLifeArchive();
+  saveData();
+  renderLifeArchive();
+}
+
+function lifeArchiveItem(title, content, date = today()) {
+  return {
+    id: uid(),
+    title: title.trim(),
+    content: content.trim(),
+    date,
+    created: new Date().toISOString()
+  };
+}
+
+function deleteLifeArchiveItem(key, id) {
+  if (!confirm("이 기록을 삭제할까요?")) return;
+  data.lifeArchive[key] =
+    data.lifeArchive[key].filter(item => item.id !== id);
+  saveLifeArchive();
+}
+
+function renderLifeArchive() {
+  ensureLifeArchive();
+
+  const modules = [
+    ["selfDiscovery", "Self-Discovery", "나 자신을 알아가는 질문과 답변"],
+    ["favorites", "My Favorite Things", "내가 좋아하는 모든 것"],
+    ["capsules", "Memory Capsule", "미래의 나에게 보내는 편지"],
+    ["dailyQuestions", "Daily Question", "오늘의 질문"],
+    ["experiences", "Experience Archive", "특별했던 경험"],
+    ["happiness", "Happiness Archive", "행복했던 순간"],
+    ["skills", "Skill Tree", "배우고 성장하는 기술"],
+    ["monthlyChallenges", "Monthly Challenge", "이번 달의 도전"],
+    ["timeLogs", "Time Archive", "나의 시간 기록"],
+    ["decisions", "Decision Journal", "중요한 선택의 기록"],
+    ["timeline", "Life Timeline", "나의 인생 연표"],
+    ["magazines", "Monthly Magazine", "월간 회고 잡지"]
+  ];
+
+  document.getElementById("lifeArchiveDashboard").innerHTML = `
+    <div class="grid">
+      <div class="card">
+        <span class="muted small">전체 아카이브 기록</span>
+        <div class="stat">${Object.values(data.lifeArchive)
+          .reduce((sum, arr) => sum + arr.length, 0)}</div>
+      </div>
+      <div class="card">
+        <span class="muted small">행복 기록</span>
+        <div class="stat">${data.lifeArchive.happiness.length}</div>
+      </div>
+      <div class="card">
+        <span class="muted small">나의 경험</span>
+        <div class="stat">${data.lifeArchive.experiences.length}</div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("lifeArchiveModules").innerHTML =
+    modules.map(([key, title, description]) => `
+      <div class="card">
+        <h3>${title}</h3>
+        <p class="small muted">${description}</p>
+        <span class="tag">${data.lifeArchive[key].length}개 기록</span>
+        <button class="primary"
+          onclick="openLifeArchiveModule('${key}')">
+          열기
+        </button>
+      </div>
+    `).join("");
+
+  renderRandomMemory();
+}
+
+function openLifeArchiveModule(key) {
+  const titles = {
+    selfDiscovery: "Self-Discovery",
+    favorites: "My Favorite Things",
+    capsules: "Memory Capsule",
+    dailyQuestions: "Daily Question",
+    experiences: "Experience Archive",
+    happiness: "Happiness Archive",
+    skills: "Skill Tree",
+    monthlyChallenges: "Monthly Challenge",
+    timeLogs: "Time Archive",
+    decisions: "Decision Journal",
+    timeline: "Life Timeline",
+    magazines: "Monthly Magazine"
+  };
+
+  const fields = {
+    selfDiscovery: ["질문", "나의 답변"],
+    favorites: ["좋아하는 것", "좋아하는 이유"],
+    capsules: ["편지 제목", "미래의 나에게"],
+    dailyQuestions: ["오늘의 질문", "나의 답변"],
+    experiences: ["경험 제목", "경험과 느낀 점"],
+    happiness: ["행복했던 순간", "기억하고 싶은 이유"],
+    skills: ["배우고 싶은 기술", "현재 단계와 목표"],
+    monthlyChallenges: ["이번 달 목표", "실천 계획"],
+    timeLogs: ["활동 이름", "시간과 활동 내용"],
+    decisions: ["선택한 일", "선택 이유와 고민"],
+    timeline: ["사건 제목", "그때의 이야기"],
+    magazines: ["이번 달의 제목", "한 달의 기록"]
+  };
+
+  const box = document.getElementById("lifeArchiveModules");
+  const items = data.lifeArchive[key];
+
+  box.innerHTML = `
+    <div class="card" style="grid-column:1/-1">
+      <h2>${titles[key]}</h2>
+      <label>${fields[key][0]}</label>
+      <input id="lifeArchiveTitle" placeholder="${fields[key][0]}">
+
+      <label>${fields[key][1]}</label>
+      <textarea id="lifeArchiveContent"
+        placeholder="${fields[key][1]}"></textarea>
+
+      <label>날짜</label>
+      <input type="date" id="lifeArchiveDate" value="${today()}">
+
+      <div class="actions">
+        <button class="primary"
+          onclick="addLifeArchiveItem('${key}')">저장</button>
+        <button class="secondary"
+          onclick="renderLifeArchive()">목록으로</button>
+      </div>
+
+      <hr>
+      <div id="lifeArchiveItemList" class="list">
+        ${items.map(item => `
+          <div class="item">
+            <span class="small muted">${esc(item.date)}</span>
+            <h4>${esc(item.title)}</h4>
+            <p>${esc(item.content)}</p>
+            <button class="danger"
+              onclick="deleteLifeArchiveItem('${key}','${item.id}')">
+              삭제
+            </button>
+          </div>
+        `).join("") || '<p class="muted">아직 기록이 없어요.</p>'}
+      </div>
+    </div>
+  `;
+}
+
+function addLifeArchiveItem(key) {
+  const title = document.getElementById("lifeArchiveTitle").value.trim();
+  const content = document.getElementById("lifeArchiveContent").value.trim();
+  const date = document.getElementById("lifeArchiveDate").value || today();
+
+  if (!title || !content) {
+    return alert("제목과 내용을 모두 입력해 주세요.");
+  }
+
+  data.lifeArchive[key].unshift(lifeArchiveItem(title, content, date));
+  saveData();
+  openLifeArchiveModule(key);
+}
+
+function renderRandomMemory() {
+  const memories = [
+    ...data.lifeArchive.happiness,
+    ...data.lifeArchive.experiences,
+    ...data.lifeArchive.timeline,
+    ...data.lifeArchive.randomMemory
+  ];
+
+  const box = document.getElementById("lifeArchiveRandom");
+  if (!box) return;
+
+  box.innerHTML = `
+    <div class="card" style="margin-top:16px">
+      <h3>Random Memory</h3>
+      <p class="muted small">저장한 추억을 무작위로 다시 만나 보세요.</p>
+      <div id="randomMemoryResult">
+        <p class="small muted">버튼을 눌러 추억을 열어 보세요.</p>
+      </div>
+      <button class="primary" onclick="showRandomMemory()">
+        추억 뽑기
+      </button>
+    </div>
+  `;
+}
+
+function showRandomMemory() {
+  const memories = [
+    ...data.lifeArchive.happiness,
+    ...data.lifeArchive.experiences,
+    ...data.lifeArchive.timeline,
+    ...data.lifeArchive.randomMemory
+  ];
+
+  const result = document.getElementById("randomMemoryResult");
+
+  if (!memories.length) {
+    result.innerHTML = '<p>아직 추억이 없어요. 먼저 기록을 남겨 보세요!</p>';
+    return;
+  }
+
+  const memory = memories[Math.floor(Math.random() * memories.length)];
+
+  result.innerHTML = `
+    <div class="item">
+      <span class="small muted">${esc(memory.date)}</span>
+      <h3>${esc(memory.title)}</h3>
+      <p>${esc(memory.content)}</p>
+    </div>
+  `;
+}
+/* =========================
+   MY GROWTH ARCHIVE
+========================= */
+
+if (!data.growth) {
+  data.growth = {
+    goals: [],
+    habits: [],
+    habitChecks: {},
+    reviews: [],
+    books: [],
+    knowledge: [],
+    routines: [],
+    bucket: [],
+    moods: [],
+    missions: []
+  };
+}
+
+const growthDefaults = {
+  goals: [], habits: [], habitChecks: {}, reviews: [],
+  books: [], knowledge: [], routines: [], bucket: [],
+  moods: [], missions: []
+};
+
+Object.keys(growthDefaults).forEach(key => {
+  if (data.growth[key] === undefined) data.growth[key] = growthDefaults[key];
+});
+
+let gHabitMonthDate = new Date();
+let gCurrentMission = "";
+
+function gSave() {
+  saveData();
+  gRender();
+}
+
+function gVal(id) {
+  return document.getElementById(id).value.trim();
+}
+
+function gDate(id) {
+  return document.getElementById(id).value || today();
+}
+
+function gText(id, value = "") {
+  document.getElementById(id).value = value;
+}
+
+function gItem(title, meta, content, buttons = "") {
+  return `
+    <div class="growth-item">
+      <div class="growth-item-title">${esc(title)}</div>
+      <div class="growth-item-meta">${esc(meta || "")}</div>
+      <div class="growth-item-content">${esc(content || "")}</div>
+      ${buttons ? `<div class="growth-item-actions">${buttons}</div>` : ""}
+    </div>
+  `;
+}
+
+function gDelete(type, id) {
+  if (!confirm("이 항목을 삭제할까요?")) return;
+  data.growth[type] = data.growth[type].filter(x => x.id !== id);
+  gSave();
+}
+
+function gEdit(type, id) {
+  const item = data.growth[type].find(x => x.id === id);
+  if (!item) return;
+
+  if (type === "reviews") {
+    item.good = prompt("잘한 점", item.good || "") ?? item.good;
+    item.learn = prompt("아쉬웠던 점과 배운 점", item.learn || "") ?? item.learn;
+    item.next = prompt("다음 기간에 해 보고 싶은 것", item.next || "") ?? item.next;
+  } else if (type === "moods") {
+    item.feeling = prompt("오늘의 기분", item.feeling || "") ?? item.feeling;
+    item.energy = prompt("에너지 상태", item.energy || "") ?? item.energy;
+    item.memo = prompt("오늘의 한마디", item.memo || "") ?? item.memo;
+  } else {
+    const title = prompt("제목을 수정해 주세요.", item.title || "");
+    if (title === null) return;
+    if (!title.trim()) return alert("제목을 입력해 주세요.");
+    item.title = title.trim();
+
+    if (type === "goals") {
+      item.reason = prompt("목표를 세운 이유", item.reason || "") ?? item.reason;
+      item.category = prompt("목표 분야", item.category || "") ?? item.category;
+    } else if (type === "books") {
+      item.author = prompt("작가", item.author || "") ?? item.author;
+      item.status = prompt("읽은 상태", item.status || "") ?? item.status;
+      item.quote = prompt("기억하고 싶은 내용", item.quote || "") ?? item.quote;
+      item.thought = prompt("나의 생각", item.thought || "") ?? item.thought;
+    } else if (type === "knowledge") {
+      item.category = prompt("분야", item.category || "") ?? item.category;
+      item.content = prompt("핵심 내용", item.content || "") ?? item.content;
+      item.source = prompt("참고 링크", item.source || "") ?? item.source;
+    } else if (type === "routines") {
+      item.steps = prompt("실천 순서", item.steps || "") ?? item.steps;
+      item.category = prompt("루틴 구분", item.category || "") ?? item.category;
+    } else if (type === "bucket") {
+      item.memo = prompt("메모", item.memo || "") ?? item.memo;
+    }
+  }
+
+  gSave();
+}
+
+/* 01. 목표 관리 */
+
+function gAddGoal() {
+  const title = gVal("gGoalTitle");
+  if (!title) return alert("목표 이름을 입력해 주세요.");
+
+  data.growth.goals.unshift({
+    id: uid(),
+    title,
+    category: gVal("gGoalCategory"),
+    start: gDate("gGoalStart"),
+    end: gDate("gGoalEnd"),
+    reason: gVal("gGoalReason"),
+    steps: gVal("gGoalSteps").split("\n").map(x => x.trim()).filter(Boolean).map(text => ({text, done:false})),
+    done: false,
+    created: today()
+  });
+
+  ["gGoalTitle", "gGoalReason", "gGoalSteps"].forEach(id => gText(id));
+  gSave();
+}
+
+function gToggleGoal(id) {
+  const goal = data.growth.goals.find(x => x.id === id);
+  if (!goal) return;
+  goal.done = !goal.done;
+  gSave();
+}
+
+function gToggleGoalStep(goalId, index) {
+  const goal = data.growth.goals.find(x => x.id === goalId);
+  if (!goal || !goal.steps[index]) return;
+  goal.steps[index].done = !goal.steps[index].done;
+  gSave();
+}
+
+function gRenderGoals() {
+  const box = document.getElementById("gGoalList");
+  if (!data.growth.goals.length) {
+    box.innerHTML = '<div class="growth-empty">아직 등록한 목표가 없어요.</div>';
+    return;
+  }
+
+  box.innerHTML = data.growth.goals.map(goal => {
+    const total = goal.steps.length;
+    const completed = goal.steps.filter(x => x.done).length;
+    const percent = total ? Math.round(completed / total * 100) : 0;
+
+    return `
+      <div class="growth-item">
+        <div class="growth-item-title">
+          ${esc(goal.title)}
+          ${goal.done ? " · 완료" : ""}
+        </div>
+        <div class="growth-item-meta">
+          ${esc(goal.category)} · ${esc(goal.start)} ~ ${esc(goal.end)}
+        </div>
+        <div class="growth-item-content">${esc(goal.reason)}</div>
+        <div class="growth-progress"><span style="width:${percent}%"></span></div>
+        <div class="small muted">세부 목표 ${completed}/${total} 완료 (${percent}%)</div>
+        ${goal.steps.map((step, index) => `
+          <label class="growth-step">
+            <input type="checkbox" ${step.done ? "checked" : ""}
+              onchange="gToggleGoalStep('${goal.id}',${index})">
+            <span>${esc(step.text)}</span>
+          </label>
+        `).join("")}
+        <div class="growth-item-actions">
+          <button class="secondary" onclick="gToggleGoal('${goal.id}')">
+            ${goal.done ? "완료 취소" : "목표 완료"}
+          </button>
+          <button class="secondary" onclick="gEdit('goals','${goal.id}')">수정</button>
+          <button class="danger" onclick="gDelete('goals','${goal.id}')">삭제</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+/* 02. 습관 트래커 */
+
+function gAddHabit() {
+  const title = gVal("gHabitTitle");
+  if (!title) return alert("습관 이름을 입력해 주세요.");
+
+  data.growth.habits.push({id:uid(), title, created:today()});
+  gText("gHabitTitle");
+  gSave();
+}
+
+function gChangeHabitMonth(amount) {
+  gHabitMonthDate.setMonth(gHabitMonthDate.getMonth() + amount);
+  gRenderHabits();
+}
+
+function gToggleHabit(habitId, dateKey) {
+  const key = habitId + "_" + dateKey;
+  data.growth.habitChecks[key] = !data.growth.habitChecks[key];
+  gSave();
+}
+
+function gRenderHabits() {
+  const year = gHabitMonthDate.getFullYear();
+  const month = gHabitMonthDate.getMonth();
+  const days = new Date(year, month + 1, 0).getDate();
+
+  document.getElementById("gHabitMonth").textContent =
+    `${year}년 ${month + 1}월`;
+
+  const box = document.getElementById("gHabitTable");
+
+  if (!data.growth.habits.length) {
+    box.innerHTML = '<div class="growth-empty">먼저 관리할 습관을 추가해 주세요.</div>';
+    return;
+  }
+
+  let html = '<table class="growth-table"><thead><tr><th>습관</th>';
+  for (let d = 1; d <= days; d++) html += `<th>${d}</th>`;
+  html += '<th>실천</th><th>관리</th></tr></thead><tbody>';
+
+  data.growth.habits.forEach(habit => {
+    let count = 0;
+    html += `<tr><td style="text-align:left;white-space:nowrap">${esc(habit.title)}</td>`;
+
+    for (let d = 1; d <= days; d++) {
+      const dateKey = `${year}-${String(month+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+      const key = habit.id + "_" + dateKey;
+      const checked = !!data.growth.habitChecks[key];
+      if (checked) count++;
+
+      html += `
+        <td>
+          <button class="${checked ? "checked" : ""}"
+            onclick="gToggleHabit('${habit.id}','${dateKey}')">
+            ${checked ? "✓" : "·"}
+          </button>
+        </td>
+      `;
+    }
+
+    html += `
+      <td>${count}/${days}</td>
+      <td><button class="danger" onclick="gDelete('habits','${habit.id}')">삭제</button></td>
+    </tr>`;
+  });
+
+  html += "</tbody></table>";
+  box.innerHTML = html;
+}
+
+/* 03. 회고 */
+
+function gAddReview() {
+  const good = gVal("gReviewGood");
+  if (!good) return alert("이번 기간에 잘한 점을 적어 주세요.");
+
+  data.growth.reviews.unshift({
+    id:uid(),
+    type:gVal("gReviewType"),
+    date:gDate("gReviewDate"),
+    good,
+    learn:gVal("gReviewLearn"),
+    next:gVal("gReviewNext")
+  });
+
+  ["gReviewGood","gReviewLearn","gReviewNext"].forEach(id => gText(id));
+  gSave();
+}
+
+function gRenderReviews() {
+  document.getElementById("gReviewList").innerHTML =
+    data.growth.reviews.map(x => `
+      <div class="growth-item">
+        <div class="growth-item-title">${x.type === "weekly" ? "주간 회고" : "월간 회고"} · ${esc(x.date)}</div>
+        <div class="growth-item-content">
+          <strong>잘한 점</strong>
+          ${esc(x.good)}
+          <br><strong>아쉬웠던 점과 배운 점</strong>
+          ${esc(x.learn)}
+          <br><strong>다음 계획</strong>
+          ${esc(x.next)}
+        </div>
+        <div class="growth-item-actions">
+          <button class="secondary" onclick="gEdit('reviews','${x.id}')">수정</button>
+          <button class="danger" onclick="gDelete('reviews','${x.id}')">삭제</button>
+        </div>
+      </div>
+    `).join("") || '<div class="growth-empty">아직 작성한 회고가 없어요.</div>';
+}
+
+/* 04. 독서 노트 */
+
+function gAddBook() {
+  const title = gVal("gBookTitle");
+  if (!title) return alert("책 제목을 입력해 주세요.");
+
+  data.growth.books.unshift({
+    id:uid(), title,
+    author:gVal("gBookAuthor"),
+    date:gDate("gBookDate"),
+    status:gVal("gBookStatus"),
+    quote:gVal("gBookQuote"),
+    thought:gVal("gBookThought")
+  });
+
+  ["gBookTitle","gBookAuthor","gBookQuote","gBookThought"].forEach(id => gText(id));
+  gSave();
+}
+
+function gRenderBooks() {
+  document.getElementById("gBookList").innerHTML =
+    data.growth.books.map(x => `
+      <div class="growth-item">
+        <div class="growth-item-title">${esc(x.title)}</div>
+        <div class="growth-item-meta">${esc(x.author)} · ${esc(x.date)} · ${esc(x.status)}</div>
+        <div class="growth-item-content"><strong>기억하고 싶은 내용</strong>
+${esc(x.quote)}
+<strong>나의 생각</strong>
+${esc(x.thought)}</div>
+        <div class="growth-item-actions">
+          <button class="secondary" onclick="gEdit('books','${x.id}')">수정</button>
+          <button class="danger" onclick="gDelete('books','${x.id}')">삭제</button>
+        </div>
+      </div>
+    `).join("") || '<div class="growth-empty">아직 저장한 독서 노트가 없어요.</div>';
+}
+
+/* 05. 지식 아카이브 */
+
+function gAddKnowledge() {
+  const title = gVal("gKnowledgeTitle");
+  if (!title) return alert("제목을 입력해 주세요.");
+
+  const source = gVal("gKnowledgeSource");
+  if (source && !safeWebUrl(source)) {
+    return alert("참고 링크는 http 또는 https 주소로 입력해 주세요.");
+  }
+
+  data.growth.knowledge.unshift({
+    id:uid(), title,
+    category:gVal("gKnowledgeCategory"),
+    content:gVal("gKnowledgeContent"),
+    source:source ? safeWebUrl(source) : "",
+    date:today()
+  });
+
+  ["gKnowledgeTitle","gKnowledgeCategory","gKnowledgeContent","gKnowledgeSource"].forEach(id => gText(id));
+  gSave();
+}
+
+function gRenderKnowledge() {
+  document.getElementById("gKnowledgeList").innerHTML =
+    data.growth.knowledge.map(x => `
+      <div class="growth-item">
+        <div class="growth-item-title">${esc(x.title)}</div>
+        <div class="growth-item-meta">${esc(x.category)} · ${esc(x.date)}</div>
+        <div class="growth-item-content">${esc(x.content)}</div>
+        ${x.source ? `<p class="small"><a href="${esc(x.source)}" target="_blank" rel="noopener noreferrer">참고 링크 열기</a></p>` : ""}
+        <div class="growth-item-actions">
+          <button class="secondary" onclick="gEdit('knowledge','${x.id}')">수정</button>
+          <button class="danger" onclick="gDelete('knowledge','${x.id}')">삭제</button>
+        </div>
+      </div>
+    `).join("") || '<div class="growth-empty">아직 저장한 지식이 없어요.</div>';
+}
+
+/* 07. 루틴 관리 */
+
+function gAddRoutine() {
+  const title = gVal("gRoutineTitle");
+  if (!title) return alert("루틴 이름을 입력해 주세요.");
+
+  data.growth.routines.unshift({
+    id:uid(), title,
+    category:gVal("gRoutineType"),
+    steps:gVal("gRoutineSteps")
+  });
+
+  ["gRoutineTitle","gRoutineSteps"].forEach(id => gText(id));
+  gSave();
+}
+
+function gRenderRoutines() {
+  document.getElementById("gRoutineList").innerHTML =
+    data.growth.routines.map(x => `
+      <div class="growth-item">
+        <div class="growth-item-title">${esc(x.title)}</div>
+        <div class="growth-item-meta">${esc(x.category)}</div>
+        <div class="growth-item-content">${esc(x.steps)}</div>
+        <div class="growth-item-actions">
+          <button class="secondary" onclick="gEdit('routines','${x.id}')">수정</button>
+          <button class="danger" onclick="gDelete('routines','${x.id}')">삭제</button>
+        </div>
+      </div>
+    `).join("") || '<div class="growth-empty">아직 만든 루틴이 없어요.</div>';
+}
+
+/* 08. 버킷리스트 */
+
+function gAddBucket() {
+  const title = gVal("gBucketTitle");
+  if (!title) return alert("해 보고 싶은 일을 입력해 주세요.");
+
+  data.growth.bucket.unshift({id:uid(), title, done:false, memo:""});
+  gText("gBucketTitle");
+  gSave();
+}
+
+function gToggleBucket(id) {
+  const item = data.growth.bucket.find(x => x.id === id);
+  if (!item) return;
+  item.done = !item.done;
+  gSave();
+}
+
+function gRenderBucket() {
+  document.getElementById("gBucketList").innerHTML =
+    data.growth.bucket.map(x => `
+      <div class="growth-item">
+        <label class="growth-step">
+          <input type="checkbox" ${x.done ? "checked" : ""}
+            onchange="gToggleBucket('${x.id}')">
+          <span style="${x.done ? "text-decoration:line-through;color:var(--muted)" : ""}">
+            ${esc(x.title)}
+          </span>
+        </label>
+        <div class="growth-item-actions">
+          <button class="secondary" onclick="gEdit('bucket','${x.id}')">수정</button>
+          <button class="danger" onclick="gDelete('bucket','${x.id}')">삭제</button>
+        </div>
+      </div>
+    `).join("") || '<div class="growth-empty">버킷리스트를 채워 보세요.</div>';
+}
+
+/* 09. 컨디션 기록 */
+
+function gAddMood() {
+  data.growth.moods.unshift({
+    id:uid(),
+    date:gDate("gMoodDate"),
+    feeling:gVal("gMoodFeeling"),
+    energy:gVal("gMoodEnergy"),
+    memo:gVal("gMoodMemo")
+  });
+
+  gText("gMoodMemo");
+  gSave();
+}
+
+function gRenderMoods() {
+  document.getElementById("gMoodList").innerHTML =
+    data.growth.moods.map(x => `
+      <div class="growth-item">
+        <div class="growth-item-title">${esc(x.date)} · ${esc(x.feeling)}</div>
+        <div class="growth-item-meta">에너지: ${esc(x.energy)}</div>
+        <div class="growth-item-content">${esc(x.memo)}</div>
+        <div class="growth-item-actions">
+          <button class="secondary" onclick="gEdit('moods','${x.id}')">수정</button>
+          <button class="danger" onclick="gDelete('moods','${x.id}')">삭제</button>
+        </div>
+      </div>
+    `).join("") || '<div class="growth-empty">아직 컨디션 기록이 없어요.</div>';
+}
+
+/* 10. 랜덤 미션 */
+
+const gMissionPool = [
+  "오늘 새롭게 알게 된 사실 하나를 기록하기",
+  "관심 있는 분야의 글이나 책 10분 읽기",
+  "내일 할 일 세 가지 정리하기",
+  "고마웠던 일 세 가지 떠올리기",
+  "미뤄 둔 작은 일 하나 마무리하기",
+  "새로운 단어 다섯 개 알아보기",
+  "좋아하는 음악을 들으며 잠깐 쉬기",
+  "책상이나 가방 한 곳 정리하기",
+  "오늘의 생각을 짧게 일기로 남기기",
+  "관심 있는 취미에 15분 투자하기",
+  "가족이나 친구에게 따뜻한 말 건네기",
+  "이번 주 목표를 다시 확인하기",
+  "새로운 주제 하나를 찾아보기",
+  "내가 잘한 일 하나 적어 보기",
+  "내일의 나에게 응원 한마디 남기기"
+];
+
+function gDrawMission() {
+  const pool = gMissionPool.filter(x => x !== gCurrentMission);
+  gCurrentMission = pool[Math.floor(Math.random() * pool.length)];
+  document.getElementById("gMissionText").textContent = gCurrentMission;
+}
+
+function gCompleteMission() {
+  if (!gCurrentMission) return alert("먼저 미션을 뽑아 주세요.");
+
+  data.growth.missions.unshift({
+    id:uid(),
+    title:gCurrentMission,
+    date:today()
+  });
+
+  gCurrentMission = "";
+  document.getElementById("gMissionText").textContent = "완료했어요! 새로운 미션을 뽑아 보세요.";
+  gSave();
+}
+
+function gRenderMissions() {
+  document.getElementById("gMissionList").innerHTML =
+    data.growth.missions.map(x => `
+      <div class="growth-item">
+        <div class="growth-item-title">✓ ${esc(x.title)}</div>
+        <div class="growth-item-meta">${esc(x.date)} 완료</div>
+        <div class="growth-item-actions">
+          <button class="danger" onclick="gDelete('missions','${x.id}')">삭제</button>
+        </div>
+      </div>
+    `).join("") || '<div class="growth-empty">완료한 미션이 여기에 쌓여요.</div>';
+}
+
+/* 통계와 전체 렌더링 */
+
+function gRenderStats() {
+  const studyMinutes = (data.records || [])
+    .filter(x => x.category === "공부")
+    .reduce((sum, x) => {
+      const match = String(x.content || "").match(/(\d+)\s*분/);
+      return sum + (match ? Number(match[1]) : 0);
+    }, 0);
+
+  const checks = Object.values(data.growth.habitChecks).filter(Boolean).length;
+  const completedGoals = data.growth.goals.filter(x => x.done).length;
+  const completedBucket = data.growth.bucket.filter(x => x.done).length;
+  const completedMissions = data.growth.missions.length;
+
+  document.getElementById("growthGoalCount").textContent =
+    data.growth.goals.filter(x => !x.done).length;
+  document.getElementById("growthHabitCount").textContent = checks;
+  document.getElementById("growthMissionCount").textContent = completedMissions;
+
+  document.getElementById("gStatStudy").textContent =
+    studyMinutes >= 60
+      ? `${Math.floor(studyMinutes / 60)}시간 ${studyMinutes % 60}분`
+      : `${studyMinutes}분`;
+
+  document.getElementById("gStatBooks").textContent =
+    data.growth.books.filter(x => x.status === "완독").length + "권";
+  document.getElementById("gStatGoals").textContent = completedGoals + "개";
+  document.getElementById("gStatHabits").textContent = checks + "회";
+  document.getElementById("gStatKnowledge").textContent = data.growth.knowledge.length + "개";
+  document.getElementById("gStatBucket").textContent = completedBucket + "개";
+
+  document.getElementById("gGrowthMessage").textContent =
+    `목표 ${completedGoals}개 완료 · 습관 ${checks}회 실천 · 미션 ${completedMissions}개 완료`;
+}
+
+function gRender() {
+  if (!document.getElementById("page-growth")) return;
+  gRenderGoals();
+  gRenderHabits();
+  gRenderReviews();
+  gRenderBooks();
+  gRenderKnowledge();
+  gRenderRoutines();
+  gRenderBucket();
+  gRenderMoods();
+  gRenderMissions();
+  gRenderStats();
+}
+
+/* 페이지 진입 시 렌더링 */
+document.querySelectorAll('.nav-btn[data-page="growth"]').forEach(button => {
+  button.addEventListener("click", () => {
+    setTimeout(gRender, 0);
+  });
+});
+
+/* 날짜 입력 기본값 */
+[
+  "gGoalStart", "gGoalEnd", "gReviewDate",
+  "gBookDate", "gMoodDate"
+].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.value = today();
+});
+
+/* 처음 화면을 열 때 데이터 표시 */
+gRender();
+</script>
+</body>
+</html>
