@@ -2889,6 +2889,61 @@ select:focus {
   margin-top:12px;
 }
 
+.bg-question-card {
+  background:var(--soft);
+  border:1px solid var(--line);
+  padding:25px;
+  margin-top:16px;
+  min-height:150px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.bg-question-card h3 {
+  font-family:var(--serif);
+  font-size:21px;
+  line-height:1.7;
+  margin:10px 0 0;
+  color:var(--ink);
+  overflow-wrap:anywhere;
+}
+
+.bg-question-card + .bg-actions {
+  margin-top:14px;
+}
+
+.bg-panel select {
+  width:100%;
+  max-width:100%;
+  padding:11px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink);
+  border-radius:3px;
+}
+
+#bgQuestionImportText {
+  width:100%;
+  min-height:130px;
+  padding:12px;
+  border:1px solid var(--line);
+  background:#fffefa;
+  color:var(--ink);
+  line-height:1.7;
+  resize:vertical;
+}
+
+@media(max-width:700px) {
+  .bg-question-card {
+    padding:18px;
+  }
+
+  .bg-question-card h3 {
+    font-size:18px;
+  }
+}
+
 @media(max-width:700px) {
   .bg-overview {
     grid-template-columns:repeat(2,minmax(0,1fr));
@@ -3743,6 +3798,7 @@ initializeInnerWorldData();
    BEYOND GROWTH DATA
 ======================================== */
 
+
 function initializeBeyondGrowthData() {
   const defaults = {
     curiosity: [],
@@ -3750,7 +3806,8 @@ function initializeBeyondGrowthData() {
     comfort: [],
     manual: [],
     random: [],
-    simulator: []
+    simulator: [],
+    customPrompts: {}
   };
 
   if (!data.beyondGrowth || typeof data.beyondGrowth !== "object") {
@@ -3762,16 +3819,25 @@ function initializeBeyondGrowthData() {
     };
   }
 
-  Object.keys(defaults).forEach(key => {
+  ["curiosity","skills","comfort","manual","random","simulator"].forEach(key => {
     if (!Array.isArray(data.beyondGrowth[key])) {
       data.beyondGrowth[key] = [];
     }
   });
 
+  if (
+    !data.beyondGrowth.customPrompts ||
+    typeof data.beyondGrowth.customPrompts !== "object" ||
+    Array.isArray(data.beyondGrowth.customPrompts)
+  ) {
+    data.beyondGrowth.customPrompts = {};
+  }
+
   saveData();
 }
 
 initializeBeyondGrowthData();
+
 
 function loadData(){
  try{return {...structuredClone(defaultData),...JSON.parse(localStorage.getItem(KEY)||"{}")}}
@@ -11520,6 +11586,169 @@ function innerWorldMoodDelete(date) {
 let bgCurrentTab = "curiosity";
 let bgEditingId = null;
 
+let bgQuestionCurrent = null;
+let bgQuestionCategory = "전체";
+
+const bgQuestionBank = [
+  {category:"자기이해",question:"나는 어떤 상황에서 시간 가는 줄 모르고 몰입할까?"},
+  {category:"자기이해",question:"내가 중요하게 생각하지만 평소에는 잘 의식하지 못하는 가치는 무엇일까?"},
+  {category:"자기이해",question:"나는 어떤 종류의 칭찬을 들었을 때 가장 오래 기억할까?"},
+  {category:"자기이해",question:"내가 반복해서 선택하는 것들에는 어떤 공통점이 있을까?"},
+  {category:"자기이해",question:"나는 어떤 환경에서 새로운 아이디어를 가장 잘 떠올릴까?"},
+  {category:"자기이해",question:"지금의 나와 몇 년 전의 나는 무엇이 가장 달라졌을까?"},
+  {category:"심리",question:"사람은 왜 자신에게 익숙한 생각을 더 편하게 느낄까?"},
+  {category:"심리",question:"기억은 시간이 지나면서 왜 달라지기도 할까?"},
+  {category:"심리",question:"사람마다 같은 상황을 다르게 해석하는 이유는 무엇일까?"},
+  {category:"심리",question:"새로운 습관이 자리 잡는 데에는 어떤 요소들이 영향을 줄까?"},
+  {category:"심리",question:"우리는 왜 다른 사람의 시선을 의식하게 될까?"},
+  {category:"과학",question:"잠을 자는 동안 뇌에서는 어떤 일이 일어날까?"},
+  {category:"과학",question:"동물들은 세상을 인간과 어떻게 다르게 인식할까?"},
+  {category:"과학",question:"식물은 주변 환경의 변화를 어떻게 감지할까?"},
+  {category:"과학",question:"우주에는 우리가 아직 발견하지 못한 현상이 얼마나 많을까?"},
+  {category:"과학",question:"소리와 빛은 왜 서로 다른 방식으로 전달될까?"},
+  {category:"예술",question:"어떤 작품은 왜 오랜 시간이 지나도 사람들에게 사랑받을까?"},
+  {category:"예술",question:"색깔은 사람의 기분이나 작품의 분위기에 어떤 영향을 줄까?"},
+  {category:"예술",question:"좋은 이야기를 만드는 데 가장 중요한 요소는 무엇일까?"},
+  {category:"예술",question:"같은 장면을 그림과 글로 표현하면 무엇이 달라질까?"},
+  {category:"예술",question:"예술 작품의 아름다움은 객관적으로 판단할 수 있을까?"},
+  {category:"역사",question:"역사 속 사람들은 오늘날과 무엇이 가장 달랐을까?"},
+  {category:"역사",question:"하나의 발명품이 사회 전체를 바꾼 사례에는 무엇이 있을까?"},
+  {category:"역사",question:"우리가 당연하게 여기는 생활 방식은 언제부터 시작되었을까?"},
+  {category:"역사",question:"역사적 사건을 기록한 사람의 관점은 기록에 어떤 영향을 줄까?"},
+  {category:"철학",question:"좋은 삶이란 무엇일까?"},
+  {category:"철학",question:"사람은 왜 정답이 없는 질문에도 답을 찾으려 할까?"},
+  {category:"철학",question:"나를 나답게 만드는 것은 기억일까, 선택일까, 경험일까?"},
+  {category:"철학",question:"모두에게 공평한 선택이 항상 올바른 선택일까?"},
+  {category:"철학",question:"행복은 결과에 가까울까, 과정에 가까울까?"},
+  {category:"일상",question:"매일 반복하는 행동 중 새롭게 관찰해 볼 만한 것은 무엇일까?"},
+  {category:"일상",question:"내가 좋아하는 공간에는 어떤 공통적인 특징이 있을까?"},
+  {category:"일상",question:"평범한 물건 하나에도 어떤 이야기가 숨어 있을까?"},
+  {category:"일상",question:"내가 자주 사용하는 단어에는 어떤 생각이 담겨 있을까?"},
+  {category:"일상",question:"평소와 다른 방식으로 하루를 보내면 무엇을 발견할 수 있을까?"},
+  {category:"창의력",question:"서로 전혀 관련 없어 보이는 두 분야를 연결하면 어떤 아이디어가 나올까?"},
+  {category:"창의력",question:"불편한 문제를 완전히 다른 관점에서 바라보면 어떻게 달라질까?"},
+  {category:"창의력",question:"아무런 제한이 없다면 어떤 새로운 공간이나 서비스를 만들고 싶을까?"},
+  {category:"창의력",question:"하나의 사물을 열 가지 다른 용도로 활용할 수 있을까?"},
+  {category:"창의력",question:"미래의 일상은 지금과 어떤 점에서 달라져 있을까?"}
+];
+
+function bgDrawQuestion() {
+  let pool = bgQuestionBank.filter(item =>
+    bgQuestionCategory === "전체" ||
+    item.category === bgQuestionCategory
+  );
+
+  if (!pool.length) pool = bgQuestionBank;
+
+  let available = pool.filter(item =>
+    !bgQuestionCurrent || item.question !== bgQuestionCurrent.question
+  );
+
+  if (!available.length) available = pool;
+
+  bgQuestionCurrent =
+    available[Math.floor(Math.random() * available.length)];
+
+  const question = document.getElementById("bgQuestionText");
+  const category = document.getElementById("bgQuestionCategory");
+
+  if (question) question.textContent = bgQuestionCurrent.question;
+  if (category) category.value = bgQuestionCategory;
+}
+
+function bgQuestionChangeCategory(value) {
+  bgQuestionCategory = value;
+  bgDrawQuestion();
+}
+
+function bgQuestionSave() {
+  if (!bgQuestionCurrent) return;
+
+  const exists = data.beyondGrowth.curiosity.some(item =>
+    item.title === bgQuestionCurrent.question
+  );
+
+  if (exists) {
+    alert("이미 저장한 질문이에요.");
+    return;
+  }
+
+  data.beyondGrowth.curiosity.unshift({
+    id:uid(),
+    title:bgQuestionCurrent.question,
+    context:"질문 탐색 공간에서 발견한 질문",
+    details:"",
+    outcome:"",
+    related:"",
+    createdAt:today(),
+    updatedAt:today()
+  });
+
+  saveData();
+  renderBeyondGrowth();
+
+  alert("질문을 호기심 지도에 저장했어요.");
+}
+
+function bgQuestionUse() {
+  if (!bgQuestionCurrent) return;
+
+  const title = document.getElementById("bg_title");
+  const context = document.getElementById("bg_context");
+
+  if (title) title.value = bgQuestionCurrent.question;
+  if (context) context.value = "이 질문이 궁금해진 이유와 탐구하고 싶은 방향";
+
+  document.getElementById("bgWorkspace")
+    .scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function bgQuestionImport() {
+  const input = document.getElementById("bgQuestionImportText");
+  if (!input) return;
+
+  const lines = input.value
+    .split("\n")
+    .map(line => line
+      .replace(/^\s*(?:[-*•]|\d+[.)])\s*/,"")
+      .trim()
+    )
+    .filter(Boolean);
+
+  if (!lines.length) {
+    alert("먼저 AI가 생성한 질문을 붙여넣어 주세요.");
+    return;
+  }
+
+  let added = 0;
+
+  lines.forEach(question => {
+    const exists = data.beyondGrowth.curiosity.some(item =>
+      item.title === question
+    );
+
+    if (exists) return;
+
+    data.beyondGrowth.curiosity.unshift({
+      id:uid(),
+      title:question,
+      context:"AI가 생성한 질문",
+      details:"",
+      outcome:"",
+      related:"",
+      createdAt:today(),
+      updatedAt:today()
+    });
+
+    added++;
+  });
+
+  saveData();
+  renderBeyondGrowth();
+
+  alert(`${added}개의 질문을 저장했어요.`);
+}
+
 const bgModules = {
   curiosity: {
     title:"CURIOSITY MAP",
@@ -11588,6 +11817,101 @@ const bgModules = {
     ]
   }
 };
+
+function bgQuestionRender() {
+  if (!bgQuestionCurrent) {
+    bgQuestionCurrent = bgQuestionBank[
+      Math.floor(Math.random() * bgQuestionBank.length)
+    ];
+  }
+
+  const categories = [
+    "전체",
+    "자기이해",
+    "심리",
+    "과학",
+    "예술",
+    "역사",
+    "철학",
+    "일상",
+    "창의력"
+  ];
+
+  return `
+    <div class="bg-panel">
+      <span class="bg-eyebrow">QUESTION OF THE MOMENT</span>
+      <h2>오늘은 무엇이 궁금한가요?</h2>
+      <p class="bg-description">
+        질문을 직접 찾을 필요 없어요. 마음에 드는 질문이 나올 때까지
+        새로운 질문을 받아 보세요. 답변하지 않고 질문만 모아도 괜찮아요.
+      </p>
+
+      <div class="bg-field">
+        <label for="bgQuestionCategory">질문 분야</label>
+        <select
+          id="bgQuestionCategory"
+          onchange="bgQuestionChangeCategory(this.value)"
+        >
+          ${categories.map(category => `
+            <option
+              value="${category}"
+              ${category === bgQuestionCategory ? "selected" : ""}
+            >${category}</option>
+          `).join("")}
+        </select>
+      </div>
+
+      <div class="bg-question-card">
+        <span class="bg-tag">YOUR NEW QUESTION</span>
+        <h3 id="bgQuestionText">${bgEscape(bgQuestionCurrent.question)}</h3>
+      </div>
+
+      <div class="bg-actions">
+        <button class="bg-primary" onclick="bgDrawQuestion()">
+          ✧ 다른 질문 받기
+        </button>
+        <button onclick="bgQuestionSave()">
+          질문만 저장하기
+        </button>
+        <button onclick="bgQuestionUse()">
+          이 질문으로 기록하기
+        </button>
+      </div>
+    </div>
+
+    <div class="bg-panel">
+      <h3>AI QUESTION GENERATOR</h3>
+      <p class="bg-description">
+        더 독특하고 깊이 있는 질문이 필요하다면 AI에게 새로운 질문을
+        만들어 달라고 요청할 수 있어요.
+      </p>
+
+      <div class="bg-actions">
+        <button class="bg-primary" onclick="bgPromptCreate()">
+          AI 질문 생성 프롬프트 열기
+        </button>
+      </div>
+
+      <label for="bgQuestionImportText">
+        AI가 만들어 준 질문 붙여넣기
+      </label>
+      <textarea
+        id="bgQuestionImportText"
+        placeholder="AI가 생성한 질문을 여기에 붙여넣으세요.&#10;질문이 여러 개라면 줄을 나누어 붙여넣으면 돼요."
+      ></textarea>
+
+      <div class="bg-actions">
+        <button class="bg-primary" onclick="bgQuestionImport()">
+          질문 여러 개 한 번에 저장
+        </button>
+      </div>
+
+      <p class="bg-note">
+        질문은 한 줄에 하나씩 붙여넣으면 가장 깔끔하게 저장돼요.
+      </p>
+    </div>
+  `;
+}
 
 function bgEscape(value) {
   return esc(value || "");
@@ -11835,6 +12159,127 @@ function bgListRender() {
   return list.map(bgCardRender).join("");
 }
 
+
+function bgPromptDefaultTemplate() {
+  const templates = {
+    curiosity: `너는 나의 호기심을 확장해 주는 탐구 파트너야.
+
+아래 주제를 바탕으로 새로운 질문을 만들어 줘.
+
+[나의 주제와 관심사]
+{{CONTEXT}}
+
+다음 기준으로 질문을 만들어 줘.
+
+1. 흥미롭고 새로운 질문 15개
+2. 쉬운 질문부터 깊이 있는 질문까지 단계별 구성
+3. 서로 다른 학문과 분야를 연결하는 질문
+4. 평소 당연하게 생각했던 것을 새롭게 바라보는 질문
+5. 직접 조사하거나 관찰해 볼 수 있는 질문
+
+질문은 서로 중복되지 않게 만들어 줘.
+질문만 나열하지 말고 각 질문이 흥미로운 이유도 짧게 설명해 줘.
+사실과 추측을 구분해 줘.`,
+
+    skills: `너는 나의 능력 개발을 도와주는 학습 코치야.
+
+[나의 관심 능력과 현재 상황]
+{{CONTEXT}}
+
+다음 내용을 만들어 줘.
+
+1. 해당 능력을 구성하는 세부 능력
+2. 초급부터 고급까지의 성장 단계
+3. 단계별 실습 과제
+4. 실력을 확인할 수 있는 결과물
+5. 초보자도 시도할 수 있는 연습 방법
+6. 다음 단계로 넘어가기 위한 기준
+7. 흥미를 유지할 수 있는 프로젝트 아이디어
+
+막연한 격려보다 구체적인 연습 방법을 제시해 줘.`,
+
+    comfort: `너는 새로운 경험을 추천하는 탐험 가이드야.
+
+[현재 관심사와 경험]
+{{CONTEXT}}
+
+다음 내용을 제안해 줘.
+
+1. 새롭게 시도할 수 있는 경험 10개
+2. 각 경험의 구체적인 실행 방법
+3. 준비해야 할 것
+4. 예상 소요 시간
+5. 경험을 통해 발견할 수 있는 점
+6. 경험 후 돌아볼 질문
+7. 비슷한 분야의 후속 경험
+
+안전하고 현실적으로 실행할 수 있는 활동을 추천해 줘.
+비용이나 장소가 필요한 활동은 대체할 수 있는 방법도 제안해 줘.`,
+
+    manual: `너는 나의 자기이해를 돕는 분석 파트너야.
+
+[나에 대한 기록]
+{{CONTEXT}}
+
+다음 내용을 정리해 줘.
+
+1. 기록에서 발견되는 반복적인 특징
+2. 내가 선호하는 환경과 방식
+3. 나에게 도움이 될 수 있는 학습 및 작업 방법
+4. 새롭게 탐색해 볼 나의 특성
+5. 일상에서 활용할 수 있는 방법
+6. 스스로 확인해 보면 좋을 질문
+
+제한된 기록만으로 나를 단정하지 마.
+관찰된 사실과 가능한 해석을 분리해 줘.`,
+
+    random: `너는 안전하고 흥미로운 일상 경험을 제안하는 미션 기획자야.
+
+[나의 관심사와 현재 상황]
+{{CONTEXT}}
+
+다음 조건으로 새로운 미션 15개를 만들어 줘.
+
+1. 짧은 시간에 할 수 있는 미션
+2. 새로운 지식을 발견하는 미션
+3. 창의력을 사용하는 미션
+4. 주변을 새로운 관점으로 관찰하는 미션
+5. 예술과 문화에 관한 미션
+6. 혼자서도 안전하게 할 수 있는 미션
+
+각 미션에는 실행 방법과 예상 시간,
+완료 후 생각해 볼 질문을 포함해 줘.
+위험하거나 무리한 활동은 제외해 줘.`,
+
+    simulator: `너는 중립적인 의사결정을 돕는 분석 파트너야.
+
+[현재 상황과 선택지]
+{{CONTEXT}}
+
+다음 내용을 분석해 줘.
+
+1. 선택지별 장점과 단점
+2. 각 선택에 필요한 시간과 노력
+3. 단기적으로 고려할 점
+4. 장기적으로 고려할 점
+5. 예상하지 못한 변수
+6. 내가 중요하게 생각할 판단 기준
+7. 결정을 내리기 전에 확인할 질문
+
+어느 한쪽을 무조건 정답이라고 말하지 마.
+미래를 확정적으로 예측하지 말고 여러 가능성을 중립적으로 설명해 줘.
+최종 결정은 내가 내릴 수 있도록 도와줘.`
+  };
+
+  return templates[bgCurrentTab] || templates.curiosity;
+}
+
+function bgPromptTemplate() {
+  const saved = data.beyondGrowth.customPrompts[bgCurrentTab];
+
+  return saved || bgPromptDefaultTemplate();
+}
+
 function bgPromptBuild(item) {
   const config = bgModules[bgCurrentTab];
 
@@ -11847,101 +12292,13 @@ function bgPromptBuild(item) {
         return label + ": " + (field ? field.value : "");
       }).join("\n");
 
-  const prompts = {
-    curiosity: `
-너는 나의 탐구 파트너야.
+  const template = bgPromptTemplate();
 
-다음은 내가 궁금해하는 주제야.
+  if (template.includes("{{CONTEXT}}")) {
+    return template.replaceAll("{{CONTEXT}}",context);
+  }
 
-${context}
-
-이 주제를 더 깊이 탐구할 수 있도록 도와줘.
-
-1. 흥미로운 하위 질문 10개
-2. 서로 다른 학문적 관점
-3. 탐구하기 좋은 순서
-4. 참고할 만한 자료의 종류
-5. 내가 직접 생각해 볼 질문
-
-사실과 추측을 구분하고, 확인되지 않은 정보는 사실처럼 단정하지 마.
-`,
-    skills: `
-너는 나의 능력 성장 코치야.
-
-${context}
-
-다음 내용을 작성해 줘.
-
-1. 이 능력을 구성하는 세부 능력
-2. 초급부터 고급까지의 발전 단계
-3. 실제로 할 수 있는 연습 과제
-4. 성장 여부를 확인할 수 있는 결과물
-5. 일주일 동안 실천할 수 있는 계획
-
-막연한 조언보다 구체적인 연습을 중심으로 작성해 줘.
-`,
-    comfort: `
-너는 새로운 경험을 추천하는 탐험 가이드야.
-
-${context}
-
-이 경험을 더 풍부하게 만들 수 있도록 도와줘.
-
-1. 이 활동에서 발견할 수 있는 것
-2. 시작하기 전에 알아두면 좋은 점
-3. 활동 중 관찰할 만한 부분
-4. 활동 후 돌아볼 질문
-5. 비슷하지만 다른 후속 경험
-
-안전하고 현실적으로 실행할 수 있는 방법을 제안해 줘.
-`,
-    manual: `
-너는 나의 자기이해를 돕는 분석 파트너야.
-
-${context}
-
-다음 내용을 정리해 줘.
-
-1. 기록에서 발견되는 행동 패턴
-2. 내가 선호하는 환경
-3. 활용할 수 있는 강점
-4. 더 탐색해 볼 특성
-5. 일상에 적용할 수 있는 방법
-
-제한된 기록으로 나를 단정하지 말고,
-관찰과 추측을 분리해서 작성해 줘.
-`,
-    random: `
-나의 새로운 경험을 확장해 주는 미션 코치야.
-
-${context}
-
-이 경험과 연결되는 새로운 미션 10개를 제안해 줘.
-
-각 미션에는 실행 방법, 예상 시간,
-새롭게 배울 수 있는 점을 포함해 줘.
-안전하고 무리 없이 할 수 있는 활동으로 구성해 줘.
-`,
-    simulator: `
-너는 중립적인 의사결정 분석 파트너야.
-
-${context}
-
-다음 내용을 분석해 줘.
-
-1. 각 선택지의 장점과 단점
-2. 단기적으로 고려할 점
-3. 장기적으로 고려할 점
-4. 예상하지 못한 변수
-5. 내가 중요하게 생각할 기준
-6. 최종 결정을 위해 스스로 답할 질문
-
-미래를 확정적으로 예측하지 말고
-여러 가능성을 중립적으로 설명해 줘.
-`
-  };
-
-  return prompts[bgCurrentTab];
+  return template + "\n\n[참고할 내용]\n" + context;
 }
 
 async function bgPromptCopy(text) {
@@ -11966,30 +12323,108 @@ function bgPromptCreate(id) {
     item = bgGetList().find(record => record.id === id);
   }
 
-  const prompt = bgPromptBuild(item);
   const area = document.getElementById("bgPromptArea");
 
   if (!area) return;
 
+  const template = bgPromptTemplate();
+
   area.innerHTML = `
     <div class="bg-prompt">
-      <span class="bg-tag">AI ASSISTANT</span>
-      <h3>나만의 AI 프롬프트</h3>
+      <span class="bg-tag">MY CUSTOM AI PROMPT</span>
+      <h3>AI 프롬프트 편집실</h3>
+
       <p class="bg-description">
-        아래 프롬프트를 복사해 AI 채팅창에 붙여넣으세요.
+        아래 내용을 자유롭게 수정할 수 있어요.
+        수정한 프롬프트는 저장해 두면 다음에도 그대로 사용할 수 있어요.
       </p>
-      <textarea id="bgPromptText" readonly></textarea>
+
+      <label for="bgPromptText">나만의 프롬프트</label>
+      <textarea id="bgPromptText"></textarea>
+
+      <p class="bg-note">
+        {{CONTEXT}} 부분은 현재 기록이나 입력한 내용을 AI에게 전달하는 자리예요.
+        이 문구를 남겨 두면 현재 내용이 자동으로 포함돼요.
+      </p>
+
       <div class="bg-actions">
-        <button class="bg-primary" onclick="bgPromptCopy(document.getElementById('bgPromptText').value)">
-          프롬프트 복사
+        <button class="bg-primary" onclick="bgPromptCopyCurrent()">
+          현재 내용으로 프롬프트 복사
+        </button>
+        <button onclick="bgPromptSaveTemplate()">
+          수정한 프롬프트 저장
+        </button>
+        <button onclick="bgPromptResetTemplate()">
+          기본 프롬프트로 복구
         </button>
       </div>
     </div>
   `;
 
-  document.getElementById("bgPromptText").value = prompt;
+  document.getElementById("bgPromptText").value = template;
+
   area.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
+
+function bgPromptCopyCurrent() {
+  const field = document.getElementById("bgPromptText");
+
+  if (!field) return;
+
+  const template = field.value.trim();
+
+  if (!template) {
+    alert("프롬프트 내용을 입력해 주세요.");
+    return;
+  }
+
+  const config = bgModules[bgCurrentTab];
+
+  const context = config.fields.map(([key,label]) => {
+    const input = document.getElementById("bg_" + key);
+    return label + ": " + (input ? input.value : "");
+  }).join("\n");
+
+  const finalPrompt = template.includes("{{CONTEXT}}")
+    ? template.replaceAll("{{CONTEXT}}",context)
+    : template + "\n\n[참고할 내용]\n" + context;
+
+  bgPromptCopy(finalPrompt);
+}
+
+function bgPromptSaveTemplate() {
+  const field = document.getElementById("bgPromptText");
+
+  if (!field || !field.value.trim()) {
+    alert("저장할 프롬프트 내용을 입력해 주세요.");
+    return;
+  }
+
+  data.beyondGrowth.customPrompts[bgCurrentTab] = field.value.trim();
+
+  saveData();
+
+  alert("수정한 AI 프롬프트를 저장했어요.");
+}
+
+function bgPromptResetTemplate() {
+  if (!confirm("이 모듈의 프롬프트를 기본 문구로 되돌릴까요?")) {
+    return;
+  }
+
+  delete data.beyondGrowth.customPrompts[bgCurrentTab];
+
+  saveData();
+
+  const field = document.getElementById("bgPromptText");
+
+  if (field) {
+    field.value = bgPromptDefaultTemplate();
+  }
+
+  alert("기본 프롬프트로 복구했어요.");
+}
+
 
 const bgRandomMissions = [
   "오늘 처음 알게 된 개념 하나를 내 말로 설명해 보기",
@@ -12054,12 +12489,18 @@ function renderBeyondGrowth() {
     );
   });
 
+  const questionPanel = bgCurrentTab === "curiosity"
+    ? bgQuestionRender()
+    : "";
+
   document.getElementById("bgWorkspace").innerHTML = `
     <div class="bg-panel">
       <span class="bg-eyebrow">EXPLORE YOURSELF</span>
       <h2>${config.title}</h2>
       <p class="bg-description">${config.subtitle}</p>
     </div>
+
+    ${questionPanel}
 
     ${bgRandomButtonArea()}
 
@@ -12076,6 +12517,8 @@ function renderBeyondGrowth() {
     </div>
   `;
 }
+
+
 
 function bgRandomButtonArea() {
   return bgRenderRandomButton();
