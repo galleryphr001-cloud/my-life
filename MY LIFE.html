@@ -5873,8 +5873,28 @@ select:focus {
   </div>
 
   <p id="myLifeBulkDateInfo" class="small muted">
-    날짜를 선택해 주세요.
+  날짜를 선택해 주세요.
+</p>
+
+<div style="margin:14px 0">
+  <p class="small muted" style="font-weight:700">
+    카테고리 선택 · 원하는 카테고리만 표시할 수 있어요.
   </p>
+
+  <div class="actions" style="margin:8px 0">
+    <button class="secondary"
+      onclick="myLifeBulkDateSelectAllCategories(true)">
+      카테고리 전체 선택
+    </button>
+
+    <button class="secondary"
+      onclick="myLifeBulkDateSelectAllCategories(false)">
+      카테고리 전체 해제
+    </button>
+  </div>
+
+  <div id="myLifeBulkDateCategoryFilters" class="list"></div>
+</div>
 
   <div id="myLifeBulkDateList" class="list"></div>
 </details>
@@ -7871,25 +7891,20 @@ function myLifeBulkGetRecordDate(record) {
 
 /* 날짜별 기록을 모아 두는 공간 */
 
-let myLifeDateEntries = [];
 
+/* 날짜별 기록을 모아 두는 공간 */
+
+let myLifeDateEntries = [];
+let myLifeDateSelectedCategories = new Set();
+
+
+/* 날짜별 기록 불러오기 */
 
 function myLifeBulkRenderDateRecords() {
-  const from = document.getElementById(
-    "myLifeBulkDateFrom"
-  );
-
-  const to = document.getElementById(
-    "myLifeBulkDateTo"
-  );
-
-  const box = document.getElementById(
-    "myLifeBulkDateList"
-  );
-
-  const info = document.getElementById(
-    "myLifeBulkDateInfo"
-  );
+  const from = document.getElementById("myLifeBulkDateFrom");
+  const to = document.getElementById("myLifeBulkDateTo");
+  const box = document.getElementById("myLifeBulkDateList");
+  const info = document.getElementById("myLifeBulkDateInfo");
 
   if (!from || !to || !box || !info) return;
 
@@ -7899,12 +7914,18 @@ function myLifeBulkRenderDateRecords() {
   if (!startDate || !endDate) {
     info.textContent = "시작 날짜와 종료 날짜를 선택해 주세요.";
     box.innerHTML = "";
+    myLifeDateEntries = [];
+    myLifeDateSelectedCategories.clear();
+    myLifeBulkRenderDateCategoryFilters();
     return;
   }
 
   if (startDate > endDate) {
     info.textContent = "종료 날짜는 시작 날짜보다 빠를 수 없어요.";
     box.innerHTML = "";
+    myLifeDateEntries = [];
+    myLifeDateSelectedCategories.clear();
+    myLifeBulkRenderDateCategoryFilters();
     return;
   }
 
@@ -7915,17 +7936,14 @@ function myLifeBulkRenderDateRecords() {
       const record = myLifeBulkNormalizeRecord(rawRecord);
       const date = myLifeBulkGetRecordDate(record);
 
-      if (
-        date &&
-        date >= startDate &&
-        date <= endDate
-      ) {
+      if (date && date >= startDate && date <= endDate) {
         myLifeDateEntries.push({
           path: category.path,
           group: category.group,
           label: category.label,
           date,
-          record
+          record,
+          selected: false
         });
       }
     });
@@ -7935,63 +7953,198 @@ function myLifeBulkRenderDateRecords() {
     return b.date.localeCompare(a.date);
   });
 
+  /* 처음 불러올 때는 모든 카테고리 표시 */
+
+  myLifeDateSelectedCategories = new Set(
+    myLifeDateEntries.map(entry => entry.path)
+  );
+
   info.textContent =
     `${startDate} ~ ${endDate} · 총 ${myLifeDateEntries.length}개 기록`;
 
+  myLifeBulkRenderDateCategoryFilters();
+  myLifeBulkRenderDateList();
+}
 
-  box.innerHTML = myLifeDateEntries.length
-    ? myLifeDateEntries.map((entry, index) => {
-        const title = myLifeExportGetTitle(entry.record);
 
-        const summary = myLifeExportBuildText(
-          entry.record,
-          entry.label
-        ).slice(0, 220);
+/* 카테고리 필터 표시 */
 
-        return `
-          <label class="item"
-                 style="display:flex;gap:10px;align-items:flex-start;padding:13px">
+function myLifeBulkRenderDateCategoryFilters() {
+  const box = document.getElementById(
+    "myLifeBulkDateCategoryFilters"
+  );
 
-            <input
-              type="checkbox"
-              class="my-life-date-check"
-              value="${index}"
-              style="width:18px;height:18px;flex-shrink:0;margin-top:3px">
+  if (!box) return;
 
-            <span style="flex:1;min-width:0">
-              <strong>${myLifeExportEscapeHTML(title)}</strong>
+  const categories = new Map();
 
-              <span class="small muted" style="display:block;margin-top:5px">
-                ${myLifeExportEscapeHTML(entry.group)}
-                · ${myLifeExportEscapeHTML(entry.label)}
-                · ${entry.date}
-              </span>
+  myLifeDateEntries.forEach(entry => {
+    if (!categories.has(entry.path)) {
+      categories.set(entry.path, {
+        group: entry.group,
+        label: entry.label,
+        count: 0
+      });
+    }
 
-              <span class="small" style="display:block;margin-top:7px;white-space:pre-wrap">
-                ${myLifeExportEscapeHTML(summary)}
-              </span>
-            </span>
+    categories.get(entry.path).count++;
+  });
 
-          </label>
-        `;
-      }).join("")
-    : `
+  if (!categories.size) {
+    box.innerHTML = `
       <div class="item">
         <p class="small muted">
-          선택한 기간에 날짜가 확인되는 기록이 없어요.
+          선택한 기간에 표시할 카테고리가 없어요.
         </p>
       </div>
     `;
+    return;
+  }
+
+  box.innerHTML = Array.from(categories.entries())
+    .map(([path, category]) => `
+      <label class="item"
+        style="display:flex;gap:10px;align-items:center;padding:10px">
+
+        <input
+          type="checkbox"
+          value="${myLifeExportEscapeHTML(path)}"
+          ${myLifeDateSelectedCategories.has(path) ? "checked" : ""}
+          onchange="myLifeBulkDateToggleCategory(this.value,this.checked)"
+          style="width:18px;height:18px;flex-shrink:0">
+
+        <span style="flex:1">
+          <strong>
+            ${myLifeExportEscapeHTML(category.label)}
+          </strong>
+
+          <span class="small muted">
+            · ${myLifeExportEscapeHTML(category.group)}
+            · ${category.count}개
+          </span>
+        </span>
+
+      </label>
+    `).join("");
 }
 
+
+/* 선택한 카테고리만 표시 */
+
+function myLifeBulkDateToggleCategory(path, checked) {
+  if (checked) {
+    myLifeDateSelectedCategories.add(path);
+  } else {
+    myLifeDateSelectedCategories.delete(path);
+  }
+
+  myLifeBulkRenderDateList();
+}
+
+
+/* 카테고리 전체 선택 / 해제 */
+
+function myLifeBulkDateSelectAllCategories(checked) {
+  if (checked) {
+    myLifeDateEntries.forEach(entry => {
+      myLifeDateSelectedCategories.add(entry.path);
+    });
+  } else {
+    myLifeDateSelectedCategories.clear();
+  }
+
+  myLifeBulkRenderDateCategoryFilters();
+  myLifeBulkRenderDateList();
+}
+
+
+/* 카테고리 필터를 반영한 기록 목록 */
+
+function myLifeBulkRenderDateList() {
+  const box = document.getElementById("myLifeBulkDateList");
+
+  if (!box) return;
+
+  const visibleEntries = myLifeDateEntries
+    .map((entry, index) => ({ entry, index }))
+    .filter(({ entry }) =>
+      myLifeDateSelectedCategories.has(entry.path)
+    );
+
+  if (!visibleEntries.length) {
+    box.innerHTML = `
+      <div class="item">
+        <p class="small muted">
+          표시할 기록이 없어요. 카테고리를 선택해 주세요.
+        </p>
+      </div>
+    `;
+    return;
+  }
+
+  box.innerHTML = visibleEntries.map(({ entry, index }) => {
+    const title = myLifeExportGetTitle(entry.record);
+
+    const summary = myLifeExportBuildText(
+      entry.record,
+      entry.label
+    ).slice(0, 220);
+
+    return `
+      <label class="item"
+        style="display:flex;gap:10px;align-items:flex-start;padding:13px">
+
+        <input
+          type="checkbox"
+          class="my-life-date-check"
+          value="${index}"
+          ${entry.selected ? "checked" : ""}
+          onchange="myLifeBulkDateToggleRecord(${index},this.checked)"
+          style="width:18px;height:18px;flex-shrink:0;margin-top:3px">
+
+        <span style="flex:1;min-width:0">
+          <strong>${myLifeExportEscapeHTML(title)}</strong>
+
+          <span class="small muted" style="display:block;margin-top:5px">
+            ${myLifeExportEscapeHTML(entry.group)}
+            · ${myLifeExportEscapeHTML(entry.label)}
+            · ${entry.date}
+          </span>
+
+          <span class="small" style="display:block;margin-top:7px;white-space:pre-wrap">
+            ${myLifeExportEscapeHTML(summary)}
+          </span>
+        </span>
+
+      </label>
+    `;
+  }).join("");
+}
+
+
+/* 개별 기록 선택 */
+
+function myLifeBulkDateToggleRecord(index, checked) {
+  const entry = myLifeDateEntries[index];
+
+  if (!entry) return;
+
+  entry.selected = checked;
+}
+
+
+/* 현재 표시된 기록 전체 선택 / 해제 */
 
 function myLifeBulkDateSelectAll(checked) {
-  document.querySelectorAll(
-    ".my-life-date-check"
-  ).forEach(input => {
-    input.checked = checked;
+  myLifeDateEntries.forEach(entry => {
+    if (myLifeDateSelectedCategories.has(entry.path)) {
+      entry.selected = checked;
+    }
   });
+
+  myLifeBulkRenderDateList();
 }
+
 
 
 /* 파일 이름 */
@@ -8289,21 +8442,18 @@ async function myLifeBulkExport() {
 
 /* 날짜별 선택 기록 내보내기 */
 
+
+/* 날짜별 선택 기록 내보내기 */
+
 async function myLifeBulkExportDateSelected() {
-  const checks = Array.from(
-    document.querySelectorAll(
-      ".my-life-date-check:checked"
-    )
+  const selectedEntries = myLifeDateEntries.filter(
+    entry => entry.selected
   );
 
-  if (!checks.length) {
+  if (!selectedEntries.length) {
     alert("먼저 날짜별 목록에서 기록을 선택해 주세요.");
     return;
   }
-
-  const selectedEntries = checks.map(input => {
-    return myLifeDateEntries[Number(input.value)];
-  }).filter(Boolean);
 
   const grouped = {};
 
@@ -8325,6 +8475,7 @@ async function myLifeBulkExportDateSelected() {
     "MY_LIFE_DATE_ARCHIVE"
   );
 }
+
 
 
 function recordHTML(r) {
@@ -19829,6 +19980,19 @@ function exRenderYoutubeCalendar(month, list) {
         <span class="ex-eyebrow">DAILY WATCH ARCHIVE</span>
         <h4>${esc(exYoutubeSelectedDate)} 영상 기록</h4>
         <p>이날 시청한 영상 ${selectedItems.length}개</p>
+        <div class="ex-youtube-toolbar" style="margin-top:12px">
+
+  <button type="button"
+    onclick="exYoutubeToggleSelectedDate(true)">
+    이 날짜 영상 전체 선택
+  </button>
+
+  <button type="button"
+    onclick="exYoutubeToggleSelectedDate(false)">
+    이 날짜 영상 선택 해제
+  </button>
+
+</div>
       </div>
     </div>
 
@@ -20209,6 +20373,29 @@ function exSelectYoutubeDate(date) {
   }
 
   exSave();
+  exRenderYoutube();
+}
+
+/* 선택한 날짜의 영상 전체 선택 / 선택 해제 */
+
+function exYoutubeToggleSelectedDate(checked) {
+  const targets = data.expansion.youtube.filter(
+    item => item.date === exYoutubeSelectedDate
+  );
+
+  if (!targets.length) {
+    alert("선택한 날짜에는 영상 기록이 없어요.");
+    return;
+  }
+
+  targets.forEach(item => {
+    if (checked) {
+      exYoutubeSelectedIds.add(item.id);
+    } else {
+      exYoutubeSelectedIds.delete(item.id);
+    }
+  });
+
   exRenderYoutube();
 }
 
