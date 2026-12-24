@@ -5259,6 +5259,146 @@ select:focus {
  .ra-step-editor-head{align-items:flex-start}
 }
 
+/* ROUTINE ARCHIVE COMPACT VIEW */
+
+.ra-routine-detail {
+  margin: 18px 0 28px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.ra-detail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.ra-detail-head h2 {
+  font: 23px var(--serif);
+  margin: 7px 0;
+}
+
+.ra-detail-head p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ra-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 15px 0;
+}
+
+.ra-detail-steps {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.ra-detail-step {
+  border: 1px solid var(--line);
+  padding: 14px;
+  background: #fffefa;
+}
+
+.ra-detail-step h3 {
+  font-size: 14px;
+  margin: 7px 0;
+}
+
+.ra-resource-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+}
+
+.ra-resource-editor {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin-top: 16px;
+}
+
+.ra-link-editor,
+.ra-prompt-editor {
+  border: 1px solid var(--line);
+  padding: 10px;
+  margin: 9px 0;
+  background: #fffefa;
+}
+
+.ra-link-editor {
+  display: grid;
+  grid-template-columns: 1fr 2fr auto;
+  gap: 7px;
+  align-items: center;
+}
+
+.ra-prompt-editor input,
+.ra-prompt-editor textarea,
+.ra-link-editor input {
+  width: 100%;
+  min-width: 0;
+  padding: 9px;
+  margin: 5px 0;
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--ink);
+}
+
+.ra-fold {
+  margin: 25px 0;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.ra-fold-summary {
+  cursor: pointer;
+  padding: 4px 14px;
+  list-style: none;
+}
+
+.ra-fold-summary::-webkit-details-marker {
+  display: none;
+}
+
+.ra-fold-summary::after {
+  content: "＋ 펼치기";
+  display: block;
+  color: var(--accent);
+  font-size: 11px;
+  margin: 8px 0;
+}
+
+.ra-fold[open] > .ra-fold-summary::after {
+  content: "－ 접기";
+}
+
+.ra-fold > .ra-card {
+  border: 0;
+  margin: 0;
+}
+
+@media (max-width:600px) {
+  .ra-detail-head {
+    flex-direction: column;
+  }
+
+  .ra-link-editor {
+    grid-template-columns: 1fr;
+  }
+
+  .ra-resource-row {
+    align-items: flex-start;
+  }
+}
+
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://unpkg.com/docx@9/dist/index.iife.js"></script>
@@ -6950,7 +7090,7 @@ select:focus {
     <button class="ra-filter" onclick="raSetFilter('기록',this)">기록</button>
   </div>
   <div id="raRoutineList" class="ra-routine-grid"></div>
-
+<div id="raRoutineDetail" class="ra-routine-detail" hidden></div>
   <div class="ra-section-head">
     <div>
       <span class="ra-eyebrow">03 / ROUTINE EDITOR</span>
@@ -22986,10 +23126,24 @@ function raInitData() {
   a.routines.forEach(r => {
     if (!Array.isArray(r.steps)) r.steps = [];
     if (!Array.isArray(r.weekdays)) r.weekdays = [0,1,2,3,4,5,6];
-    r.steps.forEach(s => {
-      if (!s.id) s.id = uid();
-      if (!s.tool) s.tool = "text";
-    });
+    
+r.steps.forEach(s => {
+  if (!s.id) s.id = uid();
+  if (!s.tool) s.tool = "text";
+
+  if (!Array.isArray(s.links)) {
+    s.links = s.link
+      ? [{id:uid(), title:"기존 링크", url:s.link}]
+      : [];
+  }
+
+  if (!Array.isArray(s.prompts)) {
+    s.prompts = s.prompt
+      ? [{id:uid(), title:"기존 프롬프트", content:s.prompt}]
+      : [];
+  }
+});
+
   });
 
   saveData();
@@ -23026,21 +23180,22 @@ function raSafeUrl(value) {
    ROUTINE RENDERING
 ======================================== */
 
+
 function raRender() {
   const a = raGetData();
   const dateEl = document.getElementById("raTodayDate");
   if (!dateEl) return;
 
-  dateEl.textContent = new Date().toLocaleDateString("ko-KR",{
-    year:"numeric",month:"long",day:"numeric",weekday:"long"
+  dateEl.textContent = new Date().toLocaleDateString("ko-KR", {
+    year:"numeric", month:"long", day:"numeric", weekday:"long"
   });
 
   const todays = a.routines.filter(raRoutineToday)
     .sort((x,y)=>(x.time||"99:99").localeCompare(y.time||"99:99"));
+
   const records = raTodayRecords();
   const doneIds = records.map(r=>r.routineId);
   const session = a.session && a.session.date === today() ? a.session : null;
-  const progress = session ? 1 : 0;
 
   document.getElementById("raStatTotal").textContent = todays.length;
   document.getElementById("raStatDone").textContent =
@@ -23050,11 +23205,12 @@ function raRender() {
   document.getElementById("raStatRecords").textContent = a.records.length;
 
   document.getElementById("raTodayMessage").textContent =
-    todays.length ? "정해 둔 시간에 하나씩 시작해 봐요." : "오늘 예정된 루틴이 없어요.";
+    todays.length ? "오늘의 루틴을 하나씩 실행해 봐요." : "오늘 예정된 루틴이 없어요.";
 
   document.getElementById("raTodayList").innerHTML = todays.map(r=>{
     const isDone = doneIds.includes(r.id);
     const isActive = session && session.routineId === r.id && !session.finished;
+
     return `
       <div class="ra-today-card">
         <div>
@@ -23064,6 +23220,7 @@ function raRender() {
         </div>
         <div>
           <span class="ra-status">${isDone?"완료":isActive?"진행 중":"예정"}</span>
+          <button class="ra-secondary" onclick="raOpenRoutine('${r.id}')">루틴 보기</button>
           ${isDone
             ? '<button class="ra-secondary" disabled>완료했어요</button>'
             : `<button class="ra-primary" onclick="raStart('${r.id}')">${isActive?"이어서 하기":"시작하기"}</button>`}
@@ -23086,18 +23243,105 @@ function raRender() {
         반복: ${raWeekdayText(r.weekdays)}
       </div>
       <div class="ra-routine-actions">
-        <button class="ra-primary" onclick="raStart('${r.id}')">시작</button>
-        <button class="ra-secondary" onclick="raOpenEditor('${r.id}')">수정</button>
-        <button class="ra-secondary" onclick="raDuplicate('${r.id}')">복제</button>
-        <button class="ra-danger" onclick="raDelete('${r.id}')">삭제</button>
+        <button class="ra-primary" onclick="raOpenRoutine('${r.id}')">루틴 열기 →</button>
       </div>
     </div>
   `).join("") || '<div class="ra-empty">해당 카테고리에 루틴이 없어요.</div>';
 
+  raRenderRoutineDetail();
   raRenderSession();
   raRenderRecords();
   raRenderCalendar();
 }
+
+function raRenderRoutineDetail() {
+  const root = document.getElementById("raRoutineDetail");
+  if (!root) return;
+
+  const r = raFindRoutine(raSelectedRoutineId);
+  if (!r) {
+    root.hidden = true;
+    root.innerHTML = "";
+    return;
+  }
+
+  root.hidden = false;
+  root.innerHTML = `
+    <div class="ra-detail-head">
+      <div>
+        <span class="ra-eyebrow">ROUTINE DETAIL</span>
+        <h2>${esc(r.title)}</h2>
+        <p>${esc(r.description||"")}</p>
+      </div>
+      <button class="ra-secondary" onclick="raCloseRoutine()">목록으로</button>
+    </div>
+
+    <div class="ra-detail-actions">
+      <button class="ra-primary" onclick="raStart('${r.id}')">이 루틴 시작하기</button>
+      <button class="ra-secondary" onclick="raOpenEditor('${r.id}')">루틴 수정</button>
+      <button class="ra-secondary" onclick="raDuplicate('${r.id}')">복제</button>
+      <button class="ra-danger" onclick="raDelete('${r.id}')">삭제</button>
+    </div>
+
+    <div class="ra-detail-steps">
+      ${(r.steps||[]).map((s,i)=>`
+        <div class="ra-detail-step">
+          <span class="ra-eyebrow">STEP ${String(i+1).padStart(2,"0")}</span>
+          <h3>${esc(s.title)}</h3>
+          <p>${esc(s.tool||"text")} · ${Number(s.minutes)||0}분</p>
+          ${(s.links||[]).map((l,j)=>`
+            <div class="ra-resource-row">
+              <span>↗ ${esc(l.title||"링크 "+(j+1))}</span>
+              <button class="ra-secondary" onclick="raOpenStepLink('${s.id}',${j})">열기</button>
+            </div>
+          `).join("")}
+          ${(s.prompts||[]).map((p,j)=>`
+            <div class="ra-resource-row">
+              <span>✦ ${esc(p.title||"프롬프트 "+(j+1))}</span>
+              <button class="ra-secondary" onclick="raCopyPrompt('${s.id}',${j})">프롬프트 복사</button>
+            </div>
+          `).join("")}
+          ${!(s.links||[]).length && !(s.prompts||[]).length
+            ? '<p class="ra-routine-meta">등록된 링크나 프롬프트가 없어요.</p>' : ""}
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+let raSelectedRoutineId = null;
+
+function raOpenRoutine(id) {
+  raSelectedRoutineId = id;
+  raRenderRoutineDetail();
+  const root = document.getElementById("raRoutineDetail");
+  if (root) root.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function raCloseRoutine() {
+  raSelectedRoutineId = null;
+  raRenderRoutineDetail();
+}
+
+function raOpenStepLink(stepId,index) {
+  const a = raGetData();
+  const r = a.routines.find(x=>x.steps.some(s=>s.id===stepId));
+  const step = r && r.steps.find(s=>s.id===stepId);
+  const link = step && step.links && step.links[index];
+  const url = link && raSafeUrl(link.url);
+  if (!url) return alert("올바른 링크가 등록되어 있지 않아요.");
+  window.open(url,"_blank","noopener,noreferrer");
+}
+
+function raCopyPrompt(stepId,index) {
+  const a = raGetData();
+  const r = a.routines.find(x=>x.steps.some(s=>s.id===stepId));
+  const step = r && r.steps.find(s=>s.id===stepId);
+  const item = step && step.prompts && step.prompts[index];
+  if (!item) return;
+  raCopyText(item.content||"");
+}
+
 
 function raWeekdayText(days) {
   const names = ["일","월","화","수","목","금","토"];
@@ -23136,13 +23380,23 @@ function raOpenEditor(id) {
   raDraftSteps = r ? structuredClone(r.steps) : [];
   if (!raDraftSteps.length) raDraftSteps.push(raNewStep());
   raRenderDraftSteps();
-  document.getElementById("raEditor").scrollIntoView({behavior:"smooth",block:"start"});
+raOpenFoldFor(document.getElementById("raEditor"));
+document.getElementById("raEditor").scrollIntoView({behavior:"smooth",block:"start"});
 }
+
 
 function raNewStep() {
   return {
-    id:uid(), title:"새 단계", tool:"text", link:"",
-    query:"", prompt:"", minutes:0, required:true
+    id:uid(),
+    title:"새 단계",
+    tool:"text",
+    link:"",
+    query:"",
+    prompt:"",
+    links:[],
+    prompts:[],
+    minutes:0,
+    required:true
   };
 }
 
@@ -23152,18 +23406,58 @@ function raAddDraftStep() {
   raRenderDraftSteps();
 }
 
+function raAddDraftResource(stepIndex,type) {
+  raReadDraftSteps();
+  const step = raDraftSteps[stepIndex];
+  if (!step) return;
+
+  if (type==="link") {
+    step.links.push({id:uid(),title:"새 링크",url:""});
+  } else {
+    step.prompts.push({id:uid(),title:"새 프롬프트",content:""});
+  }
+
+  raRenderDraftSteps();
+}
+
+function raRemoveDraftResource(stepIndex,type,itemIndex) {
+  raReadDraftSteps();
+  const step = raDraftSteps[stepIndex];
+  if (!step) return;
+
+  if (type==="link") step.links.splice(itemIndex,1);
+  else step.prompts.splice(itemIndex,1);
+
+  raRenderDraftSteps();
+}
+
 function raReadDraftSteps() {
   document.querySelectorAll(".ra-step-editor").forEach(el=>{
     const i = Number(el.dataset.index);
     if (!raDraftSteps[i]) return;
+
     const get = name => el.querySelector(`[data-ra-field="${name}"]`);
-    raDraftSteps[i].title = get("title")?.value || "";
-    raDraftSteps[i].tool = get("tool")?.value || "text";
-    raDraftSteps[i].link = get("link")?.value || "";
-    raDraftSteps[i].query = get("query")?.value || "";
-    raDraftSteps[i].prompt = get("prompt")?.value || "";
-    raDraftSteps[i].minutes = Number(get("minutes")?.value)||0;
-    raDraftSteps[i].required = get("required")?.checked ?? true;
+    const step = raDraftSteps[i];
+
+    step.title = get("title")?.value || "";
+    step.tool = get("tool")?.value || "text";
+    step.minutes = Number(get("minutes")?.value)||0;
+    step.required = get("required")?.checked ?? true;
+
+    step.links = [...el.querySelectorAll(".ra-link-editor")].map(item=>({
+      id:item.dataset.id || uid(),
+      title:item.querySelector("[data-ra-link-title]")?.value || "",
+      url:item.querySelector("[data-ra-link-url]")?.value || ""
+    }));
+
+    step.prompts = [...el.querySelectorAll(".ra-prompt-editor")].map(item=>({
+      id:item.dataset.id || uid(),
+      title:item.querySelector("[data-ra-prompt-title]")?.value || "",
+      content:item.querySelector("[data-ra-prompt-content]")?.value || ""
+    }));
+
+    step.link = step.links[0]?.url || "";
+    step.prompt = step.prompts[0]?.content || "";
   });
 }
 
@@ -23181,10 +23475,12 @@ function raRenderDraftSteps() {
           <button class="ra-danger" onclick="raRemoveStep(${i})">삭제</button>
         </div>
       </div>
+
       <div class="ra-tool-grid">
         <label>단계 이름
           <input data-ra-field="title" value="${esc(s.title)}" placeholder="예: 기사 읽기">
         </label>
+
         <label>필요한 도구
           <select data-ra-field="tool">
             <option value="text" ${s.tool==="text"?"selected":""}>글·메모 입력</option>
@@ -23195,16 +23491,42 @@ function raRenderDraftSteps() {
             <option value="check" ${s.tool==="check"?"selected":""}>체크하기</option>
           </select>
         </label>
+
         <label>예정 시간 (분)
           <input type="number" min="0" data-ra-field="minutes" value="${Number(s.minutes)||0}">
         </label>
-        <label>검색어 또는 링크
-          <input data-ra-field="link" value="${esc(s.link||"")}" placeholder="URL 또는 검색어">
-        </label>
       </div>
-      <label>단계별 AI 프롬프트 (선택)
-        <textarea data-ra-field="prompt" rows="3" placeholder="이 단계에서 사용할 프롬프트를 직접 작성할 수 있어요.">${esc(s.prompt||"")}</textarea>
-      </label>
+
+      <div class="ra-resource-editor">
+        <div class="ra-subhead">
+          <strong>🔗 이 단계의 링크</strong>
+          <button class="ra-secondary" onclick="raAddDraftResource(${i},'link')">＋ 링크 추가</button>
+        </div>
+
+        ${(s.links||[]).map((l,j)=>`
+          <div class="ra-link-editor" data-id="${esc(l.id||"")}">
+            <input data-ra-link-title value="${esc(l.title||"")}" placeholder="링크 이름 (예: TED 강연)">
+            <input data-ra-link-url value="${esc(l.url||"")}" placeholder="https://...">
+            <button class="ra-danger" onclick="raRemoveDraftResource(${i},'link',${j})">삭제</button>
+          </div>
+        `).join("") || '<p class="ra-routine-meta">등록된 링크가 없어요.</p>'}
+      </div>
+
+      <div class="ra-resource-editor">
+        <div class="ra-subhead">
+          <strong>✦ 이 단계의 AI 프롬프트</strong>
+          <button class="ra-secondary" onclick="raAddDraftResource(${i},'prompt')">＋ 프롬프트 추가</button>
+        </div>
+
+        ${(s.prompts||[]).map((p,j)=>`
+          <div class="ra-prompt-editor" data-id="${esc(p.id||"")}">
+            <input data-ra-prompt-title value="${esc(p.title||"")}" placeholder="프롬프트 이름 (예: 핵심 내용 요약)">
+            <textarea data-ra-prompt-content rows="4" placeholder="이 프롬프트에 사용할 내용을 입력해 주세요.">${esc(p.content||"")}</textarea>
+            <button class="ra-danger" onclick="raRemoveDraftResource(${i},'prompt',${j})">이 프롬프트 삭제</button>
+          </div>
+        `).join("") || '<p class="ra-routine-meta">등록된 프롬프트가 없어요.</p>'}
+      </div>
+
       <label class="ra-inline-check">
         <input type="checkbox" data-ra-field="required" ${s.required!==false?"checked":""}>
         이 단계를 필수 완료 단계로 설정
@@ -23212,6 +23534,7 @@ function raRenderDraftSteps() {
     </div>
   `).join("");
 }
+
 
 function raMoveStep(index,move) {
   raReadDraftSteps();
@@ -23313,8 +23636,9 @@ function raStart(id) {
   };
 
   saveData();
-  raRender();
-  document.getElementById("raSessionArea").scrollIntoView({behavior:"smooth"});
+raRender();
+raOpenFoldFor(document.getElementById("raSessionArea"));
+document.getElementById("raSessionArea").scrollIntoView({behavior:"smooth"});
 }
 
 function raRenderSession() {
@@ -23371,29 +23695,49 @@ ${step.tool==="prompt" ? `
   `;
 }
 
+
 function raStepTools(step,index) {
-  const link = (step.link||"").trim();
-  const safe = raSafeUrl(link);
   let buttons = "";
 
   if (step.tool==="search") {
-    const q = encodeURIComponent(link||step.title);
+    const q = encodeURIComponent(step.query || step.title);
     buttons += `<button class="ra-secondary" onclick="window.open('https://www.google.com/search?q=${q}','_blank','noopener')">웹 검색</button>`;
     buttons += `<button class="ra-secondary" onclick="window.open('https://www.youtube.com/results?search_query=${q}','_blank','noopener')">유튜브 검색</button>`;
-  } else if (step.tool==="link" && safe) {
-    buttons += `<button class="ra-secondary" onclick="window.open('${esc(safe)}','_blank','noopener')">링크 열기 ↗</button>`;
-  } else if (step.tool==="prompt") {
-    buttons += `<button class="ra-secondary" onclick="raMakePrompt('${step.id}')">AI 프롬프트 만들기</button>`;
-  } else if (step.tool==="timer") {
+  }
+
+  if (step.tool==="timer") {
     buttons += `<button class="ra-secondary" onclick="raStepTimer(${Number(step.minutes)||5})">타이머 시작</button>`;
   }
 
-  if (step.prompt) {
-    buttons += `<button class="ra-secondary" onclick="raCopy('${step.id}')">단계 프롬프트 복사</button>`;
+  (step.links||[]).forEach((link,i)=>{
+    buttons += `<button class="ra-secondary" onclick="raOpenStepLink('${step.id}',${i})">↗ ${esc(link.title||"링크 "+(i+1))}</button>`;
+  });
+
+  (step.prompts||[]).forEach((prompt,i)=>{
+    buttons += `<button class="ra-secondary" onclick="raCopyPrompt('${step.id}',${i})">✦ ${esc(prompt.title||"프롬프트 "+(i+1))} 복사</button>`;
+  });
+
+  if (step.tool==="prompt") {
+    buttons += `<button class="ra-primary" onclick="raMakePrompt('${step.id}')">새 AI 프롬프트 만들기</button>`;
   }
 
   return buttons;
 }
+
+function raCopy(stepId) {
+  const a = raGetData();
+  const s = a.session;
+  const r = s && raFindRoutine(s.routineId);
+  const step = r && r.steps.find(x=>x.id===stepId);
+  if (!step) return;
+
+  if (step.prompts && step.prompts.length) {
+    return raCopyPrompt(stepId,0);
+  }
+
+  raCopyText(step.prompt || raBuildPrompt(r,step,""));
+}
+
 
 /* ========================================
    PROMPT BUILDER
@@ -23766,8 +24110,46 @@ function raCheckReminders() {
    INITIALIZE ROUTINE ARCHIVE
 ======================================== */
 
+
+function raFoldLongSections() {
+  const heads = document.querySelectorAll("#page-routinearchive .ra-section-head");
+
+  heads.forEach(head=>{
+    if (head.dataset.folded==="yes") return;
+
+    const label = head.querySelector(".ra-eyebrow");
+    if (!label) return;
+
+    const sectionNumber = label.textContent.trim().slice(0,2);
+    if (!["03","04","05","06"].includes(sectionNumber)) return;
+
+    const next = head.nextElementSibling;
+    if (!next) return;
+
+    const details = document.createElement("details");
+    details.className = "ra-fold";
+
+    const summary = document.createElement("summary");
+    summary.className = "ra-fold-summary";
+
+    head.parentNode.insertBefore(details,head);
+    details.appendChild(summary);
+    summary.appendChild(head);
+    details.appendChild(next);
+
+    head.dataset.folded = "yes";
+  });
+}
+
+function raOpenFoldFor(element) {
+  if (!element) return;
+  const fold = element.closest(".ra-fold");
+  if (fold) fold.open = true;
+}
+
 function renderRoutineArchive() {
   raInitData();
+  raFoldLongSections();
 
   const dateInput = document.getElementById("raRecordDate");
   if (dateInput && !dateInput.value) dateInput.value = today();
