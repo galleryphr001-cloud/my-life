@@ -7179,9 +7179,45 @@ select:focus {
     </div>
     <div id="raRecordList"></div>
     <div class="ra-export-actions">
-      <button class="ra-secondary" onclick="raExport('json')">JSON 내보내기</button>
-      <button class="ra-secondary" onclick="raExport('csv')">CSV 내보내기</button>
-    </div>
+      <div class="ra-export-actions" style="display:grid;gap:12px">
+  <label>
+    내보낼 루틴
+    <select id="raExportRoutine">
+      <option value="all">전체 루틴</option>
+    </select>
+  </label>
+
+  <div class="ra-form-grid">
+    <label>
+      시작 날짜
+      <input type="date" id="raExportFrom">
+    </label>
+    <label>
+      종료 날짜
+      <input type="date" id="raExportTo">
+    </label>
+  </div>
+
+  <label>
+    파일 형식
+    <select id="raExportFormat">
+      <option value="json">JSON</option>
+      <option value="csv">CSV</option>
+      <option value="md">Markdown (.md)</option>
+      <option value="txt">텍스트 (.txt)</option>
+      <option value="pdf">PDF</option>
+    </select>
+  </label>
+
+  <button class="ra-primary" onclick="raExport()">
+    선택한 조건으로 내보내기
+  </button>
+
+  <p class="ra-empty">
+    날짜를 비워 두면 전체 기간의 기록을 내보내요.
+    특정 루틴을 선택하면 해당 루틴만 내보내요.
+  </p>
+</div>
   </div>
 
   <div class="ra-section-head">
@@ -8412,6 +8448,16 @@ const myLifeBulkCategoryDefinitions = [
     path: "expansion.aiResults",
     label: "AI RESULT ARCHIVE"
   }
+    {
+    group: "MY ROUTINE ARCHIVE",
+    path: "routineArchive.routines",
+    label: "MY ROUTINES"
+  },
+  {
+    group: "MY ROUTINE ARCHIVE",
+    path: "routineArchive.records",
+    label: "ROUTINE COMPLETION RECORDS"
+  },
 ];
 
 
@@ -24038,44 +24084,396 @@ function raRenderCalendarDetail() {
    EXPORT
 ======================================== */
 
-function raExport(type) {
-  const records = raGetData().records;
-  if (!records.length) return alert("내보낼 기록이 아직 없어요.");
+/* ========================================
+   ROUTINE EXPORT SYSTEM
+======================================== */
 
-  let content, mime, filename;
-  if (type==="json") {
-    content = JSON.stringify({
-      app:"MY ROUTINE ARCHIVE",
-      exportedAt:new Date().toISOString(),
-      routines:raGetData().routines,
-      records
-    },null,2);
-    mime = "application/json;charset=utf-8";
-    filename = "MY-ROUTINE-ARCHIVE-"+today()+".json";
-  } else {
-    const rows = [["날짜","루틴","카테고리","완료 단계","전체 단계","단계별 기록"]];
-    records.forEach(r=>{
-      const notes = (r.steps||[]).map(s=>
-        s.title+": "+((r.notes||{})[s.id]||"")
-      ).join(" / ");
-      rows.push([r.date,r.title,r.category,r.completedSteps,r.totalSteps,notes]);
-    });
-    content = "\uFEFF"+rows.map(row=>
-      row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")
-    ).join("\r\n");
-    mime = "text/csv;charset=utf-8";
-    filename = "MY-ROUTINE-ARCHIVE-"+today()+".csv";
+function raRenderExportRoutineOptions() {
+  const select = document.getElementById("raExportRoutine");
+  if (!select) return;
+
+  const previous = select.value || "all";
+  const routines = raGetData().routines;
+
+  select.innerHTML =
+    '<option value="all">전체 루틴</option>' +
+    routines.map(r => `
+      <option value="${esc(r.id)}">${esc(r.title)}</option>
+    `).join("");
+
+  if (
+    previous === "all" ||
+    routines.some(r => r.id === previous)
+  ) {
+    select.value = previous;
+  }
+}
+
+
+function raExportEscapeHTML(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+
+function raExportGetData() {
+  const a = raGetData();
+
+  const routineSelect =
+    document.getElementById("raExportRoutine");
+
+  const from =
+    document.getElementById("raExportFrom")?.value || "";
+
+  const to =
+    document.getElementById("raExportTo")?.value || "";
+
+  const selectedId = routineSelect?.value || "all";
+
+  if (from && to && from > to) {
+    alert("종료 날짜는 시작 날짜보다 빠를 수 없어요.");
+    return null;
   }
 
-  const blob = new Blob([content],{type:mime});
+  let routines = a.routines;
+
+  if (selectedId !== "all") {
+    routines = routines.filter(r => r.id === selectedId);
+  }
+
+  if (!routines.length) {
+    alert("선택한 루틴을 찾을 수 없어요.");
+    return null;
+  }
+
+  const routineIds = new Set(routines.map(r => r.id));
+
+  const records = a.records.filter(r => {
+    const matchesRoutine =
+      routineIds.has(r.routineId) ||
+      routines.some(x => x.title === r.title);
+
+    const matchesFrom = !from || r.date >= from;
+    const matchesTo = !to || r.date <= to;
+
+    return matchesRoutine && matchesFrom && matchesTo;
+  });
+
+  return {
+    routines,
+    records,
+    from,
+    to,
+    selectedId
+  };
+}
+
+
+/* 루틴 설정을 읽기 쉬운 문장으로 변환 */
+
+function raExportRoutineText(routine) {
+  const lines = [];
+
+  lines.push("# " + routine.title);
+  lines.push("");
+  lines.push("분야: " + (routine.category || ""));
+  lines.push("시작 시간: " + (routine.time || ""));
+  lines.push("예상 소요 시간: " + (routine.duration || "") + "분");
+  lines.push("설명: " + (routine.description || ""));
+  lines.push("");
+
+  lines.push("## 루틴 단계");
+
+  (routine.steps || []).forEach((step, index) => {
+    lines.push("");
+    lines.push("### " + (index + 1) + ". " + step.title);
+    lines.push("도구: " + (step.tool || "text"));
+
+    (step.links || []).forEach(link => {
+      lines.push(
+        "링크: " + (link.title || "링크") +
+        " - " + (link.url || "")
+      );
+    });
+
+    (step.prompts || []).forEach(prompt => {
+      lines.push("");
+      lines.push("프롬프트: " + (prompt.title || ""));
+      lines.push(prompt.content || "");
+    });
+  });
+
+  return lines.join("\n");
+}
+
+
+/* 실행 기록을 읽기 쉬운 문장으로 변환 */
+
+function raExportRecordText(record) {
+  const lines = [];
+
+  lines.push("## " + record.title);
+  lines.push("날짜: " + (record.date || ""));
+  lines.push("분야: " + (record.category || ""));
+  lines.push(
+    "완료 단계: " +
+    (record.completedSteps || 0) +
+    "/" +
+    (record.totalSteps || 0)
+  );
+
+  (record.steps || []).forEach((step, index) => {
+    lines.push("");
+    lines.push(
+      (index + 1) + ". " + step.title
+    );
+
+    lines.push(
+      (record.notes || {})[step.id] ||
+      "별도 기록 없음"
+    );
+  });
+
+  return lines.join("\n");
+}
+
+
+/* Markdown 및 TXT 내용 만들기 */
+
+function raExportBuildText(data, markdown) {
+  const lines = [];
+
+  lines.push(
+    markdown
+      ? "# MY ROUTINE ARCHIVE"
+      : "MY ROUTINE ARCHIVE"
+  );
+
+  lines.push("내보낸 날짜: " + today());
+  lines.push("");
+
+  lines.push(
+    markdown
+      ? "# ROUTINE SETTINGS"
+      : "[ROUTINE SETTINGS]"
+  );
+
+  data.routines.forEach(routine => {
+    lines.push("");
+    lines.push(raExportRoutineText(routine));
+  });
+
+  lines.push("");
+  lines.push(
+    markdown
+      ? "# COMPLETION RECORDS"
+      : "[COMPLETION RECORDS]"
+  );
+
+  if (!data.records.length) {
+    lines.push("");
+    lines.push("해당 기간에 저장된 실행 기록이 없습니다.");
+  }
+
+  data.records.forEach(record => {
+    lines.push("");
+    lines.push(raExportRecordText(record));
+  });
+
+  return lines.join("\n");
+}
+
+
+/* CSV 내용 만들기 */
+
+function raExportBuildCSV(data) {
+  const rows = [
+    ["구분","루틴","분야","날짜","단계","내용","링크 및 프롬프트"]
+  ];
+
+  data.routines.forEach(routine => {
+    rows.push([
+      "루틴 설정",
+      routine.title,
+      routine.category,
+      "",
+      "",
+      routine.description || "",
+      ""
+    ]);
+
+    (routine.steps || []).forEach(step => {
+      const resources = [
+        ...(step.links || []).map(x =>
+          "링크: " + (x.title || "") + " " + (x.url || "")
+        ),
+        ...(step.prompts || []).map(x =>
+          "프롬프트: " + (x.title || "") + " " + (x.content || "")
+        )
+      ].join(" / ");
+
+      rows.push([
+        "루틴 단계",
+        routine.title,
+        routine.category,
+        "",
+        step.title,
+        step.description || "",
+        resources
+      ]);
+    });
+  });
+
+  data.records.forEach(record => {
+    (record.steps || []).forEach(step => {
+      rows.push([
+        "실행 기록",
+        record.title,
+        record.category,
+        record.date,
+        step.title,
+        (record.notes || {})[step.id] || "",
+        ""
+      ]);
+    });
+  });
+
+  return "\uFEFF" + rows.map(row =>
+    row.map(value =>
+      '"' + String(value ?? "").replace(/"/g, '""') + '"'
+    ).join(",")
+  ).join("\r\n");
+}
+
+
+/* PDF 인쇄 화면 만들기 */
+
+function raExportPDF(data) {
+  const popup = window.open("", "_blank");
+
+  if (!popup) {
+    alert("팝업이 차단되었어요. 팝업을 허용해 주세요.");
+    return;
+  }
+
+  const text = raExportBuildText(data, false);
+
+  const html = `
+    <!DOCTYPE html>
+    <html lang="ko">
+    <head>
+      <meta charset="UTF-8">
+      <title>MY ROUTINE ARCHIVE</title>
+      <style>
+        body {
+          font-family: Arial, sans-serif;
+          line-height: 1.7;
+          padding: 35px;
+          color: #222;
+          white-space: pre-wrap;
+          word-break: break-word;
+        }
+        @media print {
+          body { padding: 0; }
+        }
+      </style>
+    </head>
+    <body>${raExportEscapeHTML(text)}</body>
+    </html>
+  `;
+
+  popup.document.open();
+  popup.document.write(html);
+  popup.document.close();
+
+  popup.onload = () => {
+    popup.focus();
+    popup.print();
+  };
+}
+
+
+/* 실제 파일 내보내기 */
+
+function raExport() {
+  const data = raExportGetData();
+  if (!data) return;
+
+  const format =
+    document.getElementById("raExportFormat").value;
+
+  const dateLabel =
+    data.from || data.to
+      ? (data.from || "전체") + "_" + (data.to || "전체")
+      : "ALL";
+
+  const filename =
+    "MY-ROUTINE-ARCHIVE_" +
+    dateLabel +
+    "_" +
+    today();
+
+  if (format === "pdf") {
+    raExportPDF(data);
+    return;
+  }
+
+  let content;
+  let mime;
+  let extension;
+
+  if (format === "json") {
+    content = JSON.stringify({
+      app: "MY ROUTINE ARCHIVE",
+      exportedAt: new Date().toISOString(),
+      routines: data.routines,
+      records: data.records,
+      filter: {
+        from: data.from,
+        to: data.to
+      }
+    }, null, 2);
+
+    mime = "application/json;charset=utf-8";
+    extension = "json";
+
+  } else if (format === "csv") {
+    content = raExportBuildCSV(data);
+    mime = "text/csv;charset=utf-8";
+    extension = "csv";
+
+  } else if (format === "md") {
+    content = raExportBuildText(data, true);
+    mime = "text/markdown;charset=utf-8";
+    extension = "md";
+
+  } else {
+    content = raExportBuildText(data, false);
+    mime = "text/plain;charset=utf-8";
+    extension = "txt";
+  }
+
+  const blob = new Blob([content], {type:mime});
   const url = URL.createObjectURL(blob);
+
   const link = document.createElement("a");
   link.href = url;
-  link.download = filename;
+  link.download = filename + "." + extension;
+
   document.body.appendChild(link);
   link.click();
   link.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+  alert(
+    data.routines.length + "개 루틴 설정과 " +
+    data.records.length + "개 실행 기록을 내보냈어요!"
+  );
 }
 
 /* ========================================
@@ -24150,6 +24548,7 @@ function raOpenFoldFor(element) {
 function renderRoutineArchive() {
   raInitData();
   raFoldLongSections();
+    raRenderExportRoutineOptions();
 
   const dateInput = document.getElementById("raRecordDate");
   if (dateInput && !dateInput.value) dateInput.value = today();
