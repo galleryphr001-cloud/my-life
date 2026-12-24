@@ -5175,6 +5175,90 @@ select:focus {
   }
 }
 
+/* ========================================
+   MY ROUTINE ARCHIVE DESIGN
+======================================== */
+.ra-hero{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:25px;background:var(--soft);border:1px solid var(--line);margin-bottom:16px}
+.ra-eyebrow{font-size:10px;letter-spacing:2px;color:var(--accent);font-weight:700}
+.ra-hero h2{font:24px var(--serif);margin:8px 0}
+.ra-hero p{margin:0;color:var(--muted);font-size:12px}
+.ra-date{font:20px var(--serif);white-space:nowrap}
+.ra-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:15px 0 28px}
+.ra-stat{padding:15px;border:1px solid var(--line);background:var(--paper)}
+.ra-stat span{display:block;font-size:11px;color:var(--muted)}
+.ra-stat strong{display:block;font:25px var(--serif);margin-top:7px}
+.ra-section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:30px 0 13px}
+.ra-section-head h2{font:21px var(--serif);margin:5px 0}
+.ra-section-head p{font-size:11px;color:var(--muted);margin:4px 0}
+.ra-primary,.ra-secondary,.ra-danger{border:1px solid var(--line);padding:9px 13px;font-size:11px;background:var(--paper);color:var(--ink)}
+.ra-primary{background:var(--accent);border-color:var(--accent);color:white}
+.ra-danger{color:var(--danger)}
+.ra-card,.ra-routine-card,.ra-today-card{background:var(--paper);border:1px solid var(--line);padding:16px;margin-bottom:10px}
+.ra-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ra-card label{display:block;font-size:11px;color:var(--muted);margin:12px 0 6px}
+.ra-card input:not([type=checkbox]),.ra-card textarea,.ra-card select,.ra-step-editor input,.ra-step-editor textarea,.ra-step-editor select{width:100%;padding:10px;border:1px solid var(--line);background:#fffefa;color:var(--ink);margin-top:6px;min-width:0}
+.ra-card textarea,.ra-step-editor textarea{resize:vertical;line-height:1.6}
+.ra-weekdays{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.ra-weekdays label,.ra-inline-check{display:flex!important;align-items:center;gap:5px;border:1px solid var(--line);padding:8px 10px;margin:0!important}
+.ra-weekdays input,.ra-inline-check input{accent-color:var(--accent)}
+.ra-divider{border-top:1px solid var(--line);margin:20px 0}
+.ra-subhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ra-subhead h3{font:17px var(--serif);margin:0}
+.ra-subhead p{font-size:11px;color:var(--muted);margin:5px 0}
+.ra-editor-actions,.ra-export-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.ra-step-editor{border:1px solid var(--line);padding:13px;margin:12px 0;background:#fff}
+.ra-step-editor-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ra-step-editor-head strong{font-size:12px}
+.ra-step-editor-tools{display:flex;gap:5px}
+.ra-step-editor-tools button{padding:5px 8px;font-size:10px}
+.ra-tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.ra-tool-options{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.ra-tool-options label{display:flex!important;align-items:center;gap:5px;margin:0!important}
+.ra-filter-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.ra-filter{border:1px solid var(--line);background:var(--paper);padding:7px 12px;font-size:11px}
+.ra-filter.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ra-routine-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ra-routine-card{margin:0}
+.ra-routine-card h3{font:18px var(--serif);margin:8px 0}
+.ra-routine-meta{font-size:11px;color:var(--muted);line-height:1.8}
+.ra-routine-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ra-today-list{display:grid;gap:8px}
+.ra-today-card{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0}
+.ra-today-card h3{font-size:13px;margin:4px 0}
+.ra-today-card p{font-size:11px;color:var(--muted);margin:3px 0}
+.ra-status{font-size:10px;padding:4px 7px;background:var(--soft);color:var(--accent);white-space:nowrap}
+.ra-empty{padding:20px;text-align:center;color:var(--muted);font-size:12px}
+.ra-session-progress{height:7px;background:var(--soft);margin:12px 0}
+.ra-session-progress span{display:block;height:100%;background:var(--accent);transition:width .2s}
+.ra-session-step{padding:13px;border:1px solid var(--line);margin:9px 0}
+.ra-session-step.done{opacity:.6;background:var(--soft)}
+.ra-session-step h4{margin:0 0 6px;font-size:13px}
+.ra-session-step p{font-size:11px;color:var(--muted);white-space:pre-wrap;line-height:1.6}
+.ra-session-step button{margin:5px 5px 0 0}
+.ra-session-result{width:100%;min-height:100px;padding:10px;border:1px solid var(--line);margin:8px 0}
+.ra-record-item{border:1px solid var(--line);padding:13px;margin:9px 0}
+.ra-record-item summary{cursor:pointer;font-size:12px;font-weight:600}
+.ra-record-item p{white-space:pre-wrap;line-height:1.7;font-size:12px}
+.ra-calendar-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:15px}
+.ra-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.ra-calendar-cell{min-height:65px;border:1px solid var(--line);background:#fffefa;padding:6px;text-align:left;font-size:11px}
+.ra-calendar-cell.muted{opacity:.35}
+.ra-calendar-cell.selected{outline:2px solid var(--accent)}
+.ra-calendar-cell.has-record{background:var(--soft)}
+.ra-calendar-cell small{display:block;color:var(--accent);margin-top:5px;font-size:9px}
+.ra-calendar-detail{margin-top:13px;padding:12px;background:var(--soft);font-size:12px;line-height:1.7}
+@media(max-width:700px){
+ .ra-hero{align-items:flex-start;flex-direction:column;padding:18px}
+ .ra-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ra-section-head{align-items:flex-start}
+ .ra-routine-grid{grid-template-columns:1fr}
+ .ra-form-grid,.ra-tool-grid{grid-template-columns:1fr}
+ .ra-today-card{align-items:flex-start;flex-direction:column}
+ .ra-calendar-cell{min-height:53px;padding:4px;font-size:10px}
+ .ra-calendar-cell small{font-size:8px}
+ .ra-step-editor-head{align-items:flex-start}
+}
+
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://unpkg.com/docx@9/dist/index.iife.js"></script>
@@ -5203,6 +5287,12 @@ select:focus {
     <button class="nav-btn" data-page="writer">04　WRITER'S NOTE</button>
     <button class="nav-btn" data-page="challenge">05　CHALLENGE</button>
   </div>
+  
+<div class="nav-label">MY ROUTINE ARCHIVE</div>
+<div class="nav-wrap">
+  <button class="nav-btn" data-page="routinearchive">✦　ROUTINE ARCHIVE</button>
+</div>
+
   <div class="nav-label">MY GROWTH</div>
 <div class="nav-wrap">
   <button class="nav-btn" data-page="growth">✦　GROWTH ARCHIVE</button>
@@ -6807,6 +6897,172 @@ select:focus {
   </div>
 </section>
 
+<!-- ========================================
+     MY ROUTINE ARCHIVE
+======================================== -->
+<section id="page-routinearchive" class="page hidden">
+  <div class="page-head">
+    <div>
+      <h1>MY ROUTINE ARCHIVE</h1>
+      <p>정해진 시간에 시작하고, 작은 실행을 기록으로 쌓아 가요.</p>
+    </div>
+    <span class="muted small">PLAN · DO · ARCHIVE</span>
+  </div>
+
+  <div class="ra-hero">
+    <div>
+      <span class="ra-eyebrow">TODAY'S ROUTINE</span>
+      <h2 id="raTodayTitle">오늘의 루틴</h2>
+      <p id="raTodayMessage">오늘의 계획을 확인해 보세요.</p>
+    </div>
+    <div class="ra-date" id="raTodayDate"></div>
+  </div>
+
+  <div class="ra-stats">
+    <div class="ra-stat"><span>오늘 예정</span><strong id="raStatTotal">0</strong></div>
+    <div class="ra-stat"><span>완료</span><strong id="raStatDone">0</strong></div>
+    <div class="ra-stat"><span>진행 중</span><strong id="raStatProgress">0</strong></div>
+    <div class="ra-stat"><span>누적 기록</span><strong id="raStatRecords">0</strong></div>
+  </div>
+
+  <div class="ra-section-head">
+    <div>
+      <span class="ra-eyebrow">01 / DAILY PLAN</span>
+      <h2>오늘 실행할 루틴</h2>
+      <p>시작 예정 시간 순서로 정렬돼요.</p>
+    </div>
+    <button class="ra-primary" onclick="raOpenEditor()">＋ 루틴 만들기</button>
+  </div>
+  <div id="raTodayList" class="ra-today-list"></div>
+
+  <div class="ra-section-head">
+    <div>
+      <span class="ra-eyebrow">02 / MY ROUTINES</span>
+      <h2>나의 루틴 목록</h2>
+      <p>루틴을 추가하거나 설정을 수정할 수 있어요.</p>
+    </div>
+  </div>
+  <div class="ra-filter-row">
+    <button class="ra-filter active" onclick="raSetFilter('all',this)">전체</button>
+    <button class="ra-filter" onclick="raSetFilter('학습',this)">학습</button>
+    <button class="ra-filter" onclick="raSetFilter('건강',this)">건강</button>
+    <button class="ra-filter" onclick="raSetFilter('창작',this)">창작</button>
+    <button class="ra-filter" onclick="raSetFilter('기록',this)">기록</button>
+  </div>
+  <div id="raRoutineList" class="ra-routine-grid"></div>
+
+  <div class="ra-section-head">
+    <div>
+      <span class="ra-eyebrow">03 / ROUTINE EDITOR</span>
+      <h2 id="raEditorHeading">새 루틴 만들기</h2>
+      <p>시간과 단계를 원하는 방식으로 직접 구성해요.</p>
+    </div>
+  </div>
+  <div class="ra-card" id="raEditor">
+    <input type="hidden" id="raEditId">
+    <div class="ra-form-grid">
+      <label>루틴 이름
+        <input id="raTitle" placeholder="예: 아침 뉴스 공부">
+      </label>
+      <label>카테고리
+        <select id="raCategory">
+          <option value="학습">학습</option>
+          <option value="건강">건강</option>
+          <option value="창작">창작</option>
+          <option value="기록">기록</option>
+          <option value="생활">생활</option>
+          <option value="기타">기타</option>
+        </select>
+      </label>
+      <label>시작 예정 시간
+        <input id="raTime" type="time" value="09:00">
+      </label>
+      <label>목표 시간 (분)
+        <input id="raDuration" type="number" min="0" value="30">
+      </label>
+    </div>
+    <label>루틴 설명
+      <textarea id="raDescription" rows="2" placeholder="이 루틴을 통해 이루고 싶은 것"></textarea>
+    </label>
+    <label>반복 요일</label>
+    <div class="ra-weekdays" id="raWeekdays">
+      <label><input type="checkbox" value="1" checked> 월</label>
+      <label><input type="checkbox" value="2" checked> 화</label>
+      <label><input type="checkbox" value="3" checked> 수</label>
+      <label><input type="checkbox" value="4" checked> 목</label>
+      <label><input type="checkbox" value="5" checked> 금</label>
+      <label><input type="checkbox" value="6"> 토</label>
+      <label><input type="checkbox" value="0"> 일</label>
+    </div>
+    <label class="ra-inline-check">
+      <input type="checkbox" id="raEnabled" checked>
+      이 루틴 활성화
+    </label>
+    <div class="ra-divider"></div>
+    <div class="ra-subhead">
+      <div><h3>단계 구성</h3><p>각 단계마다 필요한 도구를 설정할 수 있어요.</p></div>
+      <button class="ra-secondary" onclick="raAddDraftStep()">＋ 단계 추가</button>
+    </div>
+    <div id="raDraftStepList"></div>
+    <div class="ra-editor-actions">
+      <button class="ra-primary" onclick="raSaveRoutine()">루틴 저장</button>
+      <button class="ra-secondary" onclick="raResetEditor()">새로 작성</button>
+    </div>
+  </div>
+
+  <div class="ra-section-head">
+    <div>
+      <span class="ra-eyebrow">04 / ACTIVE SESSION</span>
+      <h2>실행 중인 루틴</h2>
+      <p>한 단계씩 진행하고 완료한 내용을 저장해요.</p>
+    </div>
+  </div>
+  <div id="raSessionArea" class="ra-card">
+    <p class="ra-empty">아직 실행 중인 루틴이 없어요. 오늘의 루틴에서 시작 버튼을 눌러 주세요.</p>
+  </div>
+
+  <div class="ra-section-head">
+    <div>
+      <span class="ra-eyebrow">05 / DAILY ARCHIVE</span>
+      <h2>실행 기록</h2>
+      <p>날짜별로 저장된 결과를 다시 확인할 수 있어요.</p>
+    </div>
+  </div>
+  <div class="ra-card">
+    <div class="ra-form-grid">
+      <label>기록 날짜
+        <input type="date" id="raRecordDate">
+      </label>
+      <label>기록 검색
+        <input id="raRecordSearch" placeholder="루틴 이름이나 내용 검색" oninput="raRenderRecords()">
+      </label>
+    </div>
+    <div id="raRecordList"></div>
+    <div class="ra-export-actions">
+      <button class="ra-secondary" onclick="raExport('json')">JSON 내보내기</button>
+      <button class="ra-secondary" onclick="raExport('csv')">CSV 내보내기</button>
+    </div>
+  </div>
+
+  <div class="ra-section-head">
+    <div>
+      <span class="ra-eyebrow">06 / ROUTINE CALENDAR</span>
+      <h2>월간 루틴 캘린더</h2>
+      <p>날짜별 완료 기록을 확인해요.</p>
+    </div>
+  </div>
+  <div class="ra-card">
+    <div class="ra-calendar-head">
+      <button class="ra-secondary" onclick="raChangeMonth(-1)">← 이전 달</button>
+      <strong id="raCalendarMonth"></strong>
+      <button class="ra-secondary" onclick="raChangeMonth(1)">다음 달 →</button>
+    </div>
+    <div class="ra-calendar-grid" id="raCalendar"></div>
+    <div id="raCalendarDetail" class="ra-calendar-detail"></div>
+  </div>
+</section>
+<!-- END MY ROUTINE ARCHIVE -->
+
 <div class="footer">MY LIFE · A PERSONAL SPACE FOR EVERY DAY</div>
 </main>
 </div>
@@ -7117,7 +7373,8 @@ function showPage(name) {
   if(name==="innerworld")renderInnerWorld();
   if(name==="beyondgrowth")renderBeyondGrowth();
   if(name==="traveluniverse")renderTravelUniverse();
-  if(name==="expansion")renderExpansion();
+  if(name==="expansion")renderExpansion();  
+  if(name==="routinearchive")renderRoutineArchive();
 }
 /* 메뉴 버튼 클릭 이벤트 */
 document.querySelectorAll(".nav-btn").forEach(button => {
@@ -22613,6 +22870,913 @@ function exResetExpansionNavigation() {
    MAIN RENDER
 ======================================== */
 
+
+/* ========================================
+   MY ROUTINE ARCHIVE — DATA & ENGINE
+======================================== */
+
+let raDraftSteps = [];
+let raCurrentFilter = "all";
+let raCalendarCursor = new Date();
+let raSelectedCalendarDate = today();
+
+function raInitData() {
+  if (!data.routineArchive || typeof data.routineArchive !== "object") {
+    data.routineArchive = {
+      routines: [],
+      records: [],
+      session: null,
+      reminderLog: {}
+    };
+  }
+
+  const a = data.routineArchive;
+  if (!Array.isArray(a.routines)) a.routines = [];
+  if (!Array.isArray(a.records)) a.records = [];
+  if (!a.reminderLog) a.reminderLog = {};
+
+  if (!a.seeded) {
+    const samples = [
+      {
+        title:"NEWS & INSIGHT", category:"학습", time:"08:30", duration:30,
+        description:"오늘의 뉴스로 경제·정치·사회 흐름을 이해하고 글쓰기 소재를 모아요.",
+        steps:[
+          ["오늘의 뉴스 선택","link","https://news.google.com/"],
+          ["기사 링크 입력 및 AI 공부 프롬프트 만들기","prompt",""],
+          ["공부한 내용 정리하기","text",""]
+        ]
+      },
+      {
+        title:"TED & ENGLISH", category:"학습", time:"09:30", duration:40,
+        description:"TED 강연을 중심으로 영어 듣기와 표현을 공부해요.",
+        steps:[
+          ["TED 강연 고르기","link","https://www.youtube.com/results?search_query=TED+Talk"],
+          ["영어 학습 프롬프트 만들기","prompt",""],
+          ["새로운 단어와 표현 정리","text",""]
+        ]
+      },
+      {
+        title:"FITNESS ROUTINE", category:"건강", time:"10:00", duration:45,
+        description:"내 컨디션에 맞춰 근력운동과 유산소, 회복 시간을 구성해요.",
+        steps:[
+          ["근력운동","search","근력운동 초보 전신 운동"],
+          ["유산소 운동","search","실내 유산소 운동 초보"],
+          ["정리 운동과 휴식","text",""]
+        ]
+      },
+      {
+        title:"SKIN & SELF-CARE", category:"건강", time:"21:00", duration:20,
+        description:"피부 관리와 편안한 셀프케어를 꾸준히 기록해요.",
+        steps:[
+          ["세안 및 기초 스킨케어","text",""],
+          ["편안한 스트레칭","search","초보자 편안한 스트레칭"],
+          ["오늘의 컨디션 기록","text",""]
+        ]
+      },
+      {
+        title:"WRITING STUDIO", category:"창작", time:"19:00", duration:60,
+        description:"진행 중인 작품을 선택하고 오늘의 글을 써요.",
+        steps:[
+          ["오늘 쓸 작품 선택","text",""],
+          ["오늘의 집필","text",""],
+          ["작성량과 다음 작업 기록","text",""]
+        ]
+      },
+      {
+        title:"SIDE PROJECT LAB", category:"창작", time:"16:00", duration:30,
+        description:"AI와 콘텐츠 제작 관련 아이디어를 실제 작업으로 옮겨요.",
+        steps:[
+          ["오늘의 작업 목표 정하기","text",""],
+          ["제작 및 실습","text",""],
+          ["결과와 다음 할 일 기록","text",""]
+        ]
+      },
+      {
+        title:"DAILY ARCHIVE", category:"기록", time:"22:00", duration:15,
+        description:"사진과 영상, 글로 오늘 하루를 기록해요.",
+        steps:[
+          ["오늘의 사진과 영상 정리","link",""],
+          ["오늘의 기록 작성","text",""],
+          ["LIFE ARCHIVE 확인","link",""]
+        ]
+      }
+    ];
+
+    samples.forEach(item => {
+      a.routines.push({
+        id:uid(),
+        title:item.title,
+        category:item.category,
+        time:item.time,
+        duration:item.duration,
+        description:item.description,
+        weekdays:[0,1,2,3,4,5,6],
+        enabled:true,
+        steps:item.steps.map((s,i)=>({
+          id:uid(), title:s[0], tool:s[1], link:s[2],
+          query:"", prompt:"", minutes:0, required:true
+        }))
+      });
+    });
+
+    a.seeded = true;
+    saveData();
+  }
+
+  a.routines.forEach(r => {
+    if (!Array.isArray(r.steps)) r.steps = [];
+    if (!Array.isArray(r.weekdays)) r.weekdays = [0,1,2,3,4,5,6];
+    r.steps.forEach(s => {
+      if (!s.id) s.id = uid();
+      if (!s.tool) s.tool = "text";
+    });
+  });
+
+  saveData();
+}
+
+function raGetData() {
+  raInitData();
+  return data.routineArchive;
+}
+
+function raTodayRecords() {
+  return raGetData().records.filter(r => r.date === today());
+}
+
+function raRoutineToday(routine) {
+  return routine.enabled !== false &&
+    (routine.weekdays || []).includes(new Date().getDay());
+}
+
+function raFindRoutine(id) {
+  return raGetData().routines.find(r => r.id === id);
+}
+
+function raSafeUrl(value) {
+  try {
+    const u = new URL(value);
+    return ["http:","https:"].includes(u.protocol) ? u.href : "";
+  } catch(e) {
+    return "";
+  }
+}
+
+/* ========================================
+   ROUTINE RENDERING
+======================================== */
+
+function raRender() {
+  const a = raGetData();
+  const dateEl = document.getElementById("raTodayDate");
+  if (!dateEl) return;
+
+  dateEl.textContent = new Date().toLocaleDateString("ko-KR",{
+    year:"numeric",month:"long",day:"numeric",weekday:"long"
+  });
+
+  const todays = a.routines.filter(raRoutineToday)
+    .sort((x,y)=>(x.time||"99:99").localeCompare(y.time||"99:99"));
+  const records = raTodayRecords();
+  const doneIds = records.map(r=>r.routineId);
+  const session = a.session && a.session.date === today() ? a.session : null;
+  const progress = session ? 1 : 0;
+
+  document.getElementById("raStatTotal").textContent = todays.length;
+  document.getElementById("raStatDone").textContent =
+    todays.filter(r=>doneIds.includes(r.id)).length;
+  document.getElementById("raStatProgress").textContent =
+    session && !session.finished ? 1 : 0;
+  document.getElementById("raStatRecords").textContent = a.records.length;
+
+  document.getElementById("raTodayMessage").textContent =
+    todays.length ? "정해 둔 시간에 하나씩 시작해 봐요." : "오늘 예정된 루틴이 없어요.";
+
+  document.getElementById("raTodayList").innerHTML = todays.map(r=>{
+    const isDone = doneIds.includes(r.id);
+    const isActive = session && session.routineId === r.id && !session.finished;
+    return `
+      <div class="ra-today-card">
+        <div>
+          <span class="ra-eyebrow">${esc(r.time||"시간 미설정")} · ${esc(r.category)}</span>
+          <h3>${esc(r.title)}</h3>
+          <p>${esc(r.description||"")}</p>
+        </div>
+        <div>
+          <span class="ra-status">${isDone?"완료":isActive?"진행 중":"예정"}</span>
+          ${isDone
+            ? '<button class="ra-secondary" disabled>완료했어요</button>'
+            : `<button class="ra-primary" onclick="raStart('${r.id}')">${isActive?"이어서 하기":"시작하기"}</button>`}
+        </div>
+      </div>
+    `;
+  }).join("") || '<div class="ra-empty">오늘 실행하도록 설정된 루틴이 없어요.</div>';
+
+  const list = a.routines.filter(r=>
+    raCurrentFilter==="all" || r.category===raCurrentFilter
+  );
+
+  document.getElementById("raRoutineList").innerHTML = list.map(r=>`
+    <div class="ra-routine-card">
+      <span class="ra-eyebrow">${esc(r.category)} · ${esc(r.time||"시간 미설정")}</span>
+      <h3>${esc(r.title)}</h3>
+      <div class="ra-routine-meta">
+        ${esc(r.description||"설명 없음")}<br>
+        단계 ${r.steps.length}개 · 목표 ${Number(r.duration)||0}분<br>
+        반복: ${raWeekdayText(r.weekdays)}
+      </div>
+      <div class="ra-routine-actions">
+        <button class="ra-primary" onclick="raStart('${r.id}')">시작</button>
+        <button class="ra-secondary" onclick="raOpenEditor('${r.id}')">수정</button>
+        <button class="ra-secondary" onclick="raDuplicate('${r.id}')">복제</button>
+        <button class="ra-danger" onclick="raDelete('${r.id}')">삭제</button>
+      </div>
+    </div>
+  `).join("") || '<div class="ra-empty">해당 카테고리에 루틴이 없어요.</div>';
+
+  raRenderSession();
+  raRenderRecords();
+  raRenderCalendar();
+}
+
+function raWeekdayText(days) {
+  const names = ["일","월","화","수","목","금","토"];
+  return (days||[]).length===7 ? "매일" :
+    (days||[]).sort((a,b)=>a-b).map(d=>names[d]).join(" · ") || "요일 미설정";
+}
+
+function raSetFilter(value,button) {
+  raCurrentFilter = value;
+  document.querySelectorAll(".ra-filter").forEach(b=>b.classList.remove("active"));
+  if (button) button.classList.add("active");
+  raRender();
+}
+
+/* ========================================
+   ROUTINE EDITOR
+======================================== */
+
+function raOpenEditor(id) {
+  const r = id ? raFindRoutine(id) : null;
+  document.getElementById("raEditorHeading").textContent =
+    r ? "루틴 수정하기" : "새 루틴 만들기";
+  document.getElementById("raEditId").value = r ? r.id : "";
+  document.getElementById("raTitle").value = r ? r.title : "";
+  document.getElementById("raCategory").value = r ? r.category : "학습";
+  document.getElementById("raTime").value = r ? r.time : "09:00";
+  document.getElementById("raDuration").value = r ? r.duration : 30;
+  document.getElementById("raDescription").value = r ? r.description||"" : "";
+  document.getElementById("raEnabled").checked = r ? r.enabled!==false : true;
+
+  const days = r ? r.weekdays : [0,1,2,3,4,5,6];
+  document.querySelectorAll("#raWeekdays input").forEach(c=>{
+    c.checked = days.includes(Number(c.value));
+  });
+
+  raDraftSteps = r ? structuredClone(r.steps) : [];
+  if (!raDraftSteps.length) raDraftSteps.push(raNewStep());
+  raRenderDraftSteps();
+  document.getElementById("raEditor").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function raNewStep() {
+  return {
+    id:uid(), title:"새 단계", tool:"text", link:"",
+    query:"", prompt:"", minutes:0, required:true
+  };
+}
+
+function raAddDraftStep() {
+  raReadDraftSteps();
+  raDraftSteps.push(raNewStep());
+  raRenderDraftSteps();
+}
+
+function raReadDraftSteps() {
+  document.querySelectorAll(".ra-step-editor").forEach(el=>{
+    const i = Number(el.dataset.index);
+    if (!raDraftSteps[i]) return;
+    const get = name => el.querySelector(`[data-ra-field="${name}"]`);
+    raDraftSteps[i].title = get("title")?.value || "";
+    raDraftSteps[i].tool = get("tool")?.value || "text";
+    raDraftSteps[i].link = get("link")?.value || "";
+    raDraftSteps[i].query = get("query")?.value || "";
+    raDraftSteps[i].prompt = get("prompt")?.value || "";
+    raDraftSteps[i].minutes = Number(get("minutes")?.value)||0;
+    raDraftSteps[i].required = get("required")?.checked ?? true;
+  });
+}
+
+function raRenderDraftSteps() {
+  const root = document.getElementById("raDraftStepList");
+  if (!root) return;
+
+  root.innerHTML = raDraftSteps.map((s,i)=>`
+    <div class="ra-step-editor" data-index="${i}">
+      <div class="ra-step-editor-head">
+        <strong>STEP ${String(i+1).padStart(2,"0")}</strong>
+        <div class="ra-step-editor-tools">
+          <button class="ra-secondary" onclick="raMoveStep(${i},-1)">↑</button>
+          <button class="ra-secondary" onclick="raMoveStep(${i},1)">↓</button>
+          <button class="ra-danger" onclick="raRemoveStep(${i})">삭제</button>
+        </div>
+      </div>
+      <div class="ra-tool-grid">
+        <label>단계 이름
+          <input data-ra-field="title" value="${esc(s.title)}" placeholder="예: 기사 읽기">
+        </label>
+        <label>필요한 도구
+          <select data-ra-field="tool">
+            <option value="text" ${s.tool==="text"?"selected":""}>글·메모 입력</option>
+            <option value="search" ${s.tool==="search"?"selected":""}>검색하기</option>
+            <option value="link" ${s.tool==="link"?"selected":""}>링크 열기</option>
+            <option value="prompt" ${s.tool==="prompt"?"selected":""}>AI 프롬프트</option>
+            <option value="timer" ${s.tool==="timer"?"selected":""}>시간 기록</option>
+            <option value="check" ${s.tool==="check"?"selected":""}>체크하기</option>
+          </select>
+        </label>
+        <label>예정 시간 (분)
+          <input type="number" min="0" data-ra-field="minutes" value="${Number(s.minutes)||0}">
+        </label>
+        <label>검색어 또는 링크
+          <input data-ra-field="link" value="${esc(s.link||"")}" placeholder="URL 또는 검색어">
+        </label>
+      </div>
+      <label>단계별 AI 프롬프트 (선택)
+        <textarea data-ra-field="prompt" rows="3" placeholder="이 단계에서 사용할 프롬프트를 직접 작성할 수 있어요.">${esc(s.prompt||"")}</textarea>
+      </label>
+      <label class="ra-inline-check">
+        <input type="checkbox" data-ra-field="required" ${s.required!==false?"checked":""}>
+        이 단계를 필수 완료 단계로 설정
+      </label>
+    </div>
+  `).join("");
+}
+
+function raMoveStep(index,move) {
+  raReadDraftSteps();
+  const next = index+move;
+  if (next<0 || next>=raDraftSteps.length) return;
+  [raDraftSteps[index],raDraftSteps[next]] =
+    [raDraftSteps[next],raDraftSteps[index]];
+  raRenderDraftSteps();
+}
+
+function raRemoveStep(index) {
+  raReadDraftSteps();
+  raDraftSteps.splice(index,1);
+  raRenderDraftSteps();
+}
+
+function raResetEditor() {
+  raOpenEditor();
+}
+
+function raSaveRoutine() {
+  raReadDraftSteps();
+  const a = raGetData();
+  const id = document.getElementById("raEditId").value;
+  const title = document.getElementById("raTitle").value.trim();
+
+  if (!title) return alert("루틴 이름을 입력해 주세요.");
+  if (!raDraftSteps.length) return alert("단계를 하나 이상 추가해 주세요.");
+  if (raDraftSteps.some(s=>!s.title.trim())) return alert("단계 이름을 모두 입력해 주세요.");
+
+  const weekdays = [...document.querySelectorAll("#raWeekdays input:checked")]
+    .map(c=>Number(c.value));
+
+  const item = {
+    id:id||uid(),
+    title,
+    category:document.getElementById("raCategory").value,
+    time:document.getElementById("raTime").value,
+    duration:Math.max(0,Number(document.getElementById("raDuration").value)||0),
+    description:document.getElementById("raDescription").value.trim(),
+    weekdays,
+    enabled:document.getElementById("raEnabled").checked,
+    steps:structuredClone(raDraftSteps)
+  };
+
+  const index = a.routines.findIndex(r=>r.id===id);
+  if (index>=0) a.routines[index] = item;
+  else a.routines.push(item);
+
+  saveData();
+  raResetEditor();
+  raRender();
+  alert("루틴을 저장했어요!");
+}
+
+function raDuplicate(id) {
+  const r = raFindRoutine(id);
+  if (!r) return;
+  const copy = structuredClone(r);
+  copy.id = uid();
+  copy.title += " (복사본)";
+  copy.steps.forEach(s=>s.id=uid());
+  raGetData().routines.push(copy);
+  saveData();
+  raRender();
+}
+
+function raDelete(id) {
+  const a = raGetData();
+  const r = raFindRoutine(id);
+  if (!r || !confirm(`'${r.title}' 루틴을 삭제할까요? 기존 완료 기록은 유지돼요.`)) return;
+  a.routines = a.routines.filter(x=>x.id!==id);
+  if (a.session && a.session.routineId===id) a.session = null;
+  saveData();
+  raRender();
+}
+
+/* ========================================
+   ROUTINE SESSION
+======================================== */
+
+function raStart(id) {
+  const r = raFindRoutine(id);
+  if (!r) return;
+  const a = raGetData();
+
+  if (a.records.some(x=>x.routineId===id && x.date===today())) {
+    return alert("오늘은 이미 완료한 루틴이에요.");
+  }
+
+  if (a.session && !a.session.finished && a.session.routineId!==id) {
+    if (!confirm("다른 루틴이 진행 중이에요. 새 루틴을 시작할까요?")) return;
+  }
+
+  a.session = {
+    id:uid(), routineId:id, date:today(),
+    startedAt:new Date().toISOString(),
+    completed:[], notes:{}, finished:false
+  };
+
+  saveData();
+  raRender();
+  document.getElementById("raSessionArea").scrollIntoView({behavior:"smooth"});
+}
+
+function raRenderSession() {
+  const root = document.getElementById("raSessionArea");
+  if (!root) return;
+
+  const a = raGetData();
+  const s = a.session;
+  if (!s || s.finished) {
+    root.innerHTML = '<p class="ra-empty">현재 진행 중인 루틴이 없어요. 오늘의 루틴에서 시작 버튼을 눌러 주세요.</p>';
+    return;
+  }
+
+  const r = raFindRoutine(s.routineId);
+  if (!r) {
+    root.innerHTML = '<p class="ra-empty">루틴을 찾을 수 없어요.</p>';
+    return;
+  }
+
+  const done = s.completed.length;
+  const total = r.steps.length;
+  const percent = total ? Math.round(done/total*100) : 0;
+
+  root.innerHTML = `
+    <span class="ra-eyebrow">NOW RUNNING</span>
+    <h3>${esc(r.title)}</h3>
+    <p class="ra-routine-meta">시작 ${new Date(s.startedAt).toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"})} · ${done}/${total} 단계 완료</p>
+    <div class="ra-session-progress"><span style="width:${percent}%"></span></div>
+    ${r.steps.map((step,i)=>{
+      const checked = s.completed.includes(step.id);
+      return `
+        <div class="ra-session-step ${checked?"done":""}">
+          <h4>${checked?"✓ ":""}${i+1}. ${esc(step.title)}</h4>
+          <p>${esc(step.tool==="prompt"?"AI 프롬프트":step.tool==="search"?"검색":step.tool==="link"?"링크 열기":step.tool==="timer"?"시간 기록":step.tool==="check"?"체크":"기록 입력")} · ${Number(step.minutes)||0}분</p>
+          ${raStepTools(step,i)}
+          
+${step.tool==="prompt" ? `
+          <label>오늘 공부할 기사·영상 링크
+            <input class="ra-source-link" id="raSource_${step.id}"
+              value="${esc(step.link||"")}"
+              placeholder="오늘 공부할 뉴스 또는 TED 영상 URL">
+          </label>
+        ` : ""}
+
+          <textarea class="ra-session-result" id="raResult_${step.id}" placeholder="이 단계에서 공부하거나 실행한 내용을 기록해요.">${esc(s.notes[step.id]||"")}</textarea>
+          <button class="ra-primary" onclick="raCompleteStep('${step.id}')">${checked?"완료 취소":"이 단계 완료"}</button>
+        </div>
+      `;
+    }).join("")}
+    <div class="ra-editor-actions">
+      <button class="ra-primary" onclick="raFinish('${r.id}')">오늘의 루틴 최종 완료</button>
+      <button class="ra-danger" onclick="raStop()">진행 중단</button>
+    </div>
+  `;
+}
+
+function raStepTools(step,index) {
+  const link = (step.link||"").trim();
+  const safe = raSafeUrl(link);
+  let buttons = "";
+
+  if (step.tool==="search") {
+    const q = encodeURIComponent(link||step.title);
+    buttons += `<button class="ra-secondary" onclick="window.open('https://www.google.com/search?q=${q}','_blank','noopener')">웹 검색</button>`;
+    buttons += `<button class="ra-secondary" onclick="window.open('https://www.youtube.com/results?search_query=${q}','_blank','noopener')">유튜브 검색</button>`;
+  } else if (step.tool==="link" && safe) {
+    buttons += `<button class="ra-secondary" onclick="window.open('${esc(safe)}','_blank','noopener')">링크 열기 ↗</button>`;
+  } else if (step.tool==="prompt") {
+    buttons += `<button class="ra-secondary" onclick="raMakePrompt('${step.id}')">AI 프롬프트 만들기</button>`;
+  } else if (step.tool==="timer") {
+    buttons += `<button class="ra-secondary" onclick="raStepTimer(${Number(step.minutes)||5})">타이머 시작</button>`;
+  }
+
+  if (step.prompt) {
+    buttons += `<button class="ra-secondary" onclick="raCopy('${step.id}')">단계 프롬프트 복사</button>`;
+  }
+
+  return buttons;
+}
+
+/* ========================================
+   PROMPT BUILDER
+======================================== */
+
+function raBuildPrompt(routine,step,extra) {
+  const title = routine.title.toLowerCase();
+  const isNews = title.includes("news") || routine.title.includes("뉴스");
+  const isEnglish = title.includes("english") || title.includes("ted") || routine.title.includes("영어");
+  const link = step.link||"";
+
+  let prompt = step.prompt || "";
+
+  if (!prompt) {
+    if (isNews) {
+      prompt = `너는 친절한 시사·경제·정치 공부 튜터야.
+아래 뉴스 자료를 바탕으로 공부를 도와줘.
+뉴스 링크: ${link||"[뉴스 링크 입력]"}
+내가 중점적으로 공부하고 싶은 내용: ${extra||"핵심 내용, 어려운 개념, 사건의 원인과 결과"}
+1. 핵심 내용을 쉬운 말로 요약해 줘.
+2. 배경과 원인, 진행 과정, 결과를 설명해 줘.
+3. 어려운 용어와 개념을 예시와 함께 설명해 줘.
+4. 사실과 해석, 확인이 필요한 주장을 구분해 줘.
+5. 글쓰기 소재로 발전시킬 만한 관점과 질문을 제안해 줘.
+6. 마지막에 이해도를 확인할 질문을 내줘.`;
+    } else if (isEnglish) {
+      prompt = `너는 영어 학습을 돕는 친절한 영어 선생님이야.
+학습할 영상 또는 자료: ${link||"[TED 영상 링크 입력]"}
+내 학습 중점: ${extra||"스크립트, 해석, 단어, 구문, 듣기"}
+가능한 경우 공개된 스크립트를 바탕으로 학습 자료를 구성해 줘.
+1. 영상의 주제와 핵심 내용을 요약해 줘.
+2. 학습에 도움이 되는 짧은 문장과 한국어 뜻을 정리해 줘.
+3. 중요한 단어와 구문, 문법 포인트를 설명해 줘.
+4. 듣기 연습과 쉐도잉 방법을 제안해 줘.
+5. 배운 표현을 활용한 짧은 연습 문제를 내줘.
+저작권이 있는 전체 스크립트를 그대로 재현하지 말고, 학습에 필요한 짧은 인용과 요약을 중심으로 구성해 줘.`;
+    } else {
+      prompt = `다음 루틴의 실행을 도와줘.
+루틴: ${routine.title}
+단계: ${step.title}
+단계 설명 및 자료: ${link}
+내가 원하는 도움: ${extra||"실행 방법, 주의할 점, 실천 순서"}
+실행하기 쉬운 단계별 안내와 결과를 점검할 질문을 제공해 줘.`;
+    }
+  }
+
+  return prompt + (extra && step.prompt ? `\n\n추가 요청:\n${extra}` : "");
+}
+
+
+function raMakePrompt(stepId) {
+  const a = raGetData();
+  const s = a.session;
+  if (!s) return;
+
+  const r = raFindRoutine(s.routineId);
+  const step = r && r.steps.find(x=>x.id===stepId);
+  if (!r || !step) return;
+
+  const sourceInput = document.getElementById("raSource_"+stepId);
+  const sourceUrl = sourceInput ? sourceInput.value.trim() : "";
+
+  if (sourceUrl) {
+    step.link = sourceUrl;
+    saveData();
+  }
+
+  const extra = prompt(
+    "오늘 공부의 중심 주제를 적어 주세요.\n예: 경제 용어 이해, 사건의 원인과 결과, 어려운 영어 구문, 글쓰기 소재 찾기"
+  ) || "";
+
+  const text = raBuildPrompt(r,step,extra);
+  const area = document.getElementById("raResult_"+stepId);
+
+  if (area) {
+    area.value = (area.value ? area.value+"\n\n" : "")+
+      "[오늘 사용할 AI 프롬프트]\n"+text;
+  }
+
+  raCopyText(text);
+}
+
+
+function raCopy(stepId) {
+  const a = raGetData();
+  const s = a.session;
+  const r = s && raFindRoutine(s.routineId);
+  const step = r && r.steps.find(x=>x.id===stepId);
+  if (!step) return;
+  raCopyText(step.prompt || raBuildPrompt(r,step,""));
+}
+
+function raCopyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(
+      ()=>alert("프롬프트를 복사했어요! 원하는 AI 사이트에 붙여 넣어 주세요."),
+      ()=>raFallbackCopy(text)
+    );
+  } else {
+    raFallbackCopy(text);
+  }
+}
+
+function raFallbackCopy(text) {
+  const area = document.createElement("textarea");
+  area.value = text;
+  document.body.appendChild(area);
+  area.select();
+  try {
+    document.execCommand("copy");
+    alert("프롬프트를 복사했어요!");
+  } catch(e) {
+    alert("복사에 실패했어요. 프롬프트를 직접 선택해 주세요.");
+  }
+  area.remove();
+}
+
+
+function raStepTimer(minutes) {
+  const mins = Math.max(1,Number(minutes)||5);
+  alert(`${mins}분 집중 타이머를 시작할게요!`);
+  window.setTimeout(()=>{
+    alert(`⏰ ${mins}분이 지났어요. 다음 단계로 넘어갈 준비를 해 보세요!`);
+  },mins*60000);
+}
+
+
+/* ========================================
+   COMPLETE & SAVE
+======================================== */
+
+function raCompleteStep(stepId) {
+  const a = raGetData();
+  const s = a.session;
+  if (!s) return;
+
+  const r = raFindRoutine(s.routineId);
+  const step = r && r.steps.find(x=>x.id===stepId);
+  if (!step) return;
+
+  const area = document.getElementById("raResult_"+stepId);
+  s.notes[stepId] = area ? area.value : "";
+
+  if (s.completed.includes(stepId)) {
+    s.completed = s.completed.filter(id=>id!==stepId);
+  } else {
+    s.completed.push(stepId);
+  }
+
+  saveData();
+  raRenderSession();
+  raRender();
+}
+
+function raFinish(id) {
+  const a = raGetData();
+  const s = a.session;
+  const r = raFindRoutine(id);
+  if (!s || !r) return;
+
+  document.querySelectorAll(".ra-session-result").forEach(el=>{
+    const stepId = el.id.replace("raResult_","");
+    s.notes[stepId] = el.value;
+  });
+
+  const required = r.steps.filter(x=>x.required!==false);
+  const missing = required.filter(x=>!s.completed.includes(x.id));
+
+  if (missing.length) {
+    return alert(`필수 단계 ${missing.length}개가 아직 완료되지 않았어요. 단계를 확인해 주세요.`);
+  }
+
+  const record = {
+    id:uid(),
+    routineId:r.id,
+    title:r.title,
+    category:r.category,
+    date:today(),
+    startedAt:s.startedAt,
+    finishedAt:new Date().toISOString(),
+    completedSteps:s.completed.length,
+    totalSteps:r.steps.length,
+    notes:structuredClone(s.notes),
+    steps:structuredClone(r.steps)
+  };
+
+  a.records.unshift(record);
+  a.session = null;
+  saveData();
+  raRender();
+  alert(`오늘의 ${r.title} 루틴을 완료했어요! 기록도 저장했어요.`);
+}
+
+function raStop() {
+  if (!confirm("현재 진행 상황을 저장하고 실행을 중단할까요?")) return;
+  const a = raGetData();
+  document.querySelectorAll(".ra-session-result").forEach(el=>{
+    const stepId = el.id.replace("raResult_","");
+    if (a.session) a.session.notes[stepId] = el.value;
+  });
+  a.session = null;
+  saveData();
+  raRender();
+}
+
+/* ========================================
+   RECORDS & CALENDAR
+======================================== */
+
+function raRenderRecords() {
+  const root = document.getElementById("raRecordList");
+  if (!root) return;
+
+  const date = document.getElementById("raRecordDate").value;
+  const query = document.getElementById("raRecordSearch").value.trim().toLowerCase();
+
+  const records = raGetData().records.filter(r=>
+    (!date || r.date===date) &&
+    (!query || (r.title+" "+Object.values(r.notes||{}).join(" ")).toLowerCase().includes(query))
+  );
+
+  root.innerHTML = records.map(r=>`
+    <details class="ra-record-item">
+      <summary>${esc(r.date)} · ${esc(r.title)} · ${r.completedSteps}/${r.totalSteps} 단계</summary>
+      <p>분야: ${esc(r.category)}<br>완료 시각: ${new Date(r.finishedAt).toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"})}</p>
+      ${(r.steps||[]).map(step=>`
+        <p><strong>${esc(step.title)}</strong><br>${esc((r.notes||{})[step.id]||"별도 메모 없음")}</p>
+      `).join("")}
+      <button class="ra-danger" onclick="raDeleteRecord('${r.id}')">이 기록 삭제</button>
+    </details>
+  `).join("") || '<p class="ra-empty">해당 조건의 기록이 없어요.</p>';
+}
+
+function raDeleteRecord(id) {
+  if (!confirm("이 완료 기록을 삭제할까요?")) return;
+  const a = raGetData();
+  a.records = a.records.filter(r=>r.id!==id);
+  saveData();
+  raRender();
+}
+
+function raChangeMonth(delta) {
+  raCalendarCursor.setMonth(raCalendarCursor.getMonth()+delta);
+  raRenderCalendar();
+}
+
+function raRenderCalendar() {
+  const root = document.getElementById("raCalendar");
+  if (!root) return;
+
+  const year = raCalendarCursor.getFullYear();
+  const month = raCalendarCursor.getMonth();
+  document.getElementById("raCalendarMonth").textContent =
+    `${year}년 ${month+1}월`;
+
+  const first = new Date(year,month,1).getDay();
+  const last = new Date(year,month+1,0).getDate();
+  const records = raGetData().records;
+  const cells = ["일","월","화","수","목","금","토"].map(d=>
+    `<div class="ra-calendar-cell" style="min-height:auto;font-weight:bold">${d}</div>`
+  );
+
+  for (let i=0;i<first;i++) {
+    cells.push('<div class="ra-calendar-cell muted"></div>');
+  }
+
+  for (let day=1;day<=last;day++) {
+    const key = `${year}-${String(month+1).padStart(2,"0")}-${String(day).padStart(2,"0")}`;
+    const count = records.filter(r=>r.date===key).length;
+    const selected = key===raSelectedCalendarDate;
+    cells.push(`
+      <button class="ra-calendar-cell ${count?"has-record":""} ${selected?"selected":""}"
+        onclick="raSelectCalendarDate('${key}')">
+        ${day}${count?`<small>${count}개 완료</small>`:""}
+      </button>
+    `);
+  }
+
+  root.innerHTML = cells.join("");
+  raRenderCalendarDetail();
+}
+
+function raSelectCalendarDate(date) {
+  raSelectedCalendarDate = date;
+  raRenderCalendar();
+}
+
+function raRenderCalendarDetail() {
+  const root = document.getElementById("raCalendarDetail");
+  if (!root) return;
+  const list = raGetData().records.filter(r=>r.date===raSelectedCalendarDate);
+
+  root.innerHTML = `<strong>${esc(raSelectedCalendarDate)}</strong><br>`+
+    (list.length ? list.map(r=>`✓ ${esc(r.title)} (${r.completedSteps}/${r.totalSteps})`).join("<br>") : "저장된 루틴 기록이 없어요.");
+}
+
+/* ========================================
+   EXPORT
+======================================== */
+
+function raExport(type) {
+  const records = raGetData().records;
+  if (!records.length) return alert("내보낼 기록이 아직 없어요.");
+
+  let content, mime, filename;
+  if (type==="json") {
+    content = JSON.stringify({
+      app:"MY ROUTINE ARCHIVE",
+      exportedAt:new Date().toISOString(),
+      routines:raGetData().routines,
+      records
+    },null,2);
+    mime = "application/json;charset=utf-8";
+    filename = "MY-ROUTINE-ARCHIVE-"+today()+".json";
+  } else {
+    const rows = [["날짜","루틴","카테고리","완료 단계","전체 단계","단계별 기록"]];
+    records.forEach(r=>{
+      const notes = (r.steps||[]).map(s=>
+        s.title+": "+((r.notes||{})[s.id]||"")
+      ).join(" / ");
+      rows.push([r.date,r.title,r.category,r.completedSteps,r.totalSteps,notes]);
+    });
+    content = "\uFEFF"+rows.map(row=>
+      row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")
+    ).join("\r\n");
+    mime = "text/csv;charset=utf-8";
+    filename = "MY-ROUTINE-ARCHIVE-"+today()+".csv";
+  }
+
+  const blob = new Blob([content],{type:mime});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+/* ========================================
+   TIME REMINDERS
+======================================== */
+
+function raCheckReminders() {
+  const a = raGetData();
+  const now = new Date();
+  const current = `${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
+  const key = today()+"_"+current;
+
+  if (a.reminderLog[key]) return;
+
+  const due = a.routines.filter(r=>
+    raRoutineToday(r) &&
+    r.time===current &&
+    !a.records.some(x=>x.routineId===r.id && x.date===today())
+  );
+
+  if (!due.length) return;
+
+  a.reminderLog[key] = true;
+  saveData();
+
+  due.forEach(r=>{
+    alert(`⏰ ${r.title} 시작 시간이에요!\n\n${r.description||"지금 루틴을 시작해 보세요."}`);
+  });
+}
+
+/* ========================================
+   INITIALIZE ROUTINE ARCHIVE
+======================================== */
+
+function renderRoutineArchive() {
+  raInitData();
+
+  const dateInput = document.getElementById("raRecordDate");
+  if (dateInput && !dateInput.value) dateInput.value = today();
+
+  raRender();
+}
+
+raInitData();
+setInterval(raCheckReminders,30000);
 
 function renderExpansion() {
   exInitData();
